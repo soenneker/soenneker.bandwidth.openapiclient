@@ -20,6 +20,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("accountIds") is null) { _explicitNullValueAccountIds = default!; _explicitNullProperties?.Remove("accountIds"); }
             else if (parseNode.GetChildNode("accountIds") is { } nullNodeAccountIds && nullNodeAccountIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccountIds = null;
+            if (parseNode.GetChildNode("breakdown") is null) { _explicitNullValueBreakdown = default!; _explicitNullProperties?.Remove("breakdown"); }
+            else if (parseNode.GetChildNode("breakdown") is { } nullNodeBreakdown && nullNodeBreakdown.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Breakdown = null;
             if (parseNode.GetChildNode("category") is null) { _explicitNullValueCategory = default!; _explicitNullProperties?.Remove("category"); }
             else if (parseNode.GetChildNode("category") is { } nullNodeCategory && nullNodeCategory.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Category = null;
             if (parseNode.GetChildNode("createdAt") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("createdAt"); }
@@ -36,6 +38,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             else if (parseNode.GetChildNode("filters") is { } nullNodeFilters && nullNodeFilters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Filters = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("latestRunAt") is null) { _explicitNullValueLatestRunAt = default!; _explicitNullProperties?.Remove("latestRunAt"); }
+            else if (parseNode.GetChildNode("latestRunAt") is { } nullNodeLatestRunAt && nullNodeLatestRunAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LatestRunAt = null;
             if (parseNode.GetChildNode("nextRunAt") is null) { _explicitNullValueNextRunAt = default!; _explicitNullProperties?.Remove("nextRunAt"); }
             else if (parseNode.GetChildNode("nextRunAt") is { } nullNodeNextRunAt && nullNodeNextRunAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NextRunAt = null;
             if (parseNode.GetChildNode("ownerAccountId") is null) { _explicitNullValueOwnerAccountId = default!; _explicitNullProperties?.Remove("ownerAccountId"); }
@@ -70,6 +74,16 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The column on which a scheduled report is split into separate files (for example, one file per location). `null` when the schedule has no breakdown column, in which case files are divided by number of rows (by default, up to 999,999 data rows per file).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Breakdown { get => _explicitNullValueBreakdown; set { _explicitNullValueBreakdown = value; AdditionalData?.Remove("breakdown"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("breakdown"); else _explicitNullProperties?.Remove("breakdown"); } }
+        private string? _explicitNullValueBreakdown = default!;
+#nullable restore
+#else
+        public string Breakdown { get => _explicitNullValueBreakdown; set { _explicitNullValueBreakdown = value; AdditionalData?.Remove("breakdown"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("breakdown"); else _explicitNullProperties?.Remove("breakdown"); } }
+        private string _explicitNullValueBreakdown = default!;
+#endif
         /// <summary>The category classification of the report definition.</summary>
         public global::Soenneker.Bandwidth.OpenApiClient.Models.Category? Category { get => _explicitNullValueCategory; set { _explicitNullValueCategory = value; AdditionalData?.Remove("category"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("category"); else _explicitNullProperties?.Remove("category"); } }
         private global::Soenneker.Bandwidth.OpenApiClient.Models.Category? _explicitNullValueCategory = default!;
@@ -108,6 +122,9 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         /// <summary>The unique ID of the schedule. Bandwidth generates it when the schedule is created. Use it as the `scheduleId` when you view, update, or delete the schedule.</summary>
         public Guid? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private Guid? _explicitNullValueId = default!;
+        /// <summary>When the report most recently ran (UTC). Empty (`null`) if the report has never run. A run counts whether it finished successfully, failed, or returned no results.</summary>
+        public DateTimeOffset? LatestRunAt { get => _explicitNullValueLatestRunAt; set { _explicitNullValueLatestRunAt = value; AdditionalData?.Remove("latestRunAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("latestRunAt"); else _explicitNullProperties?.Remove("latestRunAt"); } }
+        private DateTimeOffset? _explicitNullValueLatestRunAt = default!;
         /// <summary>When the report will next run (UTC). Empty (`null`) unless `status` is `ACTIVE`, so it is empty for `DISABLED` and `ENDED` schedules.</summary>
         public DateTimeOffset? NextRunAt { get => _explicitNullValueNextRunAt; set { _explicitNullValueNextRunAt = value; AdditionalData?.Remove("nextRunAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nextRunAt"); else _explicitNullProperties?.Remove("nextRunAt"); } }
         private DateTimeOffset? _explicitNullValueNextRunAt = default!;
@@ -191,9 +208,10 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(19)
+            return new Dictionary<string, Action<IParseNode>>(21)
             {
                 { "accountIds", n => { AccountIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "breakdown", n => { Breakdown = n.GetStringValue(); } },
                 { "category", n => { var parsed = n.GetEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.Category>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCategory = default; _explicitNullProperties?.Remove("category"); AdditionalData["category"] = unknown; } else { Category = parsed; AdditionalData.Remove("category"); } } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "cronExpression", n => { CronExpression = n.GetStringValue(); } },
@@ -202,6 +220,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
                 { "endsAt", n => { EndsAt = n.GetDateTimeOffsetValue(); } },
                 { "filters", n => { Filters = n.GetObjectValue<global::Soenneker.Bandwidth.OpenApiClient.Models.ReportScheduleResponseObjectFiltersProperty>(global::Soenneker.Bandwidth.OpenApiClient.Models.ReportScheduleResponseObjectFiltersProperty.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
+                { "latestRunAt", n => { LatestRunAt = n.GetDateTimeOffsetValue(); } },
                 { "nextRunAt", n => { NextRunAt = n.GetDateTimeOffsetValue(); } },
                 { "ownerAccountId", n => { OwnerAccountId = n.GetStringValue(); } },
                 { "region", n => { var parsed = n.GetEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.ReportScheduleResponseObjectRegion>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRegion = default; _explicitNullProperties?.Remove("region"); AdditionalData["region"] = unknown; } else { Region = parsed; AdditionalData.Remove("region"); } } },
@@ -222,6 +241,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("accountIds", AccountIds);
+            writer.WriteStringValue("breakdown", Breakdown);
             writer.WriteEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.Category>("category", Category);
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("cronExpression", CronExpression);
@@ -230,6 +250,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("endsAt", EndsAt);
             writer.WriteObjectValue<global::Soenneker.Bandwidth.OpenApiClient.Models.ReportScheduleResponseObjectFiltersProperty>("filters", Filters);
             writer.WriteGuidValue("id", Id);
+            writer.WriteDateTimeOffsetValue("latestRunAt", LatestRunAt);
             writer.WriteDateTimeOffsetValue("nextRunAt", NextRunAt);
             writer.WriteStringValue("ownerAccountId", OwnerAccountId);
             writer.WriteEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.ReportScheduleResponseObjectRegion>("region", Region);

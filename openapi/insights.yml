@@ -871,7 +871,14 @@ paths:
     get:
       tags:
         - Reporting v1
-      description: Get the file associated with a report.
+      description: >
+        Get the file associated with a report.
+
+
+        Report files are available for 5 days after the report completes. If the
+        report does not exist, or its file has expired, the response is `404 Not
+        Found`. Error responses are always returned as `application/json`,
+        regardless of the `Accept` header sent with the request.
       operationId: getReportFile
       summary: Get Report File
       parameters:
@@ -1098,6 +1105,16 @@ paths:
         available to you.
 
 
+        Reports are delivered as one or more files. Some reports also let you
+        choose a column to split the files by, such as one file per location. To
+        use this, set `breakdown` to one of the values listed under `breakdowns`
+        for that report in `GET /v1/reportDefinitions`. If you leave it out, the
+        report is not split by a column. Instead, files are divided by number of
+        rows: by default, each file holds the header plus up to 999,999 data
+        rows, and any remaining rows go into additional files (`_2.csv`,
+        `_3.csv`, and so on) in the same ZIP. No rows are dropped.
+
+
         You can also choose to be emailed when each report is ready
         (`useNotifications`). Who gets the email is managed in the Bandwidth
         Subscriptions service, not on the schedule.
@@ -1213,6 +1230,12 @@ paths:
         completely, so send every filter you want to keep (any you leave out are
         removed). If you leave `filters` out of the request, the existing
         filters are not touched.
+
+
+        To change how the report is split into files, send `breakdown` with a
+        new value. To stop splitting by a column and divide files by number of
+        rows instead, send `"breakdown": null`. If you leave `breakdown` out of
+        the request, the schedule's current breakdown is kept.
       operationId: updateReportSchedule
       summary: Update Report Schedule
       parameters:
@@ -1355,6 +1378,7 @@ components:
           $ref: '#/components/schemas/scheduleFilters'
         region:
           nullable: true
+          type: string
           allOf:
             - $ref: '#/components/schemas/reportRegion'
         cronExpression:
@@ -1378,6 +1402,24 @@ components:
             or delete it. It must be in the future, after `startsAt`, and after
             the schedule's first run.
           example: '2027-11-01T00:00:00Z'
+        breakdown:
+          type: string
+          nullable: true
+          description: >-
+            Splits each scheduled report into separate files, one for each value
+            in this column (for example, one file per location). Optional. Use
+            one of the `value`s listed under `breakdowns` for the report in `GET
+            /v1/reportDefinitions` (for example, `LOCATION_NAME` or
+            `SUBACCOUNT_NAME`). A value the report does not support, or any
+            value for a report that has no breakdowns, is rejected with a `400`
+            response. If you leave it out or send `null`, the report is not
+            split by a column. Files are divided by number of rows instead: by
+            default, each file holds the header plus up to 999,999 data rows,
+            and any remaining rows go into additional files (`_2.csv`, `_3.csv`,
+            and so on). When a column is set, this row limit applies separately
+            to each value in that column. The same breakdown is used every time
+            the schedule runs.
+          example: LOCATION_NAME
         enabled:
           type: boolean
           nullable: true
@@ -1442,6 +1484,7 @@ components:
             - '654321'
         filters:
           nullable: true
+          type: object
           description: >-
             Replaces the schedule's filters completely. Send an empty object
             (`{}`) to clear all filters, but only if the report has no required
@@ -1452,6 +1495,7 @@ components:
             - $ref: '#/components/schemas/scheduleFilters'
         region:
           nullable: true
+          type: string
           description: >-
             Sending `null` has no effect; the schedule keeps its existing
             region.
@@ -1459,6 +1503,7 @@ components:
             - $ref: '#/components/schemas/reportRegion'
         cronExpression:
           nullable: true
+          type: string
           description: >-
             Sending `null` has no effect; a schedule always needs a cron
             expression.
@@ -1515,6 +1560,21 @@ components:
             who receives scheduled report emails. To set up recipients, see
             https://dev.bandwidth.com/docs/account/subscriptions-overview/.
           example: false
+        breakdown:
+          type: string
+          nullable: true
+          description: >-
+            Changes the column on which a scheduled report is split into
+            separate files (for example, one file per location). Use one of the
+            `value`s listed under `breakdowns` for the report in `GET
+            /v1/reportDefinitions` (for example, `LOCATION_NAME` or
+            `SUBACCOUNT_NAME`); any other value is rejected with a `400`
+            response. The new breakdown applies to reports generated after the
+            change. To stop splitting by a column, send `null`; files are then
+            divided by number of rows (by default, up to 999,999 data rows per
+            file). Leaving `breakdown` out of the request keeps the schedule's
+            current breakdown.
+          example: LOCATION_NAME
     reportScheduleResponseObject:
       title: Report Schedule Response
       description: A report schedule.
@@ -1565,6 +1625,7 @@ components:
           $ref: '#/components/schemas/scheduleFilters'
         region:
           nullable: true
+          type: string
           allOf:
             - $ref: '#/components/schemas/reportRegion'
         cronExpression:
@@ -1596,10 +1657,21 @@ components:
             Recipients are managed in the Bandwidth Subscriptions service
             (https://dev.bandwidth.com/docs/account/subscriptions-overview/).
           example: false
+        breakdown:
+          type: string
+          nullable: true
+          description: >-
+            The column on which a scheduled report is split into separate files
+            (for example, one file per location). `null` when the schedule has
+            no breakdown column, in which case files are divided by number of
+            rows (by default, up to 999,999 data rows per file).
+          example: LOCATION_NAME
         status:
           $ref: '#/components/schemas/scheduleStatus'
         nextRunAt:
           $ref: '#/components/schemas/nextRunAt'
+        latestRunAt:
+          $ref: '#/components/schemas/latestRunAt'
         createdAt:
           $ref: '#/components/schemas/createdAt'
         updatedAt:
@@ -1700,6 +1772,15 @@ components:
         When the report will next run (UTC). Empty (`null`) unless `status` is
         `ACTIVE`, so it is empty for `DISABLED` and `ENDED` schedules.
       example: '2026-11-27T14:00:00.000Z'
+    latestRunAt:
+      type: string
+      format: date-time
+      nullable: true
+      description: >-
+        When the report most recently ran (UTC). Empty (`null`) if the report
+        has never run. A run counts whether it finished successfully, failed, or
+        returned no results.
+      example: '2026-11-13T14:00:00.000Z'
     createdAt:
       type: string
       format: date-time
@@ -1925,11 +2006,16 @@ components:
             $ref: '#/components/schemas/rdoFilter'
         breakdowns:
           type: array
+          description: >-
+            The columns on which this report can be split into separate files.
+            Use a `value` as the `breakdown` when you run or schedule the
+            report. An empty array means the report cannot be split.
           items:
             type: object
             properties:
               value:
                 type: string
+                description: The value to send as `breakdown`.
                 example: column_name
     paginatedReportDefinitionObject:
       type: object
@@ -3871,11 +3957,67 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/reportScheduleObject'
+          examples:
+            monthlyReportWithBreakdown:
+              summary: Monthly report with one file per location
+              description: >-
+                Runs at 09:00 UTC on the 1st of every month and splits each
+                report into one file per location.
+              value:
+                category: USAGE
+                domain: MESSAGING
+                reportName: Messaging Detail Records (MDRs)
+                ownerAccountId: '123456'
+                scheduleName: Monthly messaging usage by location
+                accountIds:
+                  - '123456'
+                region: US
+                filters:
+                  receivedTime:
+                    - '2026-10-01T00:00:00.000Z'
+                    - '2026-10-31T23:59:59.999Z'
+                cronExpression: 0 9 1 * ? *
+                breakdown: LOCATION_NAME
+            monthlyReportDefaultBreakdown:
+              summary: Monthly report with no breakdown
+              description: >-
+                Leaving `breakdown` out (or sending `null`) runs the report
+                without splitting by a column. Files are divided by number of
+                rows (by default, up to 999,999 data rows per file).
+              value:
+                category: USAGE
+                domain: MESSAGING
+                reportName: Messaging Detail Records (MDRs)
+                ownerAccountId: '123456'
+                accountIds:
+                  - '123456'
+                region: US
+                filters:
+                  receivedTime:
+                    - '2026-10-01T00:00:00.000Z'
+                    - '2026-10-31T23:59:59.999Z'
+                cronExpression: 0 9 1 * ? *
     reportSchedulePatchBody:
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/reportSchedulePatchObject'
+          examples:
+            changeBreakdown:
+              summary: Change the breakdown
+              description: >-
+                Splits each report into one file per sub-account from now on.
+                Everything else on the schedule stays the same.
+              value:
+                breakdown: SUBACCOUNT_NAME
+            removeBreakdown:
+              summary: Remove the breakdown
+              description: >-
+                Sending `null` removes the breakdown, so files are divided by
+                number of rows again (by default, up to 999,999 data rows per
+                file).
+              value:
+                breakdown: null
     paginatedReportRequestBody:
       required: true
       content:

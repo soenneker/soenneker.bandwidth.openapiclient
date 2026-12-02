@@ -34,7 +34,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Insights.V1.Reports.Item.FileNamespa
         {
         }
         /// <summary>
-        /// Get the file associated with a report.
+        /// Get the file associated with a report.Report files are available for 5 days after the report completes. If the report does not exist, or its file has expired, the response is `404 Not Found`. Error responses are always returned as `application/json`, regardless of the `Accept` header sent with the request.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -71,7 +71,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Insights.V1.Reports.Item.FileNamespa
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the file associated with a report.
+        /// Get the file associated with a report.Report files are available for 5 days after the report completes. If the report does not exist, or its file has expired, the response is `404 Not Found`. Error responses are always returned as `application/json`, regardless of the `Accept` header sent with the request.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

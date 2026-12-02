@@ -835,9 +835,16 @@ components:
     shortCodeCampaignWebhookSubscriptionBadBodyField400:
       content:
         application/json:
-          example:
-            $ref: >-
-              #/components/examples/shortCodeCampaignWebhookSubscription400ResponseErrorExample
+          examples:
+            shortCodeCampaignWebhookSubscription400ResponseErrorExample:
+              $ref: >-
+                #/components/examples/shortCodeCampaignWebhookSubscription400ResponseErrorExample
+            shortCodeCampaignWebhookSubscriptionInternalCallbackUrl400ResponseErrorExample:
+              $ref: >-
+                #/components/examples/shortCodeCampaignWebhookSubscriptionInternalCallbackUrl400ResponseErrorExample
+            shortCodeCampaignWebhookSubscriptionInvalidCallbackUrl400ResponseErrorExample:
+              $ref: >-
+                #/components/examples/shortCodeCampaignWebhookSubscriptionInvalidCallbackUrl400ResponseErrorExample
           schema:
             $ref: '#/components/schemas/shortCodeCampaignErrorResponseSchema'
       description: Bad Request
@@ -3094,10 +3101,12 @@ components:
         - password
       type: object
     callbackUrl:
-      description: The URL that the webhook subscription will send messages to.
+      description: >-
+        The URL that the webhook subscription will send messages to. Must be a
+        valid http/https URL.
       example: https://your_url.com/webhookService
       format: uri
-      maximum: 2000
+      maxLength: 500
       type: string
     sharedSecretKey:
       description: >-
@@ -4170,7 +4179,27 @@ components:
         data: null
         errors:
           - code: '400'
-            description: '''callbackUrl'' cannot be null'
+            description: '''callbackUrl'' cannot be blank'
+            source:
+              field: callbackUrl
+            type: Bad Request
+        links: []
+    shortCodeCampaignWebhookSubscriptionInternalCallbackUrl400ResponseErrorExample:
+      value:
+        data: null
+        errors:
+          - code: '400'
+            description: '''callbackUrl'' must not target a private or internal address'
+            source:
+              field: callbackUrl
+            type: Bad Request
+        links: []
+    shortCodeCampaignWebhookSubscriptionInvalidCallbackUrl400ResponseErrorExample:
+      value:
+        data: null
+        errors:
+          - code: '400'
+            description: '''callbackUrl'' must be a valid http or https URL'
             source:
               field: callbackUrl
             type: Bad Request

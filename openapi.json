@@ -22027,7 +22027,7 @@
           "Reporting v1"
         ],
         "summary": "Get Report File",
-        "description": "Get the file associated with a report.",
+        "description": "Get the file associated with a report.\n\nReport files are available for 5 days after the report completes. If the report does not exist, or its file has expired, the response is `404 Not Found`. Error responses are always returned as `application/json`, regardless of the `Accept` header sent with the request.\n",
         "operationId": "insights_GetReportFile",
         "parameters": [
           {
@@ -22349,7 +22349,7 @@
           "Reporting v1"
         ],
         "summary": "Create Report Schedule",
-        "description": "Creates a report schedule: a report that Bandwidth runs for you automatically on a repeating timetable, so you do not have to request it by hand each time. For example, you could get last month's messaging usage report on the 1st of every month.\n\nYou choose the report (`category`, `domain` and `reportName`), the accounts it covers, any filters, and when it should run (`cronExpression`, always in UTC). Once created, the schedule keeps running until you turn it off, delete it, or it reaches its optional `endsAt` date. Use `GET /v1/reportDefinitions` to see which reports are available to you.\n\nYou can also choose to be emailed when each report is ready (`useNotifications`). Who gets the email is managed in the Bandwidth Subscriptions service, not on the schedule.\n\nEach account can only have a limited number of schedules. If the limit has already been reached, the request is rejected with a `422` response. Delete a schedule you no longer need to make room.\n\nThis API is only available to accounts that have access to the scheduled reports feature. Without it, requests are rejected with a `403` response.",
+        "description": "Creates a report schedule: a report that Bandwidth runs for you automatically on a repeating timetable, so you do not have to request it by hand each time. For example, you could get last month's messaging usage report on the 1st of every month.\n\nYou choose the report (`category`, `domain` and `reportName`), the accounts it covers, any filters, and when it should run (`cronExpression`, always in UTC). Once created, the schedule keeps running until you turn it off, delete it, or it reaches its optional `endsAt` date. Use `GET /v1/reportDefinitions` to see which reports are available to you.\n\nReports are delivered as one or more files. Some reports also let you choose a column to split the files by, such as one file per location. To use this, set `breakdown` to one of the values listed under `breakdowns` for that report in `GET /v1/reportDefinitions`. If you leave it out, the report is not split by a column. Instead, files are divided by number of rows: by default, each file holds the header plus up to 999,999 data rows, and any remaining rows go into additional files (`_2.csv`, `_3.csv`, and so on) in the same ZIP. No rows are dropped.\n\nYou can also choose to be emailed when each report is ready (`useNotifications`). Who gets the email is managed in the Bandwidth Subscriptions service, not on the schedule.\n\nEach account can only have a limited number of schedules. If the limit has already been reached, the request is rejected with a `422` response. Delete a schedule you no longer need to make room.\n\nThis API is only available to accounts that have access to the scheduled reports feature. Without it, requests are rejected with a `403` response.",
         "operationId": "insights_CreateReportSchedule",
         "requestBody": {
           "$ref": "#/components/requestBodies/reportScheduleBody"
@@ -22548,7 +22548,7 @@
           "Reporting v1"
         ],
         "summary": "Update Report Schedule",
-        "description": "Changes an existing report schedule. Include only the fields you want to change; anything you leave out stays the same. You cannot change which report is scheduled or which account owns the schedule.\n\nFilters work slightly differently: they are replaced, not merged. If you include `filters`, your list replaces the schedule's existing filters completely, so send every filter you want to keep (any you leave out are removed). If you leave `filters` out of the request, the existing filters are not touched.",
+        "description": "Changes an existing report schedule. Include only the fields you want to change; anything you leave out stays the same. You cannot change which report is scheduled or which account owns the schedule.\n\nFilters work slightly differently: they are replaced, not merged. If you include `filters`, your list replaces the schedule's existing filters completely, so send every filter you want to keep (any you leave out are removed). If you leave `filters` out of the request, the existing filters are not touched.\n\nTo change how the report is split into files, send `breakdown` with a new value. To stop splitting by a column and divide files by number of rows instead, send `\"breakdown\": null`. If you leave `breakdown` out of the request, the schedule's current breakdown is kept.",
         "operationId": "insights_UpdateReportSchedule",
         "parameters": [
           {
@@ -89391,6 +89391,14 @@
             "format": "date-time",
             "example": "2027-11-01T00:00:00Z"
           },
+          "breakdown": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Splits each scheduled report into separate files, one for each value in this column (for example, one file per location). Optional. Use one of the `value`s listed under `breakdowns` for the report in `GET /v1/reportDefinitions` (for example, `LOCATION_NAME` or `SUBACCOUNT_NAME`). A value the report does not support, or any value for a report that has no breakdowns, is rejected with a `400` response. If you leave it out or send `null`, the report is not split by a column. Files are divided by number of rows instead: by default, each file holds the header plus up to 999,999 data rows, and any remaining rows go into additional files (`_2.csv`, `_3.csv`, and so on). When a column is set, this row limit applies separately to each value in that column. The same breakdown is used every time the schedule runs.",
+            "example": "LOCATION_NAME"
+          },
           "enabled": {
             "type": [
               "null",
@@ -89443,12 +89451,7 @@
             "$ref": "#/components/schemas/ReportSchedulePatchObjectRegion"
           },
           "cronExpression": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "When the report should run, written as a cron expression. All times are in UTC. It has 6 fields, separated by spaces: minute, hour, day-of-month, month, day-of-week, year.\n\nTwo rules to keep in mind: exactly one of day-of-month and day-of-week must be `?` (use `?` for the one you are not setting), and the year must be `*`, because schedules repeat indefinitely. For example:\n\n- `0 9 * * ? *` runs at 09:00 UTC every day.\n- `0 14 ? * MON *` runs at 14:00 UTC every Monday.\n- `0 14 27 * ? *` runs at 14:00 UTC on the 27th of every month.\n- `0 9 1 1 ? *` runs at 09:00 UTC on 1 January every year.\n\nDay-of-week can be written as a name (`MON`) or a number, where `1` is Sunday, `2` is Monday, and so on up to `7` for Saturday (so `0 14 ? * 2 *` is the same as `0 14 ? * MON *`).\n\nA report can run at most once a day, so schedules that run every hour or more often are not accepted. If you choose a numeric day of the month, it must be the 28th or earlier so that it exists in every month; use `L` for the last day.\n\n`minute` and `hour` must each be a single number (for example `0 14`), so a schedule fires once a day at most. The `day-of-month`, `month`, and `day-of-week` fields also accept lists (`MON,THU`), ranges (`MON-FRI`), and step values (`*/2`). `day-of-month` also accepts `L` (last day of the month), so `0 14 L * ? *` runs at 14:00 UTC on the last day of every month.",
-            "example": "0 14 27 * ? *"
+            "$ref": "#/components/schemas/ReportSchedulePatchObjectCronExpression"
           },
           "startsAt": {
             "type": [
@@ -89491,6 +89494,14 @@
             ],
             "description": "Whether to send an email when a scheduled report is ready. Defaults to `false`. Sending `null` has no effect; the schedule keeps its current setting. The email addresses are not stored on the schedule. They come from the Bandwidth Subscriptions service, where you choose who receives scheduled report emails. To set up recipients, see https://dev.bandwidth.com/docs/account/subscriptions-overview/.",
             "example": false
+          },
+          "breakdown": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Changes the column on which a scheduled report is split into separate files (for example, one file per location). Use one of the `value`s listed under `breakdowns` for the report in `GET /v1/reportDefinitions` (for example, `LOCATION_NAME` or `SUBACCOUNT_NAME`); any other value is rejected with a `400` response. The new breakdown applies to reports generated after the change. To stop splitting by a column, send `null`; files are then divided by number of rows (by default, up to 999,999 data rows per file). Leaving `breakdown` out of the request keeps the schedule's current breakdown.",
+            "example": "LOCATION_NAME"
           }
         },
         "description": "What you send to change an existing report schedule. Include only the fields you want to change; anything you leave out stays as it is. You cannot change which report is scheduled or which account owns the schedule."
@@ -89583,11 +89594,22 @@
             "description": "Whether an email is sent when a scheduled report is ready. Recipients are managed in the Bandwidth Subscriptions service (https://dev.bandwidth.com/docs/account/subscriptions-overview/).",
             "example": false
           },
+          "breakdown": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The column on which a scheduled report is split into separate files (for example, one file per location). `null` when the schedule has no breakdown column, in which case files are divided by number of rows (by default, up to 999,999 data rows per file).",
+            "example": "LOCATION_NAME"
+          },
           "status": {
             "$ref": "#/components/schemas/ScheduleStatus"
           },
           "nextRunAt": {
             "$ref": "#/components/schemas/NextRunAt"
+          },
+          "latestRunAt": {
+            "$ref": "#/components/schemas/LatestRunAt"
           },
           "createdAt": {
             "type": "string",
@@ -89645,6 +89667,15 @@
         "description": "When the report will next run (UTC). Empty (`null`) unless `status` is `ACTIVE`, so it is empty for `DISABLED` and `ENDED` schedules.",
         "format": "date-time",
         "example": "2026-11-27T14:00:00.000Z"
+      },
+      "LatestRunAt": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "When the report most recently ran (UTC). Empty (`null`) if the report has never run. A run counts whether it finished successfully, failed, or returned no results.",
+        "format": "date-time",
+        "example": "2026-11-13T14:00:00.000Z"
       },
       "UpdatedAt": {
         "type": [
@@ -89921,7 +89952,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ReportDefinitionObjectBreakdownsItem"
-            }
+            },
+            "description": "The columns on which this report can be split into separate files. Use a `value` as the `breakdown` when you run or schedule the report. An empty array means the report cannot be split."
           }
         }
       },
@@ -92464,6 +92496,14 @@
           ]
         }
       },
+      "ReportSchedulePatchObjectCronExpression": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "When the report should run, written as a cron expression. All times are in UTC. It has 6 fields, separated by spaces: minute, hour, day-of-month, month, day-of-week, year.\n\nTwo rules to keep in mind: exactly one of day-of-month and day-of-week must be `?` (use `?` for the one you are not setting), and the year must be `*`, because schedules repeat indefinitely. For example:\n\n- `0 9 * * ? *` runs at 09:00 UTC every day.\n- `0 14 ? * MON *` runs at 14:00 UTC every Monday.\n- `0 14 27 * ? *` runs at 14:00 UTC on the 27th of every month.\n- `0 9 1 1 ? *` runs at 09:00 UTC on 1 January every year.\n\nDay-of-week can be written as a name (`MON`) or a number, where `1` is Sunday, `2` is Monday, and so on up to `7` for Saturday (so `0 14 ? * 2 *` is the same as `0 14 ? * MON *`).\n\nA report can run at most once a day, so schedules that run every hour or more often are not accepted. If you choose a numeric day of the month, it must be the 28th or earlier so that it exists in every month; use `L` for the last day.\n\n`minute` and `hour` must each be a single number (for example `0 14`), so a schedule fires once a day at most. The `day-of-month`, `month`, and `day-of-week` fields also accept lists (`MON,THU`), ranges (`MON-FRI`), and step values (`*/2`). `day-of-month` also accepts `L` (last day of the month), so `0 14 L * ? *` runs at 14:00 UTC on the last day of every month.",
+        "example": "0 14 27 * ? *"
+      },
       "ReportScheduleResponseObjectRegion": {
         "enum": [
           "US",
@@ -92703,6 +92743,7 @@
         "properties": {
           "value": {
             "type": "string",
+            "description": "The value to send as `breakdown`.",
             "example": "column_name"
           }
         }
@@ -134352,9 +134393,9 @@
             "$ref": "#/components/schemas/CallbackBasicAuthentication"
           },
           "callbackUrl": {
-            "maximum": 2000,
+            "maxLength": 500,
             "type": "string",
-            "description": "The URL that the webhook subscription will send messages to.",
+            "description": "The URL that the webhook subscription will send messages to. Must be a valid http/https URL.",
             "example": "https://your_url.com/webhookService",
             "x-client-original-format": "uri"
           },
@@ -167927,8 +167968,16 @@
             "schema": {
               "$ref": "#/components/schemas/ShortCodeCampaignErrorResponseSchema"
             },
-            "example": {
-              "$ref": "#/components/examples/shortCodeCampaignWebhookSubscription400ResponseErrorExample"
+            "examples": {
+              "shortCodeCampaignWebhookSubscription400ResponseErrorExample": {
+                "$ref": "#/components/examples/shortCodeCampaignWebhookSubscription400ResponseErrorExample"
+              },
+              "shortCodeCampaignWebhookSubscriptionInternalCallbackUrl400ResponseErrorExample": {
+                "$ref": "#/components/examples/shortCodeCampaignWebhookSubscriptionInternalCallbackUrl400ResponseErrorExample"
+              },
+              "shortCodeCampaignWebhookSubscriptionInvalidCallbackUrl400ResponseErrorExample": {
+                "$ref": "#/components/examples/shortCodeCampaignWebhookSubscriptionInvalidCallbackUrl400ResponseErrorExample"
+              }
             }
           }
         }
@@ -193087,7 +193136,39 @@
           "errors": [
             {
               "code": "400",
-              "description": "'callbackUrl' cannot be null",
+              "description": "'callbackUrl' cannot be blank",
+              "source": {
+                "field": "callbackUrl"
+              },
+              "type": "Bad Request"
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "shortCodeCampaignWebhookSubscriptionInternalCallbackUrl400ResponseErrorExample": {
+        "value": {
+          "data": null,
+          "errors": [
+            {
+              "code": "400",
+              "description": "'callbackUrl' must not target a private or internal address",
+              "source": {
+                "field": "callbackUrl"
+              },
+              "type": "Bad Request"
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "shortCodeCampaignWebhookSubscriptionInvalidCallbackUrl400ResponseErrorExample": {
+        "value": {
+          "data": null,
+          "errors": [
+            {
+              "code": "400",
+              "description": "'callbackUrl' must be a valid http or https URL",
               "source": {
                 "field": "callbackUrl"
               },
@@ -198727,6 +198808,52 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/ReportScheduleObject"
+            },
+            "examples": {
+              "monthlyReportWithBreakdown": {
+                "summary": "Monthly report with one file per location",
+                "description": "Runs at 09:00 UTC on the 1st of every month and splits each report into one file per location.",
+                "value": {
+                  "category": "USAGE",
+                  "domain": "MESSAGING",
+                  "reportName": "Messaging Detail Records (MDRs)",
+                  "ownerAccountId": "123456",
+                  "scheduleName": "Monthly messaging usage by location",
+                  "accountIds": [
+                    "123456"
+                  ],
+                  "region": "US",
+                  "filters": {
+                    "receivedTime": [
+                      "2026-10-01T00:00:00.000Z",
+                      "2026-10-31T23:59:59.999Z"
+                    ]
+                  },
+                  "cronExpression": "0 9 1 * ? *",
+                  "breakdown": "LOCATION_NAME"
+                }
+              },
+              "monthlyReportDefaultBreakdown": {
+                "summary": "Monthly report with no breakdown",
+                "description": "Leaving `breakdown` out (or sending `null`) runs the report without splitting by a column. Files are divided by number of rows (by default, up to 999,999 data rows per file).",
+                "value": {
+                  "category": "USAGE",
+                  "domain": "MESSAGING",
+                  "reportName": "Messaging Detail Records (MDRs)",
+                  "ownerAccountId": "123456",
+                  "accountIds": [
+                    "123456"
+                  ],
+                  "region": "US",
+                  "filters": {
+                    "receivedTime": [
+                      "2026-10-01T00:00:00.000Z",
+                      "2026-10-31T23:59:59.999Z"
+                    ]
+                  },
+                  "cronExpression": "0 9 1 * ? *"
+                }
+              }
             }
           }
         }
@@ -198736,6 +198863,22 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/ReportSchedulePatchObject"
+            },
+            "examples": {
+              "changeBreakdown": {
+                "summary": "Change the breakdown",
+                "description": "Splits each report into one file per sub-account from now on. Everything else on the schedule stays the same.",
+                "value": {
+                  "breakdown": "SUBACCOUNT_NAME"
+                }
+              },
+              "removeBreakdown": {
+                "summary": "Remove the breakdown",
+                "description": "Sending `null` removes the breakdown, so files are divided by number of rows again (by default, up to 999,999 data rows per file).",
+                "value": {
+                  "breakdown": null
+                }
+              }
             }
           }
         }
@@ -205916,12 +206059,6 @@
           "ReportFileResponseResponseZip": {
             "type": "string",
             "format": "binary"
-          },
-          "ReportSchedulePatchObjectCronExpression": {
-            "type": "string",
-            "description": "When the report should run, written as a cron expression. All times are in UTC. It has 6 fields, separated by spaces: minute, hour, day-of-month, month, day-of-week, year.\n\nTwo rules to keep in mind: exactly one of day-of-month and day-of-week must be `?` (use `?` for the one you are not setting), and the year must be `*`, because schedules repeat indefinitely. For example:\n\n- `0 9 * * ? *` runs at 09:00 UTC every day.\n- `0 14 ? * MON *` runs at 14:00 UTC every Monday.\n- `0 14 27 * ? *` runs at 14:00 UTC on the 27th of every month.\n- `0 9 1 1 ? *` runs at 09:00 UTC on 1 January every year.\n\nDay-of-week can be written as a name (`MON`) or a number, where `1` is Sunday, `2` is Monday, and so on up to `7` for Saturday (so `0 14 ? * 2 *` is the same as `0 14 ? * MON *`).\n\nA report can run at most once a day, so schedules that run every hour or more often are not accepted. If you choose a numeric day of the month, it must be the 28th or earlier so that it exists in every month; use `L` for the last day.\n\n`minute` and `hour` must each be a single number (for example `0 14`), so a schedule fires once a day at most. The `day-of-month`, `month`, and `day-of-week` fields also accept lists (`MON,THU`), ranges (`MON-FRI`), and step values (`*/2`). `day-of-month` also accepts `L` (last day of the month), so `0 14 L * ? *` runs at 14:00 UTC on the last day of every month.",
-            "example": "0 14 27 * ? *",
-            "nullable": true
           },
           "MonitorSliceCallCountAllOf2": {
             "type": "object",
@@ -213787,9 +213924,9 @@
             "example": "2022-11-15T18:39:04.505Z"
           },
           "CallbackUrl": {
-            "maximum": 2000,
+            "maxLength": 500,
             "type": "string",
-            "description": "The URL that the webhook subscription will send messages to.",
+            "description": "The URL that the webhook subscription will send messages to. Must be a valid http/https URL.",
             "example": "https://your_url.com/webhookService",
             "x-client-original-format": "uri"
           },
