@@ -20,6 +20,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("accountIds") is null) { _explicitNullValueAccountIds = default!; _explicitNullProperties?.Remove("accountIds"); }
             else if (parseNode.GetChildNode("accountIds") is { } nullNodeAccountIds && nullNodeAccountIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccountIds = null;
+            if (parseNode.GetChildNode("breakdown") is null) { _explicitNullValueBreakdown = default!; _explicitNullProperties?.Remove("breakdown"); }
+            else if (parseNode.GetChildNode("breakdown") is { } nullNodeBreakdown && nullNodeBreakdown.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Breakdown = null;
             if (parseNode.GetChildNode("cronExpression") is null) { _explicitNullValueCronExpression = default!; _explicitNullProperties?.Remove("cronExpression"); }
             else if (parseNode.GetChildNode("cronExpression") is { } nullNodeCronExpression && nullNodeCronExpression.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CronExpression = null;
             if (parseNode.GetChildNode("enabled") is null) { _explicitNullValueEnabled = default!; _explicitNullProperties?.Remove("enabled"); }
@@ -52,6 +54,16 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Changes the column on which a scheduled report is split into separate files (for example, one file per location). Use one of the `value`s listed under `breakdowns` for the report in `GET /v1/reportDefinitions` (for example, `LOCATION_NAME` or `SUBACCOUNT_NAME`); any other value is rejected with a `400` response. The new breakdown applies to reports generated after the change. To stop splitting by a column, send `null`; files are then divided by number of rows (by default, up to 999,999 data rows per file). Leaving `breakdown` out of the request keeps the schedule&apos;s current breakdown.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Breakdown { get => _explicitNullValueBreakdown; set { _explicitNullValueBreakdown = value; AdditionalData?.Remove("breakdown"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("breakdown"); else _explicitNullProperties?.Remove("breakdown"); } }
+        private string? _explicitNullValueBreakdown = default!;
+#nullable restore
+#else
+        public string Breakdown { get => _explicitNullValueBreakdown; set { _explicitNullValueBreakdown = value; AdditionalData?.Remove("breakdown"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("breakdown"); else _explicitNullProperties?.Remove("breakdown"); } }
+        private string _explicitNullValueBreakdown = default!;
+#endif
         /// <summary>When the report should run, written as a cron expression. All times are in UTC. It has 6 fields, separated by spaces: minute, hour, day-of-month, month, day-of-week, year.Two rules to keep in mind: exactly one of day-of-month and day-of-week must be `?` (use `?` for the one you are not setting), and the year must be `*`, because schedules repeat indefinitely. For example:- `0 9 * * ? *` runs at 09:00 UTC every day.- `0 14 ? * MON *` runs at 14:00 UTC every Monday.- `0 14 27 * ? *` runs at 14:00 UTC on the 27th of every month.- `0 9 1 1 ? *` runs at 09:00 UTC on 1 January every year.Day-of-week can be written as a name (`MON`) or a number, where `1` is Sunday, `2` is Monday, and so on up to `7` for Saturday (so `0 14 ? * 2 *` is the same as `0 14 ? * MON *`).A report can run at most once a day, so schedules that run every hour or more often are not accepted. If you choose a numeric day of the month, it must be the 28th or earlier so that it exists in every month; use `L` for the last day.`minute` and `hour` must each be a single number (for example `0 14`), so a schedule fires once a day at most. The `day-of-month`, `month`, and `day-of-week` fields also accept lists (`MON,THU`), ranges (`MON-FRI`), and step values (`*/2`). `day-of-month` also accepts `L` (last day of the month), so `0 14 L * ? *` runs at 14:00 UTC on the last day of every month.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -123,9 +135,10 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "accountIds", n => { AccountIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "breakdown", n => { Breakdown = n.GetStringValue(); } },
                 { "cronExpression", n => { CronExpression = n.GetStringValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "endsAt", n => { EndsAt = n.GetDateTimeOffsetValue(); } },
@@ -145,6 +158,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("accountIds", AccountIds);
+            writer.WriteStringValue("breakdown", Breakdown);
             writer.WriteStringValue("cronExpression", CronExpression);
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteDateTimeOffsetValue("endsAt", EndsAt);

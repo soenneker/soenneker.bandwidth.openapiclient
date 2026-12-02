@@ -37,7 +37,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The breakdowns property</summary>
+        /// <summary>The columns on which this report can be split into separate files. Use a `value` as the `breakdown` when you run or schedule the report. An empty array means the report cannot be split.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Bandwidth.OpenApiClient.Models.ReportDefinitionObjectBreakdownsItem>? Breakdowns { get => _explicitNullValueBreakdowns; set { _explicitNullValueBreakdowns = value; AdditionalData?.Remove("breakdowns"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("breakdowns"); else _explicitNullProperties?.Remove("breakdowns"); } }
