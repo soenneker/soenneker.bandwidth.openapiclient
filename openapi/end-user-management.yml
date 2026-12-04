@@ -4164,9 +4164,9 @@ components:
         errors:
           - type: bad-request
             description: >-
-              Geo-validation is not enabled for this account. Please contact
-              customer support.
-            code: 20011
+              Geo-validation of addresses is not enabled for this account.
+              Please contact customer support.
+            code: 21037
     badRequestErrorExample:
       summary: Bad Request Error Example
       value:
@@ -4348,11 +4348,11 @@ components:
         links: []
         data: null
         errors:
-          - code: 20212
+          - code: 20911
             type: business-exception
             description: >-
-              Requirements package status should be in `VERIFIED`,
-              `AUTO_VALIDATED` status
+              The parent requirements package must be in 'VERIFIED' or
+              'AUTO_VALIDATED' status to be cloned.
     requirementsPackageGetResponseExample:
       summary: Get Requirements Package Response
       value:

@@ -138,7 +138,7 @@ paths:
     get:
       summary: Get Endpoint
       operationId: getEndpoint
-      description: Get an endpoint.
+      description: Get an endpoint, including attached notification IDs.
       tags:
         - Endpoints
       parameters:
@@ -165,7 +165,22 @@ paths:
     patch:
       summary: Update Endpoint
       operationId: updateEndpoint
-      description: Update an endpoint. Only supported in the North America (NA) region.
+      description: >-
+        Update an endpoint. Only supported in the North America (NA) region.
+
+
+        The request body is one of two shapes (not both):
+
+
+        - `action` and `addressId` — provision or unprovision an address (**202
+        Accepted**). Attachments are unchanged.
+
+        - `notificationIds` — replace the notifications attached to this
+        endpoint (**200 OK**). The array is the complete set of attached
+        notification IDs after the request (at most 3). This updates the links
+        only — the notifications themselves are unchanged and must already
+        exist. An empty array detaches all notifications. Attaching more than 3
+        returns **409 Conflict**.
       tags:
         - Endpoints
       requestBody:
@@ -175,6 +190,8 @@ paths:
         - $ref: '#/components/parameters/endpointId'
         - $ref: '#/components/parameters/regionNa'
       responses:
+        '200':
+          $ref: '#/components/responses/getEndpoint'
         '202':
           $ref: '#/components/responses/provisioningOrderUpdateEndpoint'
         '400':
@@ -187,6 +204,8 @@ paths:
           $ref: '#/components/responses/notFoundError'
         '405':
           $ref: '#/components/responses/notAllowedError'
+        '409':
+          $ref: '#/components/responses/updateEndpointConflictError'
         '429':
           $ref: '#/components/responses/tooManyRequestsError'
         '500':
@@ -1122,16 +1141,34 @@ components:
             type: string
           example:
             - '1606772208758'
-    updateEndpoint:
-      title: Update Endpoint
-      description: Update Endpoint.
+    updateEndpointProvisioning:
+      title: Update Endpoint Provisioning
+      description: >-
+        Provision or unprovision an address on this endpoint. Creates a
+        provisioning order (**202 Accepted**). Do not include `notificationIds`.
       type: object
+      additionalProperties: false
+      required:
+        - action
       properties:
         action:
           $ref: '#/components/schemas/updateAction'
         addressId:
           type: string
           example: '7888993'
+    updateEndpointNotifications:
+      title: Update Endpoint Notifications
+      description: >-
+        Replace the notifications attached to this endpoint. The array is the
+        complete set after the request (**200 OK**). An empty array detaches
+        all. Do not include `action` or `addressId`.
+      type: object
+      additionalProperties: false
+      required:
+        - notificationIds
+      properties:
+        notificationIds:
+          $ref: '#/components/schemas/endpointNotificationIds'
     addNorthAmericaAddressRequest:
       title: Add North America Address Request
       description: Add North America Address Request.
@@ -1405,6 +1442,8 @@ components:
                   - NEEDS UPDATE
                   - PRE-PROVISIONED
                 example: PROVISIONED
+              notificationIds:
+                $ref: '#/components/schemas/endpointNotificationIds'
     endpointResponse:
       title: Get Endpoint
       description: Get an endpoint.
@@ -1447,6 +1486,22 @@ components:
             - NEEDS UPDATE
             - PRE-PROVISIONED
           example: PROVISIONED
+        notificationIds:
+          $ref: '#/components/schemas/endpointNotificationIds'
+    endpointNotificationIds:
+      title: Endpoint Notification IDs
+      description: >-
+        IDs of existing emergency notifications attached to this endpoint. At
+        most 3. Replacing this array attaches and detaches links only; the
+        notifications themselves are unchanged. North America only.
+      type: array
+      maxItems: 3
+      nullable: true
+      items:
+        type: string
+      example:
+        - Notification1
+        - Notification2
     listAddresses:
       title: List Addresses
       description: List Addresses.
@@ -2919,10 +2974,18 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/updateEndpoint'
+            oneOf:
+              - $ref: '#/components/schemas/updateEndpointProvisioning'
+              - $ref: '#/components/schemas/updateEndpointNotifications'
+          examples:
+            provisionEndpoint:
+              $ref: '#/components/examples/updateEndpointProvisionRequest'
+            replaceEndpointNotifications:
+              $ref: '#/components/examples/updateEndpointNotificationsRequest'
       description: >-
-        Update endpoint context, associate (PROVISION) or dissociate
-        (UNPROVISION) address using an address id.
+        One of two shapes: `action` and `addressId` to associate (PROVISION) or
+        dissociate (UNPROVISION) an address (**202**), or `notificationIds` to
+        replace attached notification IDs (**200**). Do not send both.
     deleteEndpoints:
       content:
         application/json:
@@ -3214,6 +3277,17 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/endUserMappingResponse'
+    updateEndpointConflictError:
+      description: >-
+        Conflict — the endpoint already has the maximum of 3 notifications
+        attached.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/genericError'
+          examples:
+            maxNotificationsExceededErrorExample:
+              $ref: '#/components/examples/maxNotificationsExceededErrorExample'
     badRequestError:
       description: Bad Request
       content:
@@ -3499,6 +3573,8 @@ components:
             country: US
             addressId: '7888993'
             provisioningStatus: PROVISIONED
+            notificationIds:
+              - Notification1
           - id: JDF9223kslemm23432
             accountId: '5001232'
             phoneNumber: '+13035554322'
@@ -3865,6 +3941,31 @@ components:
             updatedBy: JJ
             updated: '2022-05-18T08:59:04Z'
             note: message
+    updateEndpointProvisionRequest:
+      summary: Provision or unprovision an address (202 Accepted)
+      value:
+        action: PROVISION
+        addressId: '7888993'
+    updateEndpointNotificationsRequest:
+      summary: Replace attached notifications (200 OK)
+      value:
+        notificationIds:
+          - Notification1
+          - Notification2
+    maxNotificationsExceededErrorExample:
+      summary: >-
+        A 409 returned when an endpoint already has the maximum number of
+        notifications attached
+      value:
+        links: []
+        data: null
+        errors:
+          - id: optional-error-id
+            type: max-notifications-exceeded
+            description: >-
+              An endpoint can have at most 3 notifications attached. Detach a
+              notification before attaching another.
+            code: 8114
     badRequestErrorExample:
       summary: An example of a generic Bad Request Error
       value:

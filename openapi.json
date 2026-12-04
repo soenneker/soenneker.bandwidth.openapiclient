@@ -7084,7 +7084,7 @@
           "Endpoints"
         ],
         "summary": "Get Endpoint",
-        "description": "Get an endpoint.",
+        "description": "Get an endpoint, including attached notification IDs.",
         "operationId": "emergency_provisioning_GetEndpoint",
         "parameters": [
           {
@@ -7158,7 +7158,7 @@
           "Endpoints"
         ],
         "summary": "Update Endpoint",
-        "description": "Update an endpoint. Only supported in the North America (NA) region.",
+        "description": "Update an endpoint. Only supported in the North America (NA) region.\n\nThe request body is one of two shapes (not both):\n\n- `action` and `addressId` — provision or unprovision an address (**202 Accepted**). Attachments are unchanged.\n- `notificationIds` — replace the notifications attached to this endpoint (**200 OK**). The array is the complete set of attached notification IDs after the request (at most 3). This updates the links only — the notifications themselves are unchanged and must already exist. An empty array detaches all notifications. Attaching more than 3 returns **409 Conflict**.",
         "operationId": "emergency_provisioning_UpdateEndpoint",
         "parameters": [
           {
@@ -7188,8 +7188,31 @@
           "$ref": "#/components/requestBodies/updateEndpoint"
         },
         "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateEndpointSuccessResponse"
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/EndpointResponse"
+                }
+              }
+            }
+          },
           "202": {
-            "$ref": "#/components/responses/provisioningOrderUpdateEndpoint"
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateEndpointSuccessResponse"
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/ProvisioningOrderUpdateEndpointResponse"
+                }
+              }
+            }
           },
           "400": {
             "$ref": "#/components/responses/emergency_provisioning_badRequestError"
@@ -7206,22 +7229,14 @@
           "405": {
             "$ref": "#/components/responses/emergency_provisioning_notAllowedError"
           },
+          "409": {
+            "$ref": "#/components/responses/updateEndpointConflictError"
+          },
           "429": {
             "$ref": "#/components/responses/emergency_provisioning_tooManyRequestsError"
           },
           "500": {
             "$ref": "#/components/responses/emergency_provisioning_internalServerError"
-          },
-          "200": {
-            "description": "Accepted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProvisioningOrderUpdateEndpointResponse"
-                }
-              }
-            },
-            "x-client-success-response-status": "202"
           }
         },
         "security": [
@@ -68939,8 +68954,11 @@
         },
         "description": "Delete Endpoints."
       },
-      "UpdateEndpointBody": {
-        "title": "Update Endpoint",
+      "UpdateEndpointProvisioning": {
+        "title": "Update Endpoint Provisioning",
+        "required": [
+          "action"
+        ],
         "type": "object",
         "properties": {
           "action": {
@@ -68951,7 +68969,26 @@
             "example": "7888993"
           }
         },
-        "description": "Update Endpoint."
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Provision or unprovision an address on this endpoint. Creates a provisioning order (**202 Accepted**). Do not include `notificationIds`."
+      },
+      "UpdateEndpointNotifications": {
+        "title": "Update Endpoint Notifications",
+        "required": [
+          "notificationIds"
+        ],
+        "type": "object",
+        "properties": {
+          "notificationIds": {
+            "$ref": "#/components/schemas/EndpointNotificationIds"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Replace the notifications attached to this endpoint. The array is the complete set after the request (**200 OK**). An empty array detaches all. Do not include `action` or `addressId`."
       },
       "AddNorthAmericaAddressRequest": {
         "title": "Add North America Address Request",
@@ -69274,9 +69311,24 @@
           },
           "provisioningStatus": {
             "$ref": "#/components/schemas/EndpointResponseProvisioningStatus"
+          },
+          "notificationIds": {
+            "$ref": "#/components/schemas/EndpointNotificationIds"
           }
         },
         "description": "Get an endpoint."
+      },
+      "EndpointNotificationIds": {
+        "title": "Endpoint Notification IDs",
+        "maxItems": 3,
+        "type": [
+          "null",
+          "array"
+        ],
+        "items": {
+          "type": "string"
+        },
+        "description": "IDs of existing emergency notifications attached to this endpoint. At most 3. Replacing this array attaches and detaches links only; the notifications themselves are unchanged. North America only."
       },
       "ListAddressesBody": {
         "title": "List Addresses",
@@ -71256,6 +71308,16 @@
           }
         ]
       },
+      "UpdateEndpointRequest": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateEndpointProvisioning"
+          },
+          {
+            "$ref": "#/components/schemas/UpdateEndpointNotifications"
+          }
+        ]
+      },
       "AddAddressRequest": {
         "oneOf": [
           {
@@ -71578,6 +71640,9 @@
           },
           "provisioningStatus": {
             "$ref": "#/components/schemas/ListEndpointsEndpointsItemProvisioningStatus"
+          },
+          "notificationIds": {
+            "$ref": "#/components/schemas/EndpointNotificationIds"
           }
         }
       },
@@ -72240,6 +72305,16 @@
             }
           ]
         }
+      },
+      "UpdateEndpointSuccessResponse": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/emergency_provisioning_EndpointResponse"
+          },
+          {
+            "$ref": "#/components/schemas/ProvisioningOrderUpdateEndpointResponse"
+          }
+        ]
       },
       "SortEnum": {
         "enum": [
@@ -156330,6 +156405,21 @@
           }
         }
       },
+      "updateEndpointConflictError": {
+        "description": "Conflict — the endpoint already has the maximum of 3 notifications attached.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/emergency_provisioning_GenericError"
+            },
+            "examples": {
+              "maxNotificationsExceededErrorExample": {
+                "$ref": "#/components/examples/maxNotificationsExceededErrorExample"
+              }
+            }
+          }
+        }
+      },
       "emergency_provisioning_badRequestError": {
         "description": "Bad Request",
         "content": {
@@ -182149,7 +182239,10 @@
               "updated": "2016-06-22T16:33:21.959Z",
               "country": "US",
               "addressId": "7888993",
-              "provisioningStatus": "PROVISIONED"
+              "provisioningStatus": "PROVISIONED",
+              "notificationIds": [
+                "Notification1"
+              ]
             },
             {
               "id": "JDF9223kslemm23432",
@@ -182642,6 +182735,37 @@
           ]
         }
       },
+      "updateEndpointProvisionRequest": {
+        "summary": "Provision or unprovision an address (202 Accepted)",
+        "value": {
+          "action": "PROVISION",
+          "addressId": "7888993"
+        }
+      },
+      "updateEndpointNotificationsRequest": {
+        "summary": "Replace attached notifications (200 OK)",
+        "value": {
+          "notificationIds": [
+            "Notification1",
+            "Notification2"
+          ]
+        }
+      },
+      "maxNotificationsExceededErrorExample": {
+        "summary": "A 409 returned when an endpoint already has the maximum number of notifications attached",
+        "value": {
+          "links": [ ],
+          "data": null,
+          "errors": [
+            {
+              "id": "optional-error-id",
+              "type": "max-notifications-exceeded",
+              "description": "An endpoint can have at most 3 notifications attached. Detach a notification before attaching another.",
+              "code": 8114
+            }
+          ]
+        }
+      },
       "emergency_provisioning_badRequestErrorExample": {
         "summary": "An example of a generic Bad Request Error",
         "value": {
@@ -182791,8 +182915,8 @@
           "errors": [
             {
               "type": "bad-request",
-              "description": "Geo-validation is not enabled for this account. Please contact customer support.",
-              "code": 20011
+              "description": "Geo-validation of addresses is not enabled for this account. Please contact customer support.",
+              "code": 21037
             }
           ]
         }
@@ -183045,9 +183169,9 @@
           "data": null,
           "errors": [
             {
-              "code": 20212,
+              "code": 20911,
               "type": "business-exception",
-              "description": "Requirements package status should be in `VERIFIED`, `AUTO_VALIDATED` status"
+              "description": "The parent requirements package must be in 'VERIFIED' or 'AUTO_VALIDATED' status to be cloned."
             }
           ]
         }
@@ -198140,11 +198264,19 @@
         }
       },
       "updateEndpoint": {
-        "description": "Update endpoint context, associate (PROVISION) or dissociate (UNPROVISION) address using an address id.",
+        "description": "One of two shapes: `action` and `addressId` to associate (PROVISION) or dissociate (UNPROVISION) an address (**202**), or `notificationIds` to replace attached notification IDs (**200**). Do not send both.",
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/UpdateEndpointBody"
+              "$ref": "#/components/schemas/UpdateEndpointRequest"
+            },
+            "examples": {
+              "provisionEndpoint": {
+                "$ref": "#/components/examples/updateEndpointProvisionRequest"
+              },
+              "replaceEndpointNotifications": {
+                "$ref": "#/components/examples/updateEndpointNotificationsRequest"
+              }
             }
           }
         }
@@ -218105,6 +218237,9 @@
               "stirShaken": {
                 "$ref": "#/components/schemas/StirShaken"
               },
+              "identity": {
+                "$ref": "#/components/schemas/InboundIdentity"
+              },
               "uui": {
                 "maxLength": 256,
                 "type": "string",
@@ -219182,6 +219317,12 @@
                 "example": "99759086-1335-11ed-9bcf-5f7d464e91af"
               }
             }
+          },
+          "InboundIdentity": {
+            "type": "string",
+            "description": "The STIR/SHAKEN `Identity` header value for the inbound call, including its `info`, `alg` and `ppt`\nparameters. Only present when the\n[Inbound Transit Identity Header Service](https://www.bandwidth.com/support/en/articles/12823012-stir-shaken-transit-identity-header-services)\nis turned on for the Location of the called telephone number and the call was signed by the\noriginating carrier. If the call has more than one `Identity` header, only the first is included.",
+            "nullable": true,
+            "example": "eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9idy1zaGFrZW4tY2VydC1wdWIuczMuYW1hem9uYXdzLmNvbS9iYW5kd2lkdGgtc2hha2VuLWNlcnRfMjAyMzA3MTYucGVtIn0.eyJhdHRlc3QiOiJBIiwiZGVzdCI6eyJ0biI6WyIxOTg0MjgyMDI4MCJdfSwiaWF0IjoxNjU2NTM0MzM2LCJvcmlnIjp7InRuIjoiMTkxOTQ0NDI2ODMifSwib3JpZ2lkIjoiNDk0NTlhOGEtNDJmNi0zNTFjLTkzNjEtYWRmNTdhOWUwOGNhIn0.56un9sRw_uH-sbJvnUsqdevlVxbOVjn8MVlGTlBMicjaZuRRwxfiNp-C9zYCMKTTCbc-QdYPN05F61XNVN4D3w;info=<https://bw-shaken-cert-pub.s3.amazonaws.com/bandwidth-shaken-cert_20230716.pem>;alg=ES256;ppt=shaken"
           },
           "Uui": {
             "maxLength": 256,

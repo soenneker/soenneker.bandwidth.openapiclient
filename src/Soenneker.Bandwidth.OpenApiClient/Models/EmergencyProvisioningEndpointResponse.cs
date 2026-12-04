@@ -32,6 +32,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             else if (parseNode.GetChildNode("lang") is { } nullNodeLang && nullNodeLang.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Lang = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("notificationIds") is null) { _explicitNullValueNotificationIds = default!; _explicitNullProperties?.Remove("notificationIds"); }
+            else if (parseNode.GetChildNode("notificationIds") is { } nullNodeNotificationIds && nullNodeNotificationIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NotificationIds = null;
             if (parseNode.GetChildNode("phoneNumber") is null) { _explicitNullValuePhoneNumber = default!; _explicitNullProperties?.Remove("phoneNumber"); }
             else if (parseNode.GetChildNode("phoneNumber") is { } nullNodePhoneNumber && nullNodePhoneNumber.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PhoneNumber = null;
             if (parseNode.GetChildNode("provisioningStatus") is null) { _explicitNullValueProvisioningStatus = default!; _explicitNullProperties?.Remove("provisioningStatus"); }
@@ -105,6 +107,16 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
+        /// <summary>IDs of existing emergency notifications attached to this endpoint. At most 3. Replacing this array attaches and detaches links only; the notifications themselves are unchanged. North America only.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? NotificationIds { get => _explicitNullValueNotificationIds; set { _explicitNullValueNotificationIds = value; AdditionalData?.Remove("notificationIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notificationIds"); else _explicitNullProperties?.Remove("notificationIds"); } }
+        private List<string>? _explicitNullValueNotificationIds = default!;
+#nullable restore
+#else
+        public List<string> NotificationIds { get => _explicitNullValueNotificationIds; set { _explicitNullValueNotificationIds = value; AdditionalData?.Remove("notificationIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notificationIds"); else _explicitNullProperties?.Remove("notificationIds"); } }
+        private List<string> _explicitNullValueNotificationIds = default!;
+#endif
         /// <summary>The phoneNumber property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -144,7 +156,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "accountId", n => { AccountId = n.GetStringValue(); } },
                 { "addressId", n => { AddressId = n.GetStringValue(); } },
@@ -153,6 +165,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "lang", n => { Lang = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "notificationIds", n => { NotificationIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "phoneNumber", n => { PhoneNumber = n.GetStringValue(); } },
                 { "provisioningStatus", n => { var parsed = n.GetEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.EndpointResponseProvisioningStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueProvisioningStatus = default; _explicitNullProperties?.Remove("provisioningStatus"); AdditionalData["provisioningStatus"] = unknown; } else { ProvisioningStatus = parsed; AdditionalData.Remove("provisioningStatus"); } } },
                 { "updated", n => { Updated = n.GetDateTimeOffsetValue(); } },
@@ -172,6 +185,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("lang", Lang);
             writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfPrimitiveValues<string>("notificationIds", NotificationIds);
             writer.WriteStringValue("phoneNumber", PhoneNumber);
             writer.WriteEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.EndpointResponseProvisioningStatus>("provisioningStatus", ProvisioningStatus);
             writer.WriteDateTimeOffsetValue("updated", Updated);
