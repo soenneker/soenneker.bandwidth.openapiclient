@@ -199,7 +199,7 @@ paths:
 
         - **TelephoneNumbers**:  
           - A list of telephone numbers as an array of strings.  
-          - Each string is an E.164 formatted telephone number. If not E.164, assumes NANP 10-digit format.
+          - Each string is an E.164 formatted telephone number.
         - **PortOutPasscode**: `[{custom string value} | UNCHANGED |
         SYSTEM_DEFAULT]`
 
@@ -1056,7 +1056,8 @@ components:
           type: array
           items:
             type: string
-            description: E-164 TNs
+            description: E.164 formatted phone number, including a leading '+'.
+            example: '+15551234567'
     tnOptionGroupJsonVcpDisabledRequest:
       type: object
       properties:
@@ -1204,7 +1205,8 @@ components:
           type: array
           items:
             type: string
-            description: E164 TNs
+            description: E.164 formatted phone number, including a leading '+'.
+            example: '+15551234567'
     tnOptionGroupJsonVcpDisabledResponse:
       type: object
       properties:
@@ -1352,7 +1354,8 @@ components:
           type: array
           items:
             type: string
-            description: E164 TNs
+            description: E.164 formatted phone number, including a leading '+'.
+            example: '+15551234567'
     originationRoutePlanJson:
       type: object
       description: >-
@@ -1908,7 +1911,8 @@ components:
           type: array
           items:
             type: string
-            description: 10-digit TN
+            description: E.164 formatted phone number, including a leading '+'.
+            example: '+15551234567'
             xml:
               name: TelephoneNumber
     tnOptionGroupVcpDisabledXml:
@@ -2059,7 +2063,8 @@ components:
           type: array
           items:
             type: string
-            description: 10-digit TN
+            description: E.164 formatted phone number, including a leading '+'.
+            example: '+15551234567'
             xml:
               name: TelephoneNumber
     orderSummary:

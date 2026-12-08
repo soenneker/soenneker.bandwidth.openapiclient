@@ -22799,7 +22799,7 @@
           "TN Options"
         ],
         "summary": "Create TN Options order",
-        "description": "Create TN Options order to assign line features to the telephone number.\n\n**The two data elements in the submission are:**\n- **TnOptionGroups**: A list of TnOptionGroup objects, each containing a list of telephone numbers and a set of TN Options to assign to all TNs in the list.\n- **CustomerOrderId**: Optional customer-defined reference ID for this order. Only alphanumeric values, dashes, and spaces are allowed. Max length is 255 characters (JSON) or 40 characters (XML). Not unique — Bandwidth applies no uniqueness constraint, so multiple orders may share the same value. Each order receives its own unique Bandwidth-assigned `orderId`.\n\n**Valid attributes for TnOptionGroup object:**\n\n| XML Attribute             | JSON Name               | Product     | Number Region | VCP Support        |\n|-------------------------- |-------------------------|-------------|---------------|--------------------|\n| TelephoneNumbers          | phoneNumbers            |             |               | Both               |\n| PortOutPasscode           | portOutPasscode         | Numbers     | NANP          | Both               |\n| Protected                 | protected               | Numbers     | NANP          | Both               |\n| Sms                       | sms                     | Messaging   |               | Both               |\n| A2pSettings               | a2pSettings             | Messaging   | NANP          | Both               |\n| NNID                      | nnid                    | Messaging   | NANP          | Both               |\n| ESPID                     | espid                   | Voice       | NANP          | VCP Disabled Only  |\n| CallForward               | callForward             | Voice       |               | VCP Disabled Only  |\n| CallVerificationEnabled   | callVerificationEnabled | Voice       | NANP          | VCP Disabled Only  |\n| CallingNameDisplay        | callingNameDisplay      | Voice       | NANP          | VCP Disabled Only  |\n| FinalDestinationUri       | finalDestinationUri     | Voice       | NANP          | VCP Disabled Only  |\n| NumberFormat              | numberFormat            | Voice       | NANP          | VCP Disabled Only  |\n| OriginationRoutePlan      | originationRoutePlan    | Voice       | NANP          | VCP Disabled Only  |\n| PindropEnabled            | pindropEnabled          | Voice       | NANP          | VCP Disabled Only  |\n| RPIDFormat                | rpidFormat              | Voice       | NANP          | VCP Disabled Only  |\n| RewriteUser               | rewriteUser             | Voice       | NANP          | VCP Disabled Only  |\n\n**Valid attributes for A2P Settings object:**\n\n| XML Attribute             | JSON Name               | Product     | Number Region | VCP Support        |\n|-------------------------- |-------------------------|-------------|---------------|--------------------|\n| CampaignId                | campaignId              | Messaging   | NANP          | Both\n| Action                    | action                  | Messaging   | NANP          | Both               |\n\n**Valid attributes for Origination Route Plan object:**\n\n| XML Attribute             | JSON Name               | Product     | Number Region | VCP Support        |\n|-------------------------- |-------------------------|-------------|---------------|--------------------|\n| Id                        | id                      | Voice       | NANP          | VCP Disabled Only  |\n| Action                    | action                  | Voice       | NANP          | VCP Disabled Only  |\n| Route (object)            | route                   | Voice       | NANP          | VCP Disabled Only  |\n\n**Valid attributes for Route object:**\n\n| XML Attribute             | JSON Name               | Product     | Number Region | VCP Support        |\n|-------------------------- |-------------------------|-------------|---------------|--------------------|\n| Name                      | name                    | Voice       | NANP          | VCP Disabled Only  |\n| Endpoint                  | endpoint                | Voice       | NANP          | VCP Disabled Only  |\n| Priority                  | priority                | Voice       | NANP          | VCP Disabled Only  |\n| Weight                    | weight                  | Voice       | NANP          | VCP Disabled Only  |\n| EndpointType              | endpointType            | Voice       | NANP          | VCP Disabled Only  |\n\n\nWhen attributes tagged NANP are passed in the request body, only North American Numbering Plan phone numbers are allowed and updated.\n\n**Values for each TnOptionGroup object attribute:**\n- **TelephoneNumbers**:  \n  - A list of telephone numbers as an array of strings.  \n  - Each string is an E.164 formatted telephone number. If not E.164, assumes NANP 10-digit format.\n- **PortOutPasscode**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n- **Protected**: `[true | false | UNCHANGED | SYSTEM_DEFAULT]`\n- **Sms**: `[ON | OFF | UNCHANGED]`\n- **NNID**: `[{custom integer value} | UNCHANGED | SYSTEM_DEFAULT]`\n- **CallForward**: `[10-digit phone number (string)  | UNCHANGED | SYSTEM_DEFAULT]`\n- **CallVerificationEnabled**: `[true | false]`\n- **CallingNameDisplay**: `[ON | OFF | UNCHANGED | SYSTEM_DEFAULT]`\n- **ESPID**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n- **FinalDestinationUri**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n- **NumberFormat**: `[10DIGIT | 11DIGIT | E164 | UNCHANGED | SYSTEM_DEFAULT]`\n- **OriginationRoutePlan**: `object`\n    - **Id**: UUID that Bandwidth generates to identify the route plan.\n    - **Action**: `[UNCHANGED | OFF | AS_SPECIFIED]`\n    - **Route**:\n        - **Name**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n        - **Endpoint**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n        - **Priority**: `[1-1000]`\n        - **Weight**: `[1-1000]`\n        - **EndpointType**: `[TN | IPv4 | SIP | FQDN]`\n- **A2PSettings**: `object`\n  - **CampaignId**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n  - **Action**: `[UNCHANGED | SYSTEM_DEFAULT | OFF | DELETE | AS_SPECIFIED]`\n- **PindropEnabled**: `[true | false]`\n- **RPIDFormat**: `[10DIGIT | 11DIGIT | E164 | UNCHANGED | SYSTEM_DEFAULT]`\n- **RewriteUser**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n- For all the above attributes:  \n  - `SYSTEM_DEFAULT`: Removes the element profile value, reverting the TN to default system behavior.  \n  - `UNCHANGED`: Value remains unchanged (read before write model. Leaving the element out of the payload is equivalent to `UNCHANGED`).\n\n**A2pSettings attribute actions:**\n\n| Number attribute | Action value   | Description of action                                                                                            |\n|------------------|----------------|------------------------------------------------------------------------------------------------------------------|\n| LongCode         | SYSTEM_DEFAULT | Removes the per-TN A2P attributes, and it reverts to the Location/SIP Peer characteristics.                      |\n| LongCode         | AS_SPECIFIED   | Sets the message class and campaign ID - this is the default if unspecified.                                     |\n| LongCode         | OFF            | Will set the TN as a 'P' TN. Any values for Class or Campaign ID are not valid.                                  |\n| LongCode         | DELETE         | Will delete the campaign ID from TN. Any values for Class or Campaign ID are not valid.                          |\n| LongCode         | UNCHANGED      | Do nothing with respect to A2P.                                                                                  |\n| TollFree         | SYSTEM_DEFAULT | Removes the per-TN A2P attributes, and it reverts to the Location/SIP Peer characteristics.                      |\n| TollFree         | AS_SPECIFIED   | Sets the message class and campaign ID - this is the default if unspecified.                                     |\n| TollFree         | OFF            | If set to is 'ON', this is valid for Toll Free numbers. If set to 'OFF', this is invalid for Toll Free Numbers.  |\n| TollFree         | UNCHANGED      | Do nothing with respect to A2P.                                                                                  |\n",
+        "description": "Create TN Options order to assign line features to the telephone number.\n\n**The two data elements in the submission are:**\n- **TnOptionGroups**: A list of TnOptionGroup objects, each containing a list of telephone numbers and a set of TN Options to assign to all TNs in the list.\n- **CustomerOrderId**: Optional customer-defined reference ID for this order. Only alphanumeric values, dashes, and spaces are allowed. Max length is 255 characters (JSON) or 40 characters (XML). Not unique — Bandwidth applies no uniqueness constraint, so multiple orders may share the same value. Each order receives its own unique Bandwidth-assigned `orderId`.\n\n**Valid attributes for TnOptionGroup object:**\n\n| XML Attribute             | JSON Name               | Product     | Number Region | VCP Support        |\n|-------------------------- |-------------------------|-------------|---------------|--------------------|\n| TelephoneNumbers          | phoneNumbers            |             |               | Both               |\n| PortOutPasscode           | portOutPasscode         | Numbers     | NANP          | Both               |\n| Protected                 | protected               | Numbers     | NANP          | Both               |\n| Sms                       | sms                     | Messaging   |               | Both               |\n| A2pSettings               | a2pSettings             | Messaging   | NANP          | Both               |\n| NNID                      | nnid                    | Messaging   | NANP          | Both               |\n| ESPID                     | espid                   | Voice       | NANP          | VCP Disabled Only  |\n| CallForward               | callForward             | Voice       |               | VCP Disabled Only  |\n| CallVerificationEnabled   | callVerificationEnabled | Voice       | NANP          | VCP Disabled Only  |\n| CallingNameDisplay        | callingNameDisplay      | Voice       | NANP          | VCP Disabled Only  |\n| FinalDestinationUri       | finalDestinationUri     | Voice       | NANP          | VCP Disabled Only  |\n| NumberFormat              | numberFormat            | Voice       | NANP          | VCP Disabled Only  |\n| OriginationRoutePlan      | originationRoutePlan    | Voice       | NANP          | VCP Disabled Only  |\n| PindropEnabled            | pindropEnabled          | Voice       | NANP          | VCP Disabled Only  |\n| RPIDFormat                | rpidFormat              | Voice       | NANP          | VCP Disabled Only  |\n| RewriteUser               | rewriteUser             | Voice       | NANP          | VCP Disabled Only  |\n\n**Valid attributes for A2P Settings object:**\n\n| XML Attribute             | JSON Name               | Product     | Number Region | VCP Support        |\n|-------------------------- |-------------------------|-------------|---------------|--------------------|\n| CampaignId                | campaignId              | Messaging   | NANP          | Both\n| Action                    | action                  | Messaging   | NANP          | Both               |\n\n**Valid attributes for Origination Route Plan object:**\n\n| XML Attribute             | JSON Name               | Product     | Number Region | VCP Support        |\n|-------------------------- |-------------------------|-------------|---------------|--------------------|\n| Id                        | id                      | Voice       | NANP          | VCP Disabled Only  |\n| Action                    | action                  | Voice       | NANP          | VCP Disabled Only  |\n| Route (object)            | route                   | Voice       | NANP          | VCP Disabled Only  |\n\n**Valid attributes for Route object:**\n\n| XML Attribute             | JSON Name               | Product     | Number Region | VCP Support        |\n|-------------------------- |-------------------------|-------------|---------------|--------------------|\n| Name                      | name                    | Voice       | NANP          | VCP Disabled Only  |\n| Endpoint                  | endpoint                | Voice       | NANP          | VCP Disabled Only  |\n| Priority                  | priority                | Voice       | NANP          | VCP Disabled Only  |\n| Weight                    | weight                  | Voice       | NANP          | VCP Disabled Only  |\n| EndpointType              | endpointType            | Voice       | NANP          | VCP Disabled Only  |\n\n\nWhen attributes tagged NANP are passed in the request body, only North American Numbering Plan phone numbers are allowed and updated.\n\n**Values for each TnOptionGroup object attribute:**\n- **TelephoneNumbers**:  \n  - A list of telephone numbers as an array of strings.  \n  - Each string is an E.164 formatted telephone number.\n- **PortOutPasscode**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n- **Protected**: `[true | false | UNCHANGED | SYSTEM_DEFAULT]`\n- **Sms**: `[ON | OFF | UNCHANGED]`\n- **NNID**: `[{custom integer value} | UNCHANGED | SYSTEM_DEFAULT]`\n- **CallForward**: `[10-digit phone number (string)  | UNCHANGED | SYSTEM_DEFAULT]`\n- **CallVerificationEnabled**: `[true | false]`\n- **CallingNameDisplay**: `[ON | OFF | UNCHANGED | SYSTEM_DEFAULT]`\n- **ESPID**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n- **FinalDestinationUri**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n- **NumberFormat**: `[10DIGIT | 11DIGIT | E164 | UNCHANGED | SYSTEM_DEFAULT]`\n- **OriginationRoutePlan**: `object`\n    - **Id**: UUID that Bandwidth generates to identify the route plan.\n    - **Action**: `[UNCHANGED | OFF | AS_SPECIFIED]`\n    - **Route**:\n        - **Name**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n        - **Endpoint**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n        - **Priority**: `[1-1000]`\n        - **Weight**: `[1-1000]`\n        - **EndpointType**: `[TN | IPv4 | SIP | FQDN]`\n- **A2PSettings**: `object`\n  - **CampaignId**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n  - **Action**: `[UNCHANGED | SYSTEM_DEFAULT | OFF | DELETE | AS_SPECIFIED]`\n- **PindropEnabled**: `[true | false]`\n- **RPIDFormat**: `[10DIGIT | 11DIGIT | E164 | UNCHANGED | SYSTEM_DEFAULT]`\n- **RewriteUser**: `[{custom string value} | UNCHANGED | SYSTEM_DEFAULT]`\n- For all the above attributes:  \n  - `SYSTEM_DEFAULT`: Removes the element profile value, reverting the TN to default system behavior.  \n  - `UNCHANGED`: Value remains unchanged (read before write model. Leaving the element out of the payload is equivalent to `UNCHANGED`).\n\n**A2pSettings attribute actions:**\n\n| Number attribute | Action value   | Description of action                                                                                            |\n|------------------|----------------|------------------------------------------------------------------------------------------------------------------|\n| LongCode         | SYSTEM_DEFAULT | Removes the per-TN A2P attributes, and it reverts to the Location/SIP Peer characteristics.                      |\n| LongCode         | AS_SPECIFIED   | Sets the message class and campaign ID - this is the default if unspecified.                                     |\n| LongCode         | OFF            | Will set the TN as a 'P' TN. Any values for Class or Campaign ID are not valid.                                  |\n| LongCode         | DELETE         | Will delete the campaign ID from TN. Any values for Class or Campaign ID are not valid.                          |\n| LongCode         | UNCHANGED      | Do nothing with respect to A2P.                                                                                  |\n| TollFree         | SYSTEM_DEFAULT | Removes the per-TN A2P attributes, and it reverts to the Location/SIP Peer characteristics.                      |\n| TollFree         | AS_SPECIFIED   | Sets the message class and campaign ID - this is the default if unspecified.                                     |\n| TollFree         | OFF            | If set to is 'ON', this is valid for Toll Free numbers. If set to 'OFF', this is invalid for Toll Free Numbers.  |\n| TollFree         | UNCHANGED      | Do nothing with respect to A2P.                                                                                  |\n",
         "operationId": "line_features_CreateTnOptionOrder",
         "parameters": [
           {
@@ -30078,6 +30078,230 @@
                 }
               }
             }
+          }
+        },
+        "security": [
+          {
+            "my_numbers_Basic": [ ]
+          },
+          {
+            "my_numbers_Bearer": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2",
+            "description": "Production"
+          }
+        ]
+      }
+    },
+    "/my-numbers/phoneNumbers/accounts/{accountId}/search": {
+      "post": {
+        "tags": [
+          "My Numbers"
+        ],
+        "summary": "Search phone numbers",
+        "description": "Phone number search operations.\n\nUse the `Accept` request header to specify the response format:\n- `application/json` (default) — a single page of up to `pageSize` results. Pagination is cursor-based: omit `afterCursor` for the first page, then pass the previous response's `data.nextAfterCursor` as `afterCursor` to get the next page. Continue until a response has no `data.nextAfterCursor`; it is omitted only when a page returns no results, so the final request may return an empty `phoneNumbers` array.\n- `text/csv` — the entire matching result set, streamed as a single CSV response. `pageSize` and `afterCursor` are ignored (the export always starts from the beginning and pages internally); columns are driven by `fieldsToReturn`, in the order given (or a default column set if omitted).",
+        "operationId": "my_numbers_SearchPhoneNumbers",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "User's account ID.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1234567
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/searchPhoneNumbersRequestBody"
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Content-Disposition": {
+                "description": "Present when the response is a CSV file download (requested via an `Accept` header of `text/csv`). Contains the suggested filename for the export.",
+                "schema": {
+                  "type": "string",
+                  "example": "attachment; filename=\"phone-numbers-export.csv\""
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneNumbersSearch200Response"
+                },
+                "example": {
+                  "data": {
+                    "count": 1,
+                    "phoneNumbers": [
+                      {
+                        "accountId": 9902592,
+                        "phoneNumber": "+19198675309",
+                        "subAccountId": 12345,
+                        "countryCodeA3": "USA",
+                        "locationId": 537304,
+                        "phoneNumberType": "MOBILE",
+                        "status": "Inservice",
+                        "tags": [
+                          {
+                            "accountId": 9902592,
+                            "tagName": "department",
+                            "tagValue": "support"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "errors": [ ],
+                  "links": [
+                    {
+                      "href": "https://api.bandwidth.com/api/v2/phoneNumbers/accounts/9902592/search",
+                      "method": "POST",
+                      "rel": "self"
+                    }
+                  ],
+                  "page": {
+                    "pageSize": 100
+                  }
+                }
+              }
+            },
+            "x-client-original-non-json-content": {
+              "text/csv": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchPhoneNumbers200ResponseCsvContent"
+                },
+                "examples": {
+                  "csv": {
+                    "summary": "CSV export with default columns",
+                    "value": "phoneNumber,accountId,subAccountId,locationId,status,phoneNumberType,countryCodeA3\n+19198675309,9902592,12345,537304,Inservice,MOBILE,USA\n"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/my_numbers_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/my_numbers_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/my_numbers_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found",
+            "$ref": "#/components/responses/my_numbers_notFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/my_numbers_methodNotAllowedError"
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "$ref": "#/components/responses/notAcceptableError"
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "$ref": "#/components/responses/unsupportedMediaTypeError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/my_numbers_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/my_numbers_internalServerError"
+          }
+        },
+        "security": [
+          {
+            "my_numbers_Basic": [ ]
+          },
+          {
+            "my_numbers_Bearer": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2",
+            "description": "Production"
+          }
+        ]
+      }
+    },
+    "/my-numbers/phoneNumbers/accounts/{accountId}/count": {
+      "post": {
+        "tags": [
+          "My Numbers"
+        ],
+        "summary": "Count phone numbers using array of query criteria, aggregated by requested fields",
+        "description": "Account-scoped phone number aggregation. Returns a total count of matching phone numbers plus a breakdown bucketed by the requested `aggregationCriteria`, optionally scoped by `queryCriteria`. `accountId` cannot be used as a `queryCriteria` parameter on this endpoint.",
+        "operationId": "my_numbers_CountPhoneNumbers",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "User's account ID.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1234567
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/countPhoneNumbersRequestBody"
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "$ref": "#/components/responses/countPhoneNumbers200"
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/my_numbers_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/my_numbers_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/my_numbers_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found",
+            "$ref": "#/components/responses/my_numbers_notFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/my_numbers_methodNotAllowedError"
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "$ref": "#/components/responses/notAcceptableError"
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "$ref": "#/components/responses/unsupportedMediaTypeError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/my_numbers_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/my_numbers_internalServerError"
           }
         },
         "security": [
@@ -93579,7 +93803,8 @@
             "type": "array",
             "items": {
               "type": "string",
-              "description": "E-164 TNs"
+              "description": "E.164 formatted phone number, including a leading '+'.",
+              "example": "+15551234567"
             }
           }
         }
@@ -93636,7 +93861,8 @@
             "type": "array",
             "items": {
               "type": "string",
-              "description": "E164 TNs"
+              "description": "E.164 formatted phone number, including a leading '+'.",
+              "example": "+15551234567"
             }
           }
         }
@@ -93693,7 +93919,8 @@
             "type": "array",
             "items": {
               "type": "string",
-              "description": "E164 TNs"
+              "description": "E.164 formatted phone number, including a leading '+'.",
+              "example": "+15551234567"
             }
           }
         }
@@ -94246,10 +94473,11 @@
             "type": "array",
             "items": {
               "type": "string",
-              "description": "10-digit TN",
+              "description": "E.164 formatted phone number, including a leading '+'.",
               "xml": {
                 "name": "TelephoneNumber"
-              }
+              },
+              "example": "+15551234567"
             }
           }
         }
@@ -94306,10 +94534,11 @@
             "type": "array",
             "items": {
               "type": "string",
-              "description": "10-digit TN",
+              "description": "E.164 formatted phone number, including a leading '+'.",
               "xml": {
                 "name": "TelephoneNumber"
-              }
+              },
+              "example": "+15551234567"
             }
           }
         }
@@ -104716,6 +104945,699 @@
         },
         "description": "Sub-account (site) associated with a phone number."
       },
+      "my_numbers_Sort": {
+        "enum": [
+          "ASC",
+          "DESC"
+        ],
+        "type": "string",
+        "description": "Sorting order in ascending or descending order",
+        "x-ms-enum": {
+          "name": "Sort",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ASC",
+              "name": "Asc"
+            },
+            {
+              "value": "DESC",
+              "name": "Desc"
+            }
+          ]
+        }
+      },
+      "QueryOperation": {
+        "title": "Advanced Search Query Operation",
+        "enum": [
+          "EQ",
+          "NE",
+          "GT",
+          "GTE",
+          "LT",
+          "LTE",
+          "STARTS_WITH",
+          "ENDS_WITH",
+          "CONTAINS",
+          "MATCH"
+        ],
+        "type": "string",
+        "description": "The comparison operation to apply.",
+        "example": "EQ",
+        "x-ms-enum": {
+          "name": "QueryOperation",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "EQ",
+              "name": "Eq"
+            },
+            {
+              "value": "NE",
+              "name": "Ne"
+            },
+            {
+              "value": "GT",
+              "name": "Gt"
+            },
+            {
+              "value": "GTE",
+              "name": "Gte"
+            },
+            {
+              "value": "LT",
+              "name": "Lt"
+            },
+            {
+              "value": "LTE",
+              "name": "Lte"
+            },
+            {
+              "value": "STARTS_WITH",
+              "name": "StartsWith"
+            },
+            {
+              "value": "ENDS_WITH",
+              "name": "EndsWith"
+            },
+            {
+              "value": "CONTAINS",
+              "name": "Contains"
+            },
+            {
+              "value": "MATCH",
+              "name": "Match"
+            }
+          ]
+        }
+      },
+      "SearchField": {
+        "title": "Search Field",
+        "enum": [
+          "areaCode",
+          "capabilityName",
+          "city",
+          "countryCodeA3",
+          "locationDescription",
+          "locationId",
+          "locationName",
+          "phoneNumber",
+          "phoneNumberType",
+          "rateCenterAbbreviation",
+          "rateCenterState",
+          "status",
+          "subAccountId",
+          "tagName",
+          "tagValue"
+        ],
+        "type": "string",
+        "description": "A phone number field that can be used as a `queryCriteria` parameter. Aggregations accept the same fields, except `tagName`, `tagValue`, `capabilityName` and `locationDescription`, which cannot be aggregated on.\n\n| Field | Type | Description | Example |\n| --- | --- | --- | --- |\n| `areaCode` | string | Area code of the number | `214` |\n| `capabilityName` | string | Name of a capability on the number. Matches numbers that have the capability. One of `inbound`, `outbound_national`, `outbound_international`, `messaging_allowed` or `es_supported` (emergency services supported) | `inbound` |\n| `city` | string | City of the number; international numbers only | `London` |\n| `countryCodeA3` | string | ISO 3166-1 alpha-3 country code of the number | `USA` |\n| `locationDescription` | string | Description of the location in locationId | `Dallas office` |\n| `locationId` | integer | Location (SIP peer) the number belongs to | `102` |\n| `locationName` | string | Name of the location in locationId | `Dallas` |\n| `phoneNumber` | string | Telephone number in E.164 format | `+12145550110` |\n| `phoneNumberType` | string | Type of the number, e.g. GEOGRAPHIC or TOLL_FREE | `GEOGRAPHIC` |\n| `rateCenterAbbreviation` | string | Rate center abbreviation | `DALLAS` |\n| `rateCenterState` | string | Rate center state or province | `TX` |\n| `status` | string | Current status of the number. One of `Available`, `Inservice`, `Aging`, `PortInPendingFoc` or `InAccount` | `Inservice` |\n| `subAccountId` | integer | SubAccount of the location in locationId | `3` |\n| `tagName` | string | Name of a tag attached to the number by the calling account | `department` |\n| `tagValue` | string | Value of a tag attached to the number by the calling account | `sales` |",
+        "example": "countryCodeA3",
+        "x-ms-enum": {
+          "name": "SearchField",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "areaCode",
+              "name": "AreaCode"
+            },
+            {
+              "value": "capabilityName",
+              "name": "CapabilityName"
+            },
+            {
+              "value": "city",
+              "name": "City"
+            },
+            {
+              "value": "countryCodeA3",
+              "name": "CountryCodeA3"
+            },
+            {
+              "value": "locationDescription",
+              "name": "LocationDescription"
+            },
+            {
+              "value": "locationId",
+              "name": "LocationId"
+            },
+            {
+              "value": "locationName",
+              "name": "LocationName"
+            },
+            {
+              "value": "phoneNumber",
+              "name": "PhoneNumber"
+            },
+            {
+              "value": "phoneNumberType",
+              "name": "PhoneNumberType"
+            },
+            {
+              "value": "rateCenterAbbreviation",
+              "name": "RateCenterAbbreviation"
+            },
+            {
+              "value": "rateCenterState",
+              "name": "RateCenterState"
+            },
+            {
+              "value": "status",
+              "name": "Status"
+            },
+            {
+              "value": "subAccountId",
+              "name": "SubAccountId"
+            },
+            {
+              "value": "tagName",
+              "name": "TagName"
+            },
+            {
+              "value": "tagValue",
+              "name": "TagValue"
+            }
+          ]
+        }
+      },
+      "QueryCriterion": {
+        "title": "Advanced Search Query Criterion",
+        "required": [
+          "parameter",
+          "values",
+          "operation"
+        ],
+        "type": "object",
+        "properties": {
+          "parameter": {
+            "$ref": "#/components/schemas/SearchField"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QueryCriterionValuesItem"
+            },
+            "description": "The list of values to match against the specified parameter."
+          },
+          "operation": {
+            "$ref": "#/components/schemas/QueryOperation"
+          }
+        },
+        "description": "A single search criterion specifying a field, its expected values, and the comparison operation."
+      },
+      "MultipleCriteriaOperator": {
+        "title": "Advanced Search Multiple Criteria Operator",
+        "enum": [
+          "OR",
+          "AND"
+        ],
+        "type": "string",
+        "description": "The AND or OR operator to apply when specifying multiple query criteria in the [queryCriteria](#/components/schemas/queryCriterion) array. AND and OR logic are mutually exclusive. AND logic is used by default.",
+        "x-ms-enum": {
+          "name": "MultipleCriteriaOperator",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "OR",
+              "name": "Or"
+            },
+            {
+              "value": "AND",
+              "name": "And"
+            }
+          ]
+        }
+      },
+      "SearchSortingOperator": {
+        "title": "Advanced Search Sorting Operator",
+        "required": [
+          "parameter"
+        ],
+        "type": "object",
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "description": "Query parameter or property to sort on."
+          },
+          "order": {
+            "$ref": "#/components/schemas/my_numbers_Sort"
+          }
+        },
+        "description": "Requested sorting order for response."
+      },
+      "SearchPhoneNumbersBody": {
+        "title": "Search phoneNumbers",
+        "type": "object",
+        "properties": {
+          "queryCriteria": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QueryCriterion"
+            }
+          },
+          "multipleCriteriaOperator": {
+            "$ref": "#/components/schemas/MultipleCriteriaOperator"
+          },
+          "pageSize": {
+            "title": "Advanced Search Page Size",
+            "maximum": 10000,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum number of results to return in the response.",
+            "default": 100
+          },
+          "sort": {
+            "$ref": "#/components/schemas/SearchSortingOperator"
+          },
+          "fieldsToReturn": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of fields to return for each phone number. If not provided, all available fields will be shown by default.",
+            "example": [
+              "accountId",
+              "phoneNumber",
+              "phoneNumberType",
+              "countryCodeA3",
+              "locationId",
+              "subAccountId",
+              "status"
+            ]
+          },
+          "afterCursor": {
+            "type": "string",
+            "description": "Opaque cursor used to retrieve the next set of results. Omit it to get the first page, then provide the `data.nextAfterCursor` value from the previous response to continue paging.",
+            "example": "bWF5IHRoZSBmb3JjZSBiZSB3aXRoIHlvdQ"
+          }
+        }
+      },
+      "AggregationCriterion": {
+        "title": "Advanced Search Aggregation Criterion",
+        "required": [
+          "parameter"
+        ],
+        "type": "object",
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "description": "The field name to aggregate on. Supported fields are the [searchField](#/components/schemas/searchField) values, except `tagName`, `tagValue`, `capabilityName` and `locationDescription`, which cannot be aggregated on. The names `filtered_primary` and `filtered_hosted`, and names starting with `filtered_primary_` or `filtered_hosted_`, are reserved and rejected with a 400.",
+            "example": "countryCodeA3"
+          },
+          "subAggregations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AggregationCriterion"
+            },
+            "description": "Nested aggregations to run within each bucket produced by this criterion."
+          }
+        },
+        "description": "A field to bucket/group matching phone numbers by, with optional nested sub-aggregations run within each bucket."
+      },
+      "CountRequest": {
+        "title": "Count phoneNumbers",
+        "type": "object",
+        "properties": {
+          "queryCriteria": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QueryCriterion"
+            },
+            "description": "Filter conditions to scope which phone numbers are aggregated (omit or pass an empty list to aggregate over all matching documents)."
+          },
+          "multipleCriteriaOperator": {
+            "$ref": "#/components/schemas/MultipleCriteriaOperator"
+          },
+          "aggregationCriteria": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AggregationCriterion"
+            },
+            "description": "Fields to bucket/group matching phone numbers by."
+          }
+        }
+      },
+      "PhoneNumberStatus": {
+        "title": "Phone Number Status",
+        "enum": [
+          "Available",
+          "Inservice",
+          "Aging",
+          "PortInPendingFoc",
+          "InAccount"
+        ],
+        "type": "string",
+        "description": "Current status of the phone number. Values use the casing the platform returns, for example `Inservice` and `PortInPendingFoc`.",
+        "example": "Inservice"
+      },
+      "my_numbers_PhoneNumberTag": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "integer",
+            "description": "ID of the account that owns the tag.",
+            "format": "int64",
+            "example": 9902592
+          },
+          "tagName": {
+            "type": "string",
+            "description": "Name of the tag.",
+            "example": "department"
+          },
+          "tagValue": {
+            "type": "string",
+            "description": "Value of the tag.",
+            "example": "support"
+          }
+        },
+        "description": "A tag attached to a phone number by an account."
+      },
+      "PhoneNumberDetail": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "ID of the account that owns the phone number.",
+            "format": "int64",
+            "example": 9902592
+          },
+          "phoneNumber": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Phone number in E.164 format, e.g. +19198675309.",
+            "example": "+19198675309"
+          },
+          "subAccountId": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "ID of the sub-account (site) the phone number belongs to.",
+            "format": "int64",
+            "example": 12345
+          },
+          "countryCodeA3": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ISO 3166-1 alpha-3 country code of the phone number.",
+            "example": "USA"
+          },
+          "locationId": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "ID of the location (SIP peer) the phone number is assigned to.",
+            "format": "int64",
+            "example": 537304
+          },
+          "phoneNumberType": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Type of the phone number.",
+            "example": "MOBILE"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PhoneNumberStatus"
+          },
+          "tags": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/my_numbers_PhoneNumberTag"
+            },
+            "description": "Tags attached to the phone number by the requesting account. Returned in JSON responses only; not included in CSV exports."
+          }
+        },
+        "description": "Phone number details returned by the account-scoped search endpoint."
+      },
+      "my_numbers_Link": {
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "description": "The URI of the link",
+            "example": "https://api.bandwidth.com/api/v2/phoneNumbers/accounts/6555555/search"
+          },
+          "rel": {
+            "type": "string",
+            "description": "Specifies the relationship between this and the resource",
+            "example": "self"
+          },
+          "method": {
+            "type": "string",
+            "description": "The HTTP method to use when accessing the link",
+            "example": "GET"
+          }
+        }
+      },
+      "my_numbers_ErrorSource": {
+        "type": "object",
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "description": "A string indicating which URI query parameter caused the error",
+            "example": "someParameter"
+          },
+          "field": {
+            "type": "string",
+            "description": "A string indicating which request body field caused the error",
+            "example": "someField"
+          },
+          "header": {
+            "type": "string",
+            "description": "A string indicating which header field caused the error",
+            "example": "someHeader"
+          },
+          "reference": {
+            "type": "string",
+            "description": "A string that references a resource ID or path to the resource\n(or non-existent resource) causing the error",
+            "example": "/some/reference"
+          }
+        }
+      },
+      "my_numbers_Error": {
+        "required": [
+          "type",
+          "description",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "A unique identifier for this particular instance of this problem",
+            "example": "optional-error-id"
+          },
+          "type": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem that SHOULD NOT\nchange from occurrence to occurrence of the problem",
+            "example": "REQUEST_ERROR"
+          },
+          "description": {
+            "type": "string",
+            "description": "A human-readable explanation that SHOULD be specific to this occurrence\nof the problem",
+            "example": "There was an issue with a field in your request body"
+          },
+          "code": {
+            "minimum": 4,
+            "type": "integer",
+            "description": "An application-specific error code for services with extensive\nerror scenarios to supplement `description`",
+            "format": "int32",
+            "example": 51130
+          },
+          "meta": {
+            "$ref": "#/components/schemas/my_numbers_ErrorMetaProperty"
+          },
+          "source": {
+            "$ref": "#/components/schemas/my_numbers_ErrorSource"
+          }
+        }
+      },
+      "my_numbers_GenericError": {
+        "required": [
+          "data",
+          "links",
+          "errors"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/my_numbers_GenericErrorDataProperty"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/my_numbers_Link"
+            },
+            "description": "An array of links related to the resource",
+            "example": [ ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/my_numbers_Error"
+            },
+            "example": [ ]
+          }
+        }
+      },
+      "my_numbers_Page": {
+        "required": [
+          "pageSize"
+        ],
+        "type": "object",
+        "properties": {
+          "pageSize": {
+            "type": "integer",
+            "description": "The page size applied to the request, either the requested pageSize or the default.",
+            "example": 100
+          }
+        },
+        "description": "Pagination details for the response. Pagination is cursor-based, so only the page size is reported."
+      },
+      "PhoneNumbersSearch200Response": {
+        "required": [
+          "data",
+          "links",
+          "errors",
+          "page"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PhoneNumbersSearch200ResponseData"
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/my_numbers_Error"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/my_numbers_Link"
+            },
+            "example": [
+              {
+                "href": "https://api.bandwidth.com/api/v2/phoneNumbers/accounts/9902592/search",
+                "method": "POST",
+                "rel": "self"
+              }
+            ]
+          },
+          "page": {
+            "$ref": "#/components/schemas/my_numbers_Page"
+          }
+        }
+      },
+      "CountResultBucket": {
+        "title": "Count Result Bucket",
+        "type": "object",
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "description": "The field this bucket was aggregated on.",
+            "example": "countryCodeA3"
+          },
+          "value": {
+            "$ref": "#/components/schemas/CountResultBucketValue"
+          },
+          "count": {
+            "type": "integer",
+            "description": "Number of matching phone numbers in this bucket.",
+            "format": "int64",
+            "example": 120
+          },
+          "subAggregations": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CountResultBucket"
+            },
+            "description": "Nested buckets, present when the requesting aggregationCriteria had subAggregations."
+          }
+        },
+        "description": "A single aggregation bucket produced by a queryCriteria/aggregationCriteria parameter."
+      },
+      "PhoneNumbersCount200Response": {
+        "required": [
+          "data",
+          "links",
+          "errors"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PhoneNumbersCount200ResponseData"
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/my_numbers_Error"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/my_numbers_Link"
+            }
+          }
+        },
+        "description": "Response body for the account-scoped count endpoint. Numbers owned by the account and numbers hosted for messaging are counted together in a single result."
+      },
+      "QueryCriterionValuesItem": {
+        "oneOf": [
+          {
+            "type": "string",
+            "example": "USA"
+          },
+          {
+            "type": "integer",
+            "example": 12345
+          },
+          {
+            "type": "boolean",
+            "example": true
+          }
+        ],
+        "description": "A value to match against the specified parameter. A string may also be a time in HH:MM:SS format."
+      },
+      "CountResultBucketValue": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "boolean"
+          }
+        ],
+        "description": "The bucket's key value. Preserves the native type of the aggregated field (string, integer, or boolean).",
+        "example": "USA"
+      },
       "TnLcaResponseLocation": {
         "type": "object",
         "properties": {
@@ -104726,6 +105648,72 @@
             }
           }
         }
+      },
+      "PhoneNumbersSearch200ResponseData": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "Total number of matching phone numbers (across all pages).",
+            "format": "int64",
+            "example": 42
+          },
+          "phoneNumbers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PhoneNumberDetail"
+            },
+            "description": "Phone number documents for the current page."
+          },
+          "nextAfterCursor": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Encrypted cursor to pass as afterCursor for the next page. Omitted only when the page returns no results, so keep requesting pages until it is absent.",
+            "example": "bWF5IHRoZSBmb3JjZSBiZSB3aXRoIHlvdQ"
+          }
+        }
+      },
+      "PhoneNumbersCount200ResponseData": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "totalCount": {
+            "type": "integer",
+            "description": "Total number of matching phone numbers.",
+            "format": "int64",
+            "example": 42
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountResultBucket"
+            },
+            "description": "Aggregation buckets, one entry per top-level aggregationCriteria parameter (and its subAggregations, if any)."
+          }
+        }
+      },
+      "SearchPhoneNumbers200ResponseCsvContent": {
+        "type": "string",
+        "description": "CSV export of the entire matching result set, with columns driven by the request's `fieldsToReturn`.",
+        "format": "binary"
+      },
+      "my_numbers_ErrorMetaProperty": {
+        "type": "object",
+        "description": "A meta object containing application-specific information or\nnon-standard metadata about the error"
+      },
+      "my_numbers_GenericErrorDataProperty": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "example": null
       },
       "TnDetailsMessagingSettingsJsonA2PState": {
         "enum": [
@@ -162599,6 +163587,312 @@
           }
         }
       },
+      "searchPhoneNumbers200": {
+        "description": "OK",
+        "headers": {
+          "Content-Disposition": {
+            "description": "Present when the response is a CSV file download (requested via an `Accept` header of `text/csv`). Contains the suggested filename for the export.",
+            "schema": {
+              "type": "string",
+              "example": "attachment; filename=\"phone-numbers-export.csv\""
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PhoneNumbersSearch200Response"
+            },
+            "example": {
+              "data": {
+                "count": 1,
+                "phoneNumbers": [
+                  {
+                    "accountId": 9902592,
+                    "phoneNumber": "+19198675309",
+                    "subAccountId": 12345,
+                    "countryCodeA3": "USA",
+                    "locationId": 537304,
+                    "phoneNumberType": "MOBILE",
+                    "status": "Inservice",
+                    "tags": [
+                      {
+                        "accountId": 9902592,
+                        "tagName": "department",
+                        "tagValue": "support"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "errors": [ ],
+              "links": [
+                {
+                  "href": "https://api.bandwidth.com/api/v2/phoneNumbers/accounts/9902592/search",
+                  "method": "POST",
+                  "rel": "self"
+                }
+              ],
+              "page": {
+                "pageSize": 100
+              }
+            }
+          },
+          "text/csv": {
+            "schema": {
+              "$ref": "#/components/schemas/SearchPhoneNumbers200ResponseCsvContent"
+            },
+            "examples": {
+              "csv": {
+                "summary": "CSV export with default columns",
+                "value": "phoneNumber,accountId,subAccountId,locationId,status,phoneNumberType,countryCodeA3\n+19198675309,9902592,12345,537304,Inservice,MOBILE,USA\n"
+              }
+            }
+          }
+        }
+      },
+      "countPhoneNumbers200": {
+        "description": "OK",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PhoneNumbersCount200Response"
+            },
+            "example": {
+              "data": {
+                "totalCount": 42,
+                "results": [
+                  {
+                    "parameter": "status",
+                    "value": "Inservice",
+                    "count": 35
+                  },
+                  {
+                    "parameter": "status",
+                    "value": "Aging",
+                    "count": 7
+                  }
+                ]
+              },
+              "errors": [ ],
+              "links": [
+                {
+                  "href": "https://api.bandwidth.com/api/v2/phoneNumbers/accounts/9902592/count",
+                  "method": "POST",
+                  "rel": "self"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "my_numbers_badRequestError": {
+        "description": "Bad Request",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/my_numbers_GenericError"
+            },
+            "example": {
+              "data": null,
+              "links": [ ],
+              "errors": [
+                {
+                  "description": "There was an issue with your request body.",
+                  "code": 50001,
+                  "type": "bad_request"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "my_numbers_unauthorizedError": {
+        "description": "Unauthorized",
+        "headers": {
+          "WWW-Authenticate": {
+            "description": "The authentication scheme required to access this endpoint.",
+            "schema": {
+              "type": "string",
+              "example": "Bearer realm=\"Bandwidth\""
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/my_numbers_GenericError"
+            },
+            "example": {
+              "data": null,
+              "links": [ ],
+              "errors": [
+                {
+                  "description": "Authentication credentials are missing or invalid.",
+                  "code": 50005,
+                  "type": "unauthorized"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "my_numbers_forbiddenError": {
+        "description": "Forbidden",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/my_numbers_GenericError"
+            },
+            "example": {
+              "data": null,
+              "links": [ ],
+              "errors": [
+                {
+                  "description": "User does not have required permissions.",
+                  "code": 50002,
+                  "type": "forbidden"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "my_numbers_notFoundError": {
+        "description": "Not Found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/my_numbers_GenericError"
+            },
+            "example": {
+              "data": null,
+              "links": [ ],
+              "errors": [
+                {
+                  "description": "The requested resource was not found.",
+                  "code": 50003,
+                  "type": "not_found"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "my_numbers_methodNotAllowedError": {
+        "description": "Method Not Allowed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/my_numbers_GenericError"
+            },
+            "example": {
+              "data": null,
+              "links": [ ],
+              "errors": [
+                {
+                  "description": "The HTTP method used is not supported by this resource.",
+                  "code": 50004,
+                  "type": "method_not_allowed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "notAcceptableError": {
+        "description": "Not Acceptable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/my_numbers_GenericError"
+            },
+            "example": {
+              "data": null,
+              "links": [ ],
+              "errors": [
+                {
+                  "description": "The response media type requested is not supported by this endpoint.",
+                  "code": 50008,
+                  "type": "not_acceptable"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "unsupportedMediaTypeError": {
+        "description": "Unsupported Media Type",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/my_numbers_GenericError"
+            },
+            "example": {
+              "data": null,
+              "links": [ ],
+              "errors": [
+                {
+                  "description": "The request media type is not supported by this endpoint.",
+                  "code": 50007,
+                  "type": "unsupported_media_type"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "my_numbers_tooManyRequestsError": {
+        "description": "Too Many Requests",
+        "headers": {
+          "Retry-After": {
+            "description": "Number of seconds to wait before retrying.",
+            "schema": {
+              "type": "integer",
+              "example": 30
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/my_numbers_GenericError"
+            },
+            "example": {
+              "data": null,
+              "links": [ ],
+              "errors": [
+                {
+                  "description": "Too many requests have been made in a given amount of time.",
+                  "code": 50009,
+                  "type": "too_many_requests"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "my_numbers_internalServerError": {
+        "description": "Internal Server Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/my_numbers_GenericError"
+            },
+            "example": {
+              "data": null,
+              "links": [ ],
+              "errors": [
+                {
+                  "description": "An unexpected error occurred on the server.",
+                  "code": 50006,
+                  "type": "internal_server_error"
+                }
+              ]
+            }
+          }
+        }
+      },
       "listNewPhoneNumberOrders200Response": {
         "description": "OK",
         "content": {
@@ -175525,6 +176819,16 @@
           "type": "string",
           "example": "22-10-31"
         }
+      },
+      "my_numbers_accountIdPathParam": {
+        "name": "accountId",
+        "in": "path",
+        "description": "User's account ID.",
+        "required": true,
+        "schema": {
+          "type": "integer"
+        },
+        "example": 1234567
       },
       "number_acquisition_accountIdPathParam": {
         "name": "accountId",
@@ -199538,6 +200842,108 @@
         },
         "required": true
       },
+      "searchPhoneNumbersRequestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SearchPhoneNumbersBody"
+            },
+            "examples": {
+              "phoneNumberSearch": {
+                "summary": "Search by phone number",
+                "value": {
+                  "queryCriteria": [
+                    {
+                      "parameter": "phoneNumber",
+                      "values": [
+                        "+17042666035",
+                        "+19195551000"
+                      ],
+                      "operation": "EQ"
+                    }
+                  ],
+                  "pageSize": 100,
+                  "sort": {
+                    "parameter": "phoneNumber",
+                    "order": "ASC"
+                  },
+                  "multipleCriteriaOperator": "AND",
+                  "fieldsToReturn": [
+                    "accountId",
+                    "phoneNumber",
+                    "subAccountId",
+                    "locationId",
+                    "countryCodeA3",
+                    "phoneNumberType",
+                    "status"
+                  ],
+                  "afterCursor": "bWF5IHRoZSBmb3JjZSBiZSB3aXRoIHlvdQ"
+                }
+              },
+              "countryAndStatusSearch": {
+                "summary": "Search by multiple countries and status",
+                "value": {
+                  "queryCriteria": [
+                    {
+                      "parameter": "countryCodeA3",
+                      "values": [
+                        "USA",
+                        "CAN"
+                      ],
+                      "operation": "EQ"
+                    },
+                    {
+                      "parameter": "status",
+                      "values": [
+                        "Inservice"
+                      ],
+                      "operation": "EQ"
+                    }
+                  ],
+                  "multipleCriteriaOperator": "AND",
+                  "pageSize": 100,
+                  "sort": {
+                    "parameter": "countryCodeA3",
+                    "order": "ASC"
+                  },
+                  "fieldsToReturn": [
+                    "accountId",
+                    "phoneNumber",
+                    "countryCodeA3",
+                    "status"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "countPhoneNumbersRequestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CountRequest"
+            },
+            "example": {
+              "queryCriteria": [
+                {
+                  "parameter": "countryCodeA3",
+                  "values": [
+                    "USA"
+                  ],
+                  "operation": "EQ"
+                }
+              ],
+              "multipleCriteriaOperator": "AND",
+              "aggregationCriteria": [
+                {
+                  "parameter": "status"
+                }
+              ]
+            }
+          }
+        }
+      },
       "createNewPhoneNumberOrderRequest": {
         "content": {
           "application/json": {
@@ -202649,6 +204055,10 @@
     },
     {
       "name": "MFA"
+    },
+    {
+      "name": "My Numbers",
+      "description": "Bandwidth's My Numbers API - Read-only inventory and reporting endpoints for phone numbers in your account."
     },
     {
       "name": "New Number Orders",
@@ -208588,6 +209998,51 @@
             },
             "description": "History of status changes for a phone number."
           },
+          "SearchPageSize": {
+            "title": "Advanced Search Page Size",
+            "maximum": 10000,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum number of results to return in the response.",
+            "default": 100
+          },
+          "Links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "description": "An array of links related to the resource",
+            "example": [ ]
+          },
+          "ErrorType": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem that SHOULD NOT\nchange from occurrence to occurrence of the problem",
+            "example": "REQUEST_ERROR"
+          },
+          "ErrorDescription": {
+            "type": "string",
+            "description": "A human-readable explanation that SHOULD be specific to this occurrence\nof the problem",
+            "example": "There was an issue with a field in your request body"
+          },
+          "ErrorCode": {
+            "minimum": 4,
+            "type": "integer",
+            "description": "An application-specific error code for services with extensive\nerror scenarios to supplement `description`",
+            "format": "int32",
+            "example": 51130
+          },
+          "Errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": [ ]
+          },
+          "SearchPhoneNumbers200ResponseCsv": {
+            "type": "string",
+            "description": "CSV export of the entire matching result set, with columns driven by the request's `fieldsToReturn`.",
+            "format": "binary"
+          },
           "SiteTNsResponseSiteTNs": {
             "type": "object",
             "properties": {
@@ -208822,6 +210277,17 @@
                 }
               }
             }
+          },
+          "ErrorMeta": {
+            "type": "object",
+            "description": "A meta object containing application-specific information or\nnon-standard metadata about the error"
+          },
+          "GenericErrorData": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "example": null
           },
           "NpaNxxRcLcaSearchResultSearchResultListofNpanxxItem": {
             "type": "object",

@@ -3,11 +3,7 @@ info:
   title: A2P Campaign Management (10DLC)
   description: >
     *These APIs are available only to customers who have been onboarded for the
-    10DLC Registration Center. They are not widely available to all customers
-    yet. If you are interested in joining the Beta for the 10DLC Registration
-    Center, please reach out to your Bandwidth support contact. Otherwise,
-    please continue to reference the existing [Campaign Management
-    APIs](https://dev.bandwidth.com/apis/numbers-apis/numbers/v1/#tag/10DLC).*
+    10DLC Registration Center.*
 
 
     APIs to register TCR brands and campaigns (or to import them if Bandwidth is
