@@ -21591,7 +21591,7 @@
           "Voice"
         ],
         "summary": "List Calls",
-        "description": "Returns a list of call events.",
+        "description": "Returns a list of call events.\n\nResults are paginated with \u0060offset\u0060 and \u0060limit\u0060. \u0060limit\u0060 can be at most 10,000 per page, and \u0060offset\u0060 can be any row position (it does not need to be a multiple of \u0060limit\u0060). Only the first 100,000 records of a search (\u0060offset\u0060 \u002B \u0060limit\u0060) can be retrieved; a request with an \u0060offset\u0060 at or beyond that window returns a 400 error (\u0022Result window is too large. Only the first 100,000 records can be requested; narrow the time range to retrieve more.\u0022), and a \u0060limit\u0060 above 10,000 returns a 400 error (\u0022Page limit must be at most 10,000.\u0022). Narrow the time range or add filters to retrieve more.\n\nTo page through results, follow the \u0060next\u0060 link in \u0060links\u0060 until it is no longer returned. If the number of records you received is less than \u0060totalCount\u0060, your search matched more records than the 100,000-record window allows; narrow the time range with \u0060startTime\u0060 and \u0060endTime\u0060, or use the asynchronous reports endpoints to retrieve large volumes.",
         "operationId": "InsightsListCalls",
         "parameters": [
           {

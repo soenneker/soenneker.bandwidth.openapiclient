@@ -36,7 +36,26 @@ paths:
       tags:
         - Voice
       summary: List Calls
-      description: Returns a list of call events.
+      description: >-
+        Returns a list of call events.
+
+
+        Results are paginated with `offset` and `limit`. `limit` can be at most
+        10,000 per page, and `offset` can be any row position (it does not need
+        to be a multiple of `limit`). Only the first 100,000 records of a search
+        (`offset` + `limit`) can be retrieved; a request with an `offset` at or
+        beyond that window returns a 400 error ("Result window is too large.
+        Only the first 100,000 records can be requested; narrow the time range
+        to retrieve more."), and a `limit` above 10,000 returns a 400 error
+        ("Page limit must be at most 10,000."). Narrow the time range or add
+        filters to retrieve more.
+
+
+        To page through results, follow the `next` link in `links` until it is
+        no longer returned. If the number of records you received is less than
+        `totalCount`, your search matched more records than the 100,000-record
+        window allows; narrow the time range with `startTime` and `endTime`, or
+        use the asynchronous reports endpoints to retrieve large volumes.
       operationId: listCalls
       parameters:
         - $ref: '#/components/parameters/accountId'

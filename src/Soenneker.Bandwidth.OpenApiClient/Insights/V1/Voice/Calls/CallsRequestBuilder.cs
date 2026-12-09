@@ -47,7 +47,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Insights.V1.Voice.Calls
         {
         }
         /// <summary>
-        /// Returns a list of call events.
+        /// Returns a list of call events.Results are paginated with `offset` and `limit`. `limit` can be at most 10,000 per page, and `offset` can be any row position (it does not need to be a multiple of `limit`). Only the first 100,000 records of a search (`offset` + `limit`) can be retrieved; a request with an `offset` at or beyond that window returns a 400 error (&quot;Result window is too large. Only the first 100,000 records can be requested; narrow the time range to retrieve more.&quot;), and a `limit` above 10,000 returns a 400 error (&quot;Page limit must be at most 10,000.&quot;). Narrow the time range or add filters to retrieve more.To page through results, follow the `next` link in `links` until it is no longer returned. If the number of records you received is less than `totalCount`, your search matched more records than the 100,000-record window allows; narrow the time range with `startTime` and `endTime`, or use the asynchronous reports endpoints to retrieve large volumes.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Bandwidth.OpenApiClient.Models.ListCallsResponseResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -84,7 +84,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Insights.V1.Voice.Calls
             return await RequestAdapter.SendAsync<global::Soenneker.Bandwidth.OpenApiClient.Models.ListCallsResponseResponse>(requestInfo, global::Soenneker.Bandwidth.OpenApiClient.Models.ListCallsResponseResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of call events.
+        /// Returns a list of call events.Results are paginated with `offset` and `limit`. `limit` can be at most 10,000 per page, and `offset` can be any row position (it does not need to be a multiple of `limit`). Only the first 100,000 records of a search (`offset` + `limit`) can be retrieved; a request with an `offset` at or beyond that window returns a 400 error (&quot;Result window is too large. Only the first 100,000 records can be requested; narrow the time range to retrieve more.&quot;), and a `limit` above 10,000 returns a 400 error (&quot;Page limit must be at most 10,000.&quot;). Narrow the time range or add filters to retrieve more.To page through results, follow the `next` link in `links` until it is no longer returned. If the number of records you received is less than `totalCount`, your search matched more records than the 100,000-record window allows; narrow the time range with `startTime` and `endTime`, or use the asynchronous reports endpoints to retrieve large volumes.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -112,7 +112,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Insights.V1.Voice.Calls
             return new global::Soenneker.Bandwidth.OpenApiClient.Insights.V1.Voice.Calls.CallsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of call events.
+        /// Returns a list of call events.Results are paginated with `offset` and `limit`. `limit` can be at most 10,000 per page, and `offset` can be any row position (it does not need to be a multiple of `limit`). Only the first 100,000 records of a search (`offset` + `limit`) can be retrieved; a request with an `offset` at or beyond that window returns a 400 error (&quot;Result window is too large. Only the first 100,000 records can be requested; narrow the time range to retrieve more.&quot;), and a `limit` above 10,000 returns a 400 error (&quot;Page limit must be at most 10,000.&quot;). Narrow the time range or add filters to retrieve more.To page through results, follow the `next` link in `links` until it is no longer returned. If the number of records you received is less than `totalCount`, your search matched more records than the 100,000-record window allows; narrow the time range with `startTime` and `endTime`, or use the asynchronous reports endpoints to retrieve large volumes.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CallsRequestBuilderGetQueryParameters 
