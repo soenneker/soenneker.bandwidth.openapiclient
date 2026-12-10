@@ -19,6 +19,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("reason") is null) { _explicitNullValueReason = default!; _explicitNullProperties?.Remove("reason"); }
             else if (parseNode.GetChildNode("reason") is { } nullNodeReason && nullNodeReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reason = null;
+            if (parseNode.GetChildNode("rejectionCode") is null) { _explicitNullValueRejectionCode = default!; _explicitNullProperties?.Remove("rejectionCode"); }
+            else if (parseNode.GetChildNode("rejectionCode") is { } nullNodeRejectionCode && nullNodeRejectionCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RejectionCode = null;
             if (parseNode.GetChildNode("resubmitAllowed") is null) { _explicitNullValueResubmitAllowed = default!; _explicitNullProperties?.Remove("resubmitAllowed"); }
             else if (parseNode.GetChildNode("resubmitAllowed") is { } nullNodeResubmitAllowed && nullNodeResubmitAllowed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResubmitAllowed = null;
             if (parseNode.GetChildNode("statusCode") is null) { _explicitNullValueStatusCode = default!; _explicitNullProperties?.Remove("statusCode"); }
@@ -36,6 +38,16 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
 #else
         public string Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; AdditionalData?.Remove("reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }
         private string _explicitNullValueReason = default!;
+#endif
+        /// <summary>Code for the denial reason, as a string.- Codes from Bandwidth&apos;s review have a `TF-` prefix (for example, `TF-4001`).- Codes from Bandwidth&apos;s third-party verification partner have no prefix (for example, `4001` or `1101`).The numeric part matches the integer denial code returned alongside it.For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).**This field will be present starting February 2, 2027.**</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RejectionCode { get => _explicitNullValueRejectionCode; set { _explicitNullValueRejectionCode = value; AdditionalData?.Remove("rejectionCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rejectionCode"); else _explicitNullProperties?.Remove("rejectionCode"); } }
+        private string? _explicitNullValueRejectionCode = default!;
+#nullable restore
+#else
+        public string RejectionCode { get => _explicitNullValueRejectionCode; set { _explicitNullValueRejectionCode = value; AdditionalData?.Remove("rejectionCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rejectionCode"); else _explicitNullProperties?.Remove("rejectionCode"); } }
+        private string _explicitNullValueRejectionCode = default!;
 #endif
         /// <summary>Whether a Toll-Free Verification request qualifies for resubmission via PUT.</summary>
         public bool? ResubmitAllowed { get => _explicitNullValueResubmitAllowed; set { _explicitNullValueResubmitAllowed = value; AdditionalData?.Remove("resubmitAllowed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resubmitAllowed"); else _explicitNullProperties?.Remove("resubmitAllowed"); } }
@@ -66,9 +78,10 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "reason", n => { Reason = n.GetStringValue(); } },
+                { "rejectionCode", n => { RejectionCode = n.GetStringValue(); } },
                 { "resubmitAllowed", n => { ResubmitAllowed = n.GetBoolValue(); } },
                 { "statusCode", n => { StatusCode = n.GetIntValue(); } },
             };
@@ -81,6 +94,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("reason", Reason);
+            writer.WriteStringValue("rejectionCode", RejectionCode);
             writer.WriteBoolValue("resubmitAllowed", ResubmitAllowed);
             writer.WriteIntValue("statusCode", StatusCode);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

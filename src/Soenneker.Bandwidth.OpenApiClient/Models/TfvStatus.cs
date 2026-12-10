@@ -27,6 +27,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             else if (parseNode.GetChildNode("createdDateTime") is { } nullNodeCreatedDateTime && nullNodeCreatedDateTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedDateTime = null;
             if (parseNode.GetChildNode("cvToken") is null) { _explicitNullValueCvToken = default!; _explicitNullProperties?.Remove("cvToken"); }
             else if (parseNode.GetChildNode("cvToken") is { } nullNodeCvToken && nullNodeCvToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CvToken = null;
+            if (parseNode.GetChildNode("decisionSource") is null) { _explicitNullValueDecisionSource = default!; _explicitNullProperties?.Remove("decisionSource"); }
+            else if (parseNode.GetChildNode("decisionSource") is { } nullNodeDecisionSource && nullNodeDecisionSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DecisionSource = null;
             if (parseNode.GetChildNode("declineReasonDescription") is null) { _explicitNullValueDeclineReasonDescription = default!; _explicitNullProperties?.Remove("declineReasonDescription"); }
             else if (parseNode.GetChildNode("declineReasonDescription") is { } nullNodeDeclineReasonDescription && nullNodeDeclineReasonDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeclineReasonDescription = null;
             if (parseNode.GetChildNode("denialStatusCode") is null) { _explicitNullValueDenialStatusCode = default!; _explicitNullProperties?.Remove("denialStatusCode"); }
@@ -37,6 +39,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             else if (parseNode.GetChildNode("modifiedDateTime") is { } nullNodeModifiedDateTime && nullNodeModifiedDateTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModifiedDateTime = null;
             if (parseNode.GetChildNode("phoneNumber") is null) { _explicitNullValuePhoneNumber = default!; _explicitNullProperties?.Remove("phoneNumber"); }
             else if (parseNode.GetChildNode("phoneNumber") is { } nullNodePhoneNumber && nullNodePhoneNumber.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PhoneNumber = null;
+            if (parseNode.GetChildNode("rejectionCode") is null) { _explicitNullValueRejectionCode = default!; _explicitNullProperties?.Remove("rejectionCode"); }
+            else if (parseNode.GetChildNode("rejectionCode") is { } nullNodeRejectionCode && nullNodeRejectionCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RejectionCode = null;
             if (parseNode.GetChildNode("resubmitAllowed") is null) { _explicitNullValueResubmitAllowed = default!; _explicitNullProperties?.Remove("resubmitAllowed"); }
             else if (parseNode.GetChildNode("resubmitAllowed") is { } nullNodeResubmitAllowed && nullNodeResubmitAllowed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResubmitAllowed = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
@@ -83,6 +87,9 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         public string CvToken { get => _explicitNullValueCvToken; set { _explicitNullValueCvToken = value; AdditionalData?.Remove("cvToken"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cvToken"); else _explicitNullProperties?.Remove("cvToken"); } }
         private string _explicitNullValueCvToken = default!;
 #endif
+        /// <summary>Who made the verification decision for the toll-free number.- `BANDWIDTH`: Bandwidth made the decision.- `PARTNER`: Bandwidth&apos;s third-party verification partner made the decision.This field is `null` or omitted if no decision has been made.**This field will be present starting February 2, 2027.**</summary>
+        public global::Soenneker.Bandwidth.OpenApiClient.Models.DecisionSource? DecisionSource { get => _explicitNullValueDecisionSource; set { _explicitNullValueDecisionSource = value; AdditionalData?.Remove("decisionSource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("decisionSource"); else _explicitNullProperties?.Remove("decisionSource"); } }
+        private global::Soenneker.Bandwidth.OpenApiClient.Models.DecisionSource? _explicitNullValueDecisionSource = default!;
         /// <summary>Explanation for why a verification request was declined.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -118,6 +125,16 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
 #else
         public string PhoneNumber { get => _explicitNullValuePhoneNumber; set { _explicitNullValuePhoneNumber = value; AdditionalData?.Remove("phoneNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phoneNumber"); else _explicitNullProperties?.Remove("phoneNumber"); } }
         private string _explicitNullValuePhoneNumber = default!;
+#endif
+        /// <summary>Code for the denial reason, as a string.- Codes from Bandwidth&apos;s review have a `TF-` prefix (for example, `TF-4001`).- Codes from Bandwidth&apos;s third-party verification partner have no prefix (for example, `4001` or `1101`).The numeric part matches the integer denial code returned alongside it.For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).**This field will be present starting February 2, 2027.**</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RejectionCode { get => _explicitNullValueRejectionCode; set { _explicitNullValueRejectionCode = value; AdditionalData?.Remove("rejectionCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rejectionCode"); else _explicitNullProperties?.Remove("rejectionCode"); } }
+        private string? _explicitNullValueRejectionCode = default!;
+#nullable restore
+#else
+        public string RejectionCode { get => _explicitNullValueRejectionCode; set { _explicitNullValueRejectionCode = value; AdditionalData?.Remove("rejectionCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rejectionCode"); else _explicitNullProperties?.Remove("rejectionCode"); } }
+        private string _explicitNullValueRejectionCode = default!;
 #endif
         /// <summary>Whether a Toll-Free Verification request qualifies for resubmission via PUT.</summary>
         public bool? ResubmitAllowed { get => _explicitNullValueResubmitAllowed; set { _explicitNullValueResubmitAllowed = value; AdditionalData?.Remove("resubmitAllowed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resubmitAllowed"); else _explicitNullProperties?.Remove("resubmitAllowed"); } }
@@ -158,18 +175,20 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "additionalDenialReasons", n => { AdditionalDenialReasons = n.GetCollectionOfObjectValues<global::Soenneker.Bandwidth.OpenApiClient.Models.AdditionalDenialReason>(global::Soenneker.Bandwidth.OpenApiClient.Models.AdditionalDenialReason.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "blocked", n => { Blocked = n.GetBoolValue(); } },
                 { "blockedReason", n => { BlockedReason = n.GetStringValue(); } },
                 { "createdDateTime", n => { CreatedDateTime = n.GetDateTimeOffsetValue(); } },
                 { "cvToken", n => { CvToken = n.GetStringValue(); } },
+                { "decisionSource", n => { var parsed = n.GetEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.DecisionSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDecisionSource = default; _explicitNullProperties?.Remove("decisionSource"); AdditionalData["decisionSource"] = unknown; } else { DecisionSource = parsed; AdditionalData.Remove("decisionSource"); } } },
                 { "declineReasonDescription", n => { DeclineReasonDescription = n.GetStringValue(); } },
                 { "denialStatusCode", n => { DenialStatusCode = n.GetIntValue(); } },
                 { "internalTicketNumber", n => { InternalTicketNumber = n.GetStringValue(); } },
                 { "modifiedDateTime", n => { ModifiedDateTime = n.GetDateTimeOffsetValue(); } },
                 { "phoneNumber", n => { PhoneNumber = n.GetStringValue(); } },
+                { "rejectionCode", n => { RejectionCode = n.GetStringValue(); } },
                 { "resubmitAllowed", n => { ResubmitAllowed = n.GetBoolValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.TfvStatusEnum>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "submission", n => { Submission = n.GetObjectValue<global::Soenneker.Bandwidth.OpenApiClient.Models.TfvSubmissionInfo>(global::Soenneker.Bandwidth.OpenApiClient.Models.TfvSubmissionInfo.CreateFromDiscriminatorValue); } },
@@ -187,11 +206,13 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             writer.WriteStringValue("blockedReason", BlockedReason);
             writer.WriteDateTimeOffsetValue("createdDateTime", CreatedDateTime);
             writer.WriteStringValue("cvToken", CvToken);
+            writer.WriteEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.DecisionSource>("decisionSource", DecisionSource);
             writer.WriteStringValue("declineReasonDescription", DeclineReasonDescription);
             writer.WriteIntValue("denialStatusCode", DenialStatusCode);
             writer.WriteStringValue("internalTicketNumber", InternalTicketNumber);
             writer.WriteDateTimeOffsetValue("modifiedDateTime", ModifiedDateTime);
             writer.WriteStringValue("phoneNumber", PhoneNumber);
+            writer.WriteStringValue("rejectionCode", RejectionCode);
             writer.WriteBoolValue("resubmitAllowed", ResubmitAllowed);
             writer.WriteEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.TfvStatusEnum>("status", Status);
             writer.WriteObjectValue<global::Soenneker.Bandwidth.OpenApiClient.Models.TfvSubmissionInfo>("submission", Submission);

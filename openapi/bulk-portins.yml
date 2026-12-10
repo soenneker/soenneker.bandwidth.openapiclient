@@ -1762,6 +1762,31 @@ components:
           properties:
             BulkPortin:
               $ref: '#/components/schemas/bulkPortin'
+            Warnings:
+              description: >-
+                Only returned by a successful PATCH. Lists changes that were
+                accepted but not applied to every child port-in. When the
+                location, sub-account or voice configuration package is patched
+                on a bulk port-in that has multi-location child port-ins, the
+                change is applied to the regular child port-ins only and the
+                multi-location child port-ins are listed here.
+              type: array
+              items:
+                type: object
+                properties:
+                  Warning:
+                    type: object
+                    properties:
+                      Description:
+                        description: >-
+                          Human-readable explanation of why the change was not
+                          applied to the child port-in.
+                        type: string
+                      ErrorCode:
+                        description: >-
+                          Code identifying why the change was not applied to the
+                          child port-in.
+                        type: integer
     bulkPortinResponseJson:
       type: object
       properties:
@@ -1846,6 +1871,28 @@ components:
             order.  This value is returned in the synchronous response to the
             POST.
           type: string
+        warnings:
+          description: >-
+            Only returned by a successful PATCH. Lists changes that were
+            accepted but not applied to every child port-in. When the location,
+            sub-account or voice configuration package is patched on a bulk
+            port-in that has multi-location child port-ins, the change is
+            applied to the regular child port-ins only and the multi-location
+            child port-ins are listed here.
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                description: >-
+                  Code identifying why the change was not applied to the child
+                  port-in.
+                type: integer
+              description:
+                description: >-
+                  Human-readable explanation of why the change was not applied
+                  to the child port-in.
+                type: string
     bulkPortinErrorResponse:
       type: object
       properties:
@@ -2824,12 +2871,18 @@ components:
     bulkPortinPatchResponse200:
       description: >-
         The information has been successfully retrieved and displayed in the
-        payload.
+        payload. If the location, sub-account or voice configuration package was
+        patched and the bulk port-in has multi-location child port-ins, the
+        response also includes a warning identifying the child port-ins that
+        were not changed.
       content:
         application/json:
           examples:
             example:
               $ref: '#/components/examples/bulkPortinPatch200ResponseExampleJson'
+            withMultiLocationWarning:
+              $ref: >-
+                #/components/examples/bulkPortinPatch200WarningResponseExampleJson
           schema:
             $ref: '#/components/schemas/bulkPortinResponseJson'
         application/xml:
@@ -3994,6 +4047,23 @@ components:
         lastModifiedBy: testuser
         lastModifiedDate: 2021-06-22T14:25:24.487Z
         orderCreateDate: 2021-06-21T19:42:34.760Z
+    bulkPortinPatch200WarningResponseExampleJson:
+      description: Bulk Port-in Patch Response Example JSON with a multi-location warning
+      value:
+        customerOrderId: Order Id for all child orders
+        subAccountId: 14020
+        locationId: 521434
+        processingStatus: DRAFT
+        accountId: 9900572
+        lastModifiedBy: testuser
+        lastModifiedDate: 2021-06-22T14:25:24.487Z
+        orderCreateDate: 2021-06-21T19:42:34.760Z
+        warnings:
+          - code: 7923
+            description: >-
+              Location, sub-account and voice configuration package changes were
+              not applied to the multi-location port-ins
+              d416df96-bce6-43c8-af22-3359b5fc3638. Other changes were applied.
     bulkPortinPatch400ResponseExample:
       description: Bulk Port-in Patch 400 Response Example
       value: |-

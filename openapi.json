@@ -5079,7 +5079,7 @@
         },
         "responses": {
           "200": {
-            "description": "The information has been successfully retrieved and displayed in the payload.",
+            "description": "The information has been successfully retrieved and displayed in the payload. If the location, sub-account or voice configuration package was patched and the bulk port-in has multi-location child port-ins, the response also includes a warning identifying the child port-ins that were not changed.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5088,6 +5088,9 @@
                 "examples": {
                   "example": {
                     "$ref": "#/components/examples/bulkPortinPatch200ResponseExampleJson"
+                  },
+                  "withMultiLocationWarning": {
+                    "$ref": "#/components/examples/bulkPortinPatch200WarningResponseExampleJson"
                   }
                 }
               }
@@ -38395,22 +38398,18 @@
                       "phoneNumberGroups": [
                         {
                           "locationId": 500039,
-                          "phoneNumbers": {
-                            "phoneNumber": [
-                              "+14052401517",
-                              "+14052401518"
-                            ]
-                          },
+                          "phoneNumbers": [
+                            "+14052401517",
+                            "+14052401518"
+                          ],
                           "voiceConfigurationPackageId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
                         },
                         {
                           "locationId": 500040,
-                          "phoneNumbers": {
-                            "phoneNumber": [
-                              "+14052401519",
-                              "+14052401520"
-                            ]
-                          },
+                          "phoneNumbers": [
+                            "+14052401519",
+                            "+14052401520"
+                          ],
                           "voiceConfigurationPackageId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
                         }
                       ],
@@ -49526,7 +49525,7 @@
           "Toll-Free Verification"
         ],
         "summary": "Request Toll-Free Verification",
-        "description": "Submit a request for verification of a toll-free phone number.\n\n**Upcoming change (effective January 2027):** If any phone number in the request already has a verification in progress, the request will be rejected with a `409 Conflict`.\nThis check is all-or-nothing: if a single phone number conflicts, the entire request is rejected and **none** of the phone numbers in the request are submitted.\nToday, these requests are accepted with a `202`.",
+        "description": "Submit a request for verification of a toll-free phone number.\n\n**Upcoming change (effective February 2, 2027):** If any phone number in the request already has a verification in progress, the request will be rejected with a `409 Conflict`.\nThis check is all-or-nothing: if a single phone number conflicts, the entire request is rejected and **none** of the phone numbers in the request are submitted.\nToday, these requests are accepted with a `202`.",
         "operationId": "toll_free_verification_RequestTollFreeVerification",
         "parameters": [
           {
@@ -49731,7 +49730,7 @@
           "Toll-Free Verification"
         ],
         "summary": "Update Toll-Free Verification Request",
-        "description": "Updates a toll-free verification request.\nSubmissions are only eligible for resubmission for 7 days within being processed and if resubmission is allowed (resubmitAllowed field is true).\nReturns a `404` if no verification request exists for the phone number, and a `400` if the existing request is not eligible for resubmission.\n\n**Upcoming change (effective January 2027):** If a verification for the phone number is in progress, the update will be rejected with a `409 Conflict`.",
+        "description": "Updates a toll-free verification request.\nSubmissions are only eligible for resubmission for 7 days within being processed and if resubmission is allowed (resubmitAllowed field is true).\nReturns a `404` if no verification request exists for the phone number, and a `400` if the existing request is not eligible for resubmission.\n\n**Upcoming change (effective February 2, 2027):** If a verification for the phone number is in progress, the update will be rejected with a `409 Conflict`.",
         "operationId": "toll_free_verification_UpdateTollFreeVerificationRequest",
         "parameters": [
           {
@@ -49847,7 +49846,7 @@
           "Toll-Free Verification"
         ],
         "summary": "Delete a Toll-Free Verification Submission",
-        "description": "Delete a toll-free verification submission for a toll-free number.\n\n**Upcoming change (effective January 2027):** If a verification for the phone number is in progress, it will be cancelled and the submission will then be deleted asynchronously.",
+        "description": "Delete a toll-free verification submission for a toll-free number.\n\n**Upcoming change (effective February 2, 2027):** If a verification for the phone number is in progress, it will be cancelled and the submission will then be deleted asynchronously.",
         "operationId": "toll_free_verification_DeleteVerificationRequest",
         "parameters": [
           {
@@ -66125,6 +66124,13 @@
           "orderId": {
             "type": "string",
             "description": "The unique identifier string created by Bandwidth to refer to the order.  This value is returned in the synchronous response to the POST."
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BulkPortinResponseJsonWarningsItem"
+            },
+            "description": "Only returned by a successful PATCH. Lists changes that were accepted but not applied to every child port-in. When the location, sub-account or voice configuration package is patched on a bulk port-in that has multi-location child port-ins, the change is applied to the regular child port-ins only and the multi-location child port-ins are listed here."
           }
         }
       },
@@ -67240,6 +67246,26 @@
         "properties": {
           "BulkPortin": {
             "$ref": "#/components/schemas/BulkPortin"
+          },
+          "Warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BulkPortinResponseBulkPortinResponseWarningsItem"
+            },
+            "description": "Only returned by a successful PATCH. Lists changes that were accepted but not applied to every child port-in. When the location, sub-account or voice configuration package is patched on a bulk port-in that has multi-location child port-ins, the change is applied to the regular child port-ins only and the multi-location child port-ins are listed here."
+          }
+        }
+      },
+      "BulkPortinResponseJsonWarningsItem": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "Code identifying why the change was not applied to the child port-in."
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable explanation of why the change was not applied to the child port-in."
           }
         }
       },
@@ -67544,6 +67570,14 @@
           }
         }
       },
+      "BulkPortinResponseBulkPortinResponseWarningsItem": {
+        "type": "object",
+        "properties": {
+          "Warning": {
+            "$ref": "#/components/schemas/BulkPortinResponseBulkPortinResponseWarningsItemWarning"
+          }
+        }
+      },
       "BulkPortinPatchErrorResponseBulkPortinResponseResponseStatus": {
         "type": "object",
         "properties": {
@@ -67599,6 +67633,19 @@
         "properties": {
           "Error": {
             "$ref": "#/components/schemas/TnListResponseTnListResponseErrorListItemError"
+          }
+        }
+      },
+      "BulkPortinResponseBulkPortinResponseWarningsItemWarning": {
+        "type": "object",
+        "properties": {
+          "Description": {
+            "type": "string",
+            "description": "Human-readable explanation of why the change was not applied to the child port-in."
+          },
+          "ErrorCode": {
+            "type": "integer",
+            "description": "Code identifying why the change was not applied to the child port-in."
           }
         }
       },
@@ -121980,27 +122027,32 @@
       },
       "PortinPhoneNumberGroup": {
         "required": [
-          "ListOfPhoneNumbers",
+          "PhoneNumbers",
           "LocationId"
         ],
         "type": "object",
         "properties": {
-          "ListOfPhoneNumbers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PortinPhoneNumberGroupListOfPhoneNumbersItem"
-            },
-            "description": "List of phone numbers to port into this group.",
-            "xml": {
-              "name": "ListOfPhoneNumbers",
-              "wrapped": true
-            }
-          },
           "LocationId": {
-            "type": "string",
+            "type": "integer",
             "description": "The numeric identifier of the SIP-peer (location) that these phone numbers will be ported into.",
             "xml": {
               "name": "LocationId"
+            }
+          },
+          "PhoneNumbers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "E164 phone number with no dots or dashes.",
+              "xml": {
+                "name": "PhoneNumber"
+              },
+              "example": "+14052401517"
+            },
+            "description": "List of phone numbers to port into this group, formatted as E164 phone numbers.",
+            "xml": {
+              "name": "PhoneNumbers",
+              "wrapped": true
             }
           },
           "VoiceConfigurationPackageId": {
@@ -122025,7 +122077,7 @@
         "type": "object",
         "properties": {
           "locationId": {
-            "type": "string",
+            "type": "integer",
             "description": "The numeric identifier of the SIP-peer (location) that these phone numbers will be ported into."
           },
           "phoneNumbers": {
@@ -124705,18 +124757,6 @@
         },
         "xml": {
           "name": "LnpOrderResponse"
-        }
-      },
-      "PortinPhoneNumberGroupListOfPhoneNumbersItem": {
-        "type": "object",
-        "properties": {
-          "PhoneNumber": {
-            "type": "string",
-            "description": "Ten digit phone number with no dots or dashes.",
-            "xml": {
-              "name": "PhoneNumber"
-            }
-          }
         }
       },
       "ManualGlobalBetaLnpOrderRequestLnpOrderAllOf1ListOfPhoneNumbersItem": {
@@ -141920,7 +141960,41 @@
           "integer"
         ],
         "description": "Reason code for denial.",
-        "example": 511
+        "example": 1101
+      },
+      "DecisionSource": {
+        "enum": [
+          "BANDWIDTH",
+          "PARTNER"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "Who made the verification decision for the toll-free number.\n\n- `BANDWIDTH`: Bandwidth made the decision.\n- `PARTNER`: Bandwidth's third-party verification partner made the decision.\n\nThis field is `null` or omitted if no decision has been made.\n\n**This field will be present starting February 2, 2027.**",
+        "example": "BANDWIDTH",
+        "x-ms-enum": {
+          "name": "DecisionSource",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "BANDWIDTH",
+              "name": "Bandwidth"
+            },
+            {
+              "value": "PARTNER",
+              "name": "Partner"
+            }
+          ]
+        }
+      },
+      "RejectionCode": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "Code for the denial reason, as a string.\n\n- Codes from Bandwidth's review have a `TF-` prefix (for example, `TF-4001`).\n- Codes from Bandwidth's third-party verification partner have no prefix (for example, `4001` or `1101`).\n\nThe numeric part matches the integer denial code returned alongside it.\n\nFor a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).\n\n**This field will be present starting February 2, 2027.**",
+        "example": "TF-4001"
       },
       "AdditionalDenialReason": {
         "required": [
@@ -141933,7 +142007,7 @@
           "statusCode": {
             "type": "integer",
             "description": "Reason code for denial.",
-            "example": 511
+            "example": 1101
           },
           "reason": {
             "type": "string",
@@ -141944,6 +142018,9 @@
             "type": "boolean",
             "description": "Whether a Toll-Free Verification request qualifies for resubmission via PUT.",
             "example": true
+          },
+          "rejectionCode": {
+            "$ref": "#/components/schemas/RejectionCode"
           }
         }
       },
@@ -142429,14 +142506,16 @@
             "description": "An optional list of denial reasons in addition to declineReasonDescription when multiple reasons apply.",
             "example": [
               {
-                "statusCode": 512,
+                "statusCode": 8105,
                 "reason": "Reason A",
-                "resubmitAllowed": true
+                "resubmitAllowed": true,
+                "rejectionCode": "TF-8105"
               },
               {
-                "statusCode": 513,
+                "statusCode": 9102,
                 "reason": "Reason B",
-                "resubmitAllowed": true
+                "resubmitAllowed": true,
+                "rejectionCode": "TF-9102"
               }
             ]
           },
@@ -142448,7 +142527,10 @@
           "denialStatusCode": {
             "type": "integer",
             "description": "Reason code for denial.",
-            "example": 511
+            "example": 1101
+          },
+          "rejectionCode": {
+            "$ref": "#/components/schemas/RejectionCode"
           },
           "internalTicketNumber": {
             "type": "string",
@@ -142472,6 +142554,9 @@
             "type": "string",
             "default": "UNVERIFIED",
             "example": "UNVERIFIED"
+          },
+          "decisionSource": {
+            "$ref": "#/components/schemas/DecisionSource"
           },
           "blocked": {
             "type": "boolean",
@@ -142504,6 +142589,9 @@
           "status": {
             "$ref": "#/components/schemas/TfvCallbackStatusEnum"
           },
+          "decisionSource": {
+            "$ref": "#/components/schemas/DecisionSource"
+          },
           "internalTicketNumber": {
             "type": "string",
             "description": "Unique identifier (UUID) generated by Bandwidth to assist in tracking the verification status of a toll-free number.",
@@ -142529,6 +142617,9 @@
           },
           "status": {
             "$ref": "#/components/schemas/TfvCallbackStatusEnum"
+          },
+          "decisionSource": {
+            "$ref": "#/components/schemas/DecisionSource"
           },
           "internalTicketNumber": {
             "type": "string",
@@ -142899,6 +142990,9 @@
           "denialStatusCode": {
             "$ref": "#/components/schemas/DenialStatusCodeNullable"
           },
+          "rejectionCode": {
+            "$ref": "#/components/schemas/RejectionCode"
+          },
           "additionalDenialReasons": {
             "type": [
               "null",
@@ -142913,6 +143007,9 @@
             "type": "boolean",
             "description": "Whether a Toll-Free Verification request qualifies for resubmission via PUT.",
             "example": true
+          },
+          "decisionSource": {
+            "$ref": "#/components/schemas/DecisionSource"
           },
           "createdDateTime": {
             "type": "string",
@@ -156579,7 +156676,7 @@
         "description": "The indicated Bulk Port-in order could not be found."
       },
       "bulkPortinPatchResponse200": {
-        "description": "The information has been successfully retrieved and displayed in the payload.",
+        "description": "The information has been successfully retrieved and displayed in the payload. If the location, sub-account or voice configuration package was patched and the bulk port-in has multi-location child port-ins, the response also includes a warning identifying the child port-ins that were not changed.",
         "content": {
           "application/json": {
             "schema": {
@@ -156588,6 +156685,9 @@
             "examples": {
               "example": {
                 "$ref": "#/components/examples/bulkPortinPatch200ResponseExampleJson"
+              },
+              "withMultiLocationWarning": {
+                "$ref": "#/components/examples/bulkPortinPatch200WarningResponseExampleJson"
               }
             }
           },
@@ -183060,6 +183160,25 @@
           "orderCreateDate": "2021-06-21T19:42:34.760Z"
         }
       },
+      "bulkPortinPatch200WarningResponseExampleJson": {
+        "description": "Bulk Port-in Patch Response Example JSON with a multi-location warning",
+        "value": {
+          "customerOrderId": "Order Id for all child orders",
+          "subAccountId": 14020,
+          "locationId": 521434,
+          "processingStatus": "DRAFT",
+          "accountId": 9900572,
+          "lastModifiedBy": "testuser",
+          "lastModifiedDate": "2021-06-22T14:25:24.487Z",
+          "orderCreateDate": "2021-06-21T19:42:34.760Z",
+          "warnings": [
+            {
+              "code": 7923,
+              "description": "Location, sub-account and voice configuration package changes were not applied to the multi-location port-ins d416df96-bce6-43c8-af22-3359b5fc3638. Other changes were applied."
+            }
+          ]
+        }
+      },
       "bulkPortinPatch400ResponseExample": {
         "description": "Bulk Port-in Patch 400 Response Example",
         "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<BulkPortinResponse>\n    <ResponseStatus>\n        <Description>Please check your input parameters.</Description>\n    </ResponseStatus>\n    <PortinListErrors>\n        <PortinErrors>\n            <PortinOrderId>c358cb90-f1e6-4d72-92be-435411d50609</PortinOrderId>\n            <Errors>\n                <Error>\n                    <Description>The order cannot be modified because the order is awaiting a response from the losing carrier</Description>\n                    <ErrorCode>7300</ErrorCode>\n                </Error>\n            </Errors>\n        </PortinErrors>\n        <PortinErrors>\n            <PortinOrderId>cb57e5a0-c70d-4f24-a450-bab62e908cc6</PortinOrderId>\n            <Errors>\n                <Error>\n                    <Description>Unable to modify processing status for AUTOMATED port type</Description>\n                    <ErrorCode>7367</ErrorCode>\n                </Error>\n            </Errors>\n        </PortinErrors>\n    </PortinListErrors>\n</BulkPortinResponse>"
@@ -191375,16 +191494,24 @@
         "value": {
           "billingTelephoneNumber": "+12033001234",
           "loaAuthorizingPerson": "John Smith",
-          "phoneNumberGroups": {
-            "locationId": 500037,
-            "phoneNumbers": {
-              "phoneNumber": [
+          "phoneNumberGroups": [
+            {
+              "locationId": 500037,
+              "phoneNumbers": [
                 "+14052401517",
                 "+14052401518"
-              ]
+              ],
+              "voiceConfigurationPackageId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
             },
-            "voiceConfigurationPackageId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-          },
+            {
+              "locationId": 500038,
+              "phoneNumbers": [
+                "+14052401519",
+                "+14052401520"
+              ],
+              "voiceConfigurationPackageId": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+            }
+          ],
           "requestedFocDate": "2026-07-15",
           "subscriber": {
             "businessName": "Acme Corp",
@@ -191428,22 +191555,18 @@
           "phoneNumberGroups": [
             {
               "locationId": 500037,
-              "phoneNumbers": {
-                "phoneNumber": [
-                  "+14052401517",
-                  "+14052401518"
-                ]
-              },
+              "phoneNumbers": [
+                "+14052401517",
+                "+14052401518"
+              ],
               "voiceConfigurationPackageId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
             },
             {
               "locationId": 500038,
-              "phoneNumbers": {
-                "phoneNumber": [
-                  "+14052401519",
-                  "+14052401520"
-                ]
-              },
+              "phoneNumbers": [
+                "+14052401519",
+                "+14052401520"
+              ],
               "voiceConfigurationPackageId": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
             }
           ],
@@ -191468,22 +191591,18 @@
           "phoneNumberGroups": [
             {
               "locationId": 500039,
-              "phoneNumbers": {
-                "phoneNumber": [
-                  "+14052401517",
-                  "+14052401518"
-                ]
-              },
+              "phoneNumbers": [
+                "+14052401517",
+                "+14052401518"
+              ],
               "voiceConfigurationPackageId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
             },
             {
               "locationId": 500040,
-              "phoneNumbers": {
-                "phoneNumber": [
-                  "+14052401519",
-                  "+14052401520"
-                ]
-              },
+              "phoneNumbers": [
+                "+14052401519",
+                "+14052401520"
+              ],
               "voiceConfigurationPackageId": "a1b2c3d4-e5f6-7890-abcd-ef1234567891"
             }
           ]
@@ -217379,7 +217498,7 @@
           "DenialStatusCode": {
             "type": "integer",
             "description": "Reason code for denial.",
-            "example": 511
+            "example": 1101
           },
           "ResubmitAllowed": {
             "type": "boolean",

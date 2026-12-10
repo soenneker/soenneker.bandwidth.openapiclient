@@ -2712,15 +2712,13 @@ paths:
                     phoneNumberGroups:
                       - locationId: 500039
                         phoneNumbers:
-                          phoneNumber:
-                            - '+14052401517'
-                            - '+14052401518'
+                          - '+14052401517'
+                          - '+14052401518'
                         voiceConfigurationPackageId: a1b2c3d4-e5f6-7890-abcd-ef1234567890
                       - locationId: 500040
                         phoneNumbers:
-                          phoneNumber:
-                            - '+14052401519'
-                            - '+14052401520'
+                          - '+14052401519'
+                          - '+14052401520'
                         voiceConfigurationPackageId: a1b2c3d4-e5f6-7890-abcd-ef1234567890
                     pon: ac159deb-ed12-43e4-81cc-d664882d6502
                     processingStatus: REQUESTED_SUPP
@@ -3931,12 +3929,16 @@ components:
         billingTelephoneNumber: '+12033001234'
         loaAuthorizingPerson: John Smith
         phoneNumberGroups:
-          locationId: 500037
-          phoneNumbers:
-            phoneNumber:
+          - locationId: 500037
+            phoneNumbers:
               - '+14052401517'
               - '+14052401518'
-          voiceConfigurationPackageId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+            voiceConfigurationPackageId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+          - locationId: 500038
+            phoneNumbers:
+              - '+14052401519'
+              - '+14052401520'
+            voiceConfigurationPackageId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
         requestedFocDate: '2026-07-15'
         subscriber:
           businessName: Acme Corp
@@ -4014,15 +4016,13 @@ components:
         phoneNumberGroups:
           - locationId: 500037
             phoneNumbers:
-              phoneNumber:
-                - '+14052401517'
-                - '+14052401518'
+              - '+14052401517'
+              - '+14052401518'
             voiceConfigurationPackageId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
           - locationId: 500038
             phoneNumbers:
-              phoneNumber:
-                - '+14052401519'
-                - '+14052401520'
+              - '+14052401519'
+              - '+14052401520'
             voiceConfigurationPackageId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
         phoneNumberType: GEOGRAPHIC
         pon: ac159deb-ed12-43e4-81cc-d664882d6502
@@ -4040,15 +4040,13 @@ components:
         phoneNumberGroups:
           - locationId: 500039
             phoneNumbers:
-              phoneNumber:
-                - '+14052401517'
-                - '+14052401518'
+              - '+14052401517'
+              - '+14052401518'
             voiceConfigurationPackageId: a1b2c3d4-e5f6-7890-abcd-ef1234567890
           - locationId: 500040
             phoneNumbers:
-              phoneNumber:
-                - '+14052401519'
-                - '+14052401520'
+              - '+14052401519'
+              - '+14052401520'
             voiceConfigurationPackageId: a1b2c3d4-e5f6-7890-abcd-ef1234567891
     updatePortinMultiGroupRequestXml:
       summary: Update port-in request with multiple phone number groups (XML)
@@ -9681,27 +9679,27 @@ components:
         A group of phone numbers to be ported into a specific location,
         optionally linked to a Voice Configuration Package.
       properties:
-        ListOfPhoneNumbers:
-          description: List of phone numbers to port into this group.
-          items:
-            properties:
-              PhoneNumber:
-                description: Ten digit phone number with no dots or dashes.
-                type: string
-                xml:
-                  name: PhoneNumber
-            type: object
-          type: array
-          xml:
-            name: ListOfPhoneNumbers
-            wrapped: true
         LocationId:
           description: >-
             The numeric identifier of the SIP-peer (location) that these phone
             numbers will be ported into.
-          type: string
+          type: integer
           xml:
             name: LocationId
+        PhoneNumbers:
+          description: >-
+            List of phone numbers to port into this group, formatted as E164
+            phone numbers.
+          items:
+            description: E164 phone number with no dots or dashes.
+            example: '+14052401517'
+            type: string
+            xml:
+              name: PhoneNumber
+          type: array
+          xml:
+            name: PhoneNumbers
+            wrapped: true
         VoiceConfigurationPackageId:
           description: >-
             The UUID of the Voice Configuration Package to associate with these
@@ -9712,7 +9710,7 @@ components:
           xml:
             name: VoiceConfigurationPackageId
       required:
-        - ListOfPhoneNumbers
+        - PhoneNumbers
         - LocationId
       type: object
       xml:
@@ -9726,7 +9724,7 @@ components:
           description: >-
             The numeric identifier of the SIP-peer (location) that these phone
             numbers will be ported into.
-          type: string
+          type: integer
         phoneNumbers:
           $ref: '#/components/schemas/phoneNumbersJson'
         voiceConfigurationPackageId:

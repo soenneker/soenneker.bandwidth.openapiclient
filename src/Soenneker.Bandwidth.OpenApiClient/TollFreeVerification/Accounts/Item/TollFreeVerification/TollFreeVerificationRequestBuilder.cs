@@ -40,7 +40,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.TollFreeVerification.Accounts.Item.T
         {
         }
         /// <summary>
-        /// Submit a request for verification of a toll-free phone number.**Upcoming change (effective January 2027):** If any phone number in the request already has a verification in progress, the request will be rejected with a `409 Conflict`.This check is all-or-nothing: if a single phone number conflicts, the entire request is rejected and **none** of the phone numbers in the request are submitted.Today, these requests are accepted with a `202`.
+        /// Submit a request for verification of a toll-free phone number.**Upcoming change (effective February 2, 2027):** If any phone number in the request already has a verification in progress, the request will be rejected with a `409 Conflict`.This check is all-or-nothing: if a single phone number conflicts, the entire request is rejected and **none** of the phone numbers in the request are submitted.Today, these requests are accepted with a `202`.
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -80,7 +80,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.TollFreeVerification.Accounts.Item.T
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Submit a request for verification of a toll-free phone number.**Upcoming change (effective January 2027):** If any phone number in the request already has a verification in progress, the request will be rejected with a `409 Conflict`.This check is all-or-nothing: if a single phone number conflicts, the entire request is rejected and **none** of the phone numbers in the request are submitted.Today, these requests are accepted with a `202`.
+        /// Submit a request for verification of a toll-free phone number.**Upcoming change (effective February 2, 2027):** If any phone number in the request already has a verification in progress, the request will be rejected with a `409 Conflict`.This check is all-or-nothing: if a single phone number conflicts, the entire request is rejected and **none** of the phone numbers in the request are submitted.Today, these requests are accepted with a `202`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
