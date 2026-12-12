@@ -5666,7 +5666,7 @@
           "CNAM"
         ],
         "summary": "Retrieve Caller Name Information",
-        "description": "Retrieve caller-name information for a calling number via a single on-demand HTTP dip.\n\nSet the `dryRun` query parameter to `true` to perform a dry run. A dry run returns a placeholder name and the\ndip is not billed.",
+        "description": "Retrieve caller-name information for a calling number via a single on-demand HTTP dip.\n\nSet the `dryRun` query parameter to `true` to perform a dry run. A dry run returns a placeholder name and the\ndip is not billed.\n\n**`dryRun=true` is currently required.** During the first phase of the production rollout, billed dips are\nnot yet available, so every request must be a dry run.\n\nA dip is not billed when the lookup cannot be completed (`502 Bad Gateway`) or when the CNAM API is\ntemporarily at capacity (`503 Service Unavailable`).",
         "operationId": "cnam_GetCnam",
         "parameters": [
           {
@@ -5717,6 +5717,12 @@
           },
           "500": {
             "$ref": "#/components/responses/cnam_internalServerErrorResponse"
+          },
+          "502": {
+            "$ref": "#/components/responses/badGatewayResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailableResponse"
           }
         },
         "security": [
@@ -5726,7 +5732,7 @@
         ],
         "servers": [
           {
-            "url": "https://api.bandwidth.com/api/v1",
+            "url": "https://api.bandwidth.com/api/v2",
             "description": "Production"
           }
         ]
@@ -16669,7 +16675,7 @@
             "$ref": "#/components/responses/global_internalServerErrorResponse"
           },
           "503": {
-            "$ref": "#/components/responses/serviceUnavailableResponse"
+            "$ref": "#/components/responses/global_serviceUnavailableResponse"
           }
         },
         "security": [
@@ -16723,7 +16729,7 @@
             "$ref": "#/components/responses/global_internalServerErrorResponse"
           },
           "503": {
-            "$ref": "#/components/responses/serviceUnavailableResponse"
+            "$ref": "#/components/responses/global_serviceUnavailableResponse"
           }
         },
         "security": [
@@ -16774,7 +16780,7 @@
             "$ref": "#/components/responses/global_internalServerErrorResponse"
           },
           "503": {
-            "$ref": "#/components/responses/serviceUnavailableResponse"
+            "$ref": "#/components/responses/global_serviceUnavailableResponse"
           }
         },
         "security": [
@@ -16828,7 +16834,7 @@
             "$ref": "#/components/responses/global_internalServerErrorResponse"
           },
           "503": {
-            "$ref": "#/components/responses/serviceUnavailableResponse"
+            "$ref": "#/components/responses/global_serviceUnavailableResponse"
           }
         },
         "security": [
@@ -68357,7 +68363,7 @@
             },
             "example": [
               {
-                "href": "https://api.bandwidth.com/api/v1/accounts/1234567/cnam/phone-numbers/%2B12345678901",
+                "href": "https://api.bandwidth.com/api/v2/accounts/1234567/cnam/phone-numbers/%2B12345678901",
                 "rel": "self",
                 "method": "GET"
               }
@@ -68389,12 +68395,12 @@
           "type": {
             "type": "string",
             "description": "A short, human-readable summary of the problem that SHOULD NOT change from occurrence to occurrence of the problem.",
-            "example": "request-error"
+            "example": "bad-request"
           },
           "description": {
             "type": "string",
             "description": "A human-readable explanation that SHOULD be specific to this occurrence of the problem.",
-            "example": "There was an issue with a field in your request"
+            "example": "Query parameter 'dryRun' is invalid: must be a valid Boolean."
           },
           "code": {
             "type": [
@@ -68402,7 +68408,7 @@
               "string"
             ],
             "description": "An application-specific error code for services with extensive error scenarios to supplement `description`.",
-            "example": "CA-0000"
+            "example": "CA-0007"
           },
           "source": {
             "$ref": "#/components/schemas/ApiErrorSource"
@@ -68419,7 +68425,7 @@
           "href": {
             "type": "string",
             "description": "URI of the link.",
-            "example": "https://api.bandwidth.com/api/v1/accounts/1234567/cnam/phone-numbers/%2B12345678901"
+            "example": "https://api.bandwidth.com/api/v2/accounts/1234567/cnam/phone-numbers/%2B12345678901"
           },
           "rel": {
             "type": "string",
@@ -156975,6 +156981,9 @@
               "$ref": "#/components/schemas/CnamInfo"
             },
             "examples": {
+              "cnamInfoDryRunExample": {
+                "$ref": "#/components/examples/cnamInfoDryRunExample"
+              },
               "cnamInfoExample": {
                 "$ref": "#/components/examples/cnamInfoExample"
               }
@@ -156990,8 +156999,20 @@
               "$ref": "#/components/schemas/cnam_ApiErrors"
             },
             "examples": {
-              "badRequestExample": {
-                "$ref": "#/components/examples/cnam_badRequestErrorExample"
+              "invalidAccountIdExample": {
+                "$ref": "#/components/examples/invalidAccountIdErrorExample"
+              },
+              "malformedPhoneNumberExample": {
+                "$ref": "#/components/examples/malformedPhoneNumberErrorExample"
+              },
+              "invalidParameterExample": {
+                "$ref": "#/components/examples/invalidParameterErrorExample"
+              },
+              "notAcceptableExample": {
+                "$ref": "#/components/examples/notAcceptableErrorExample"
+              },
+              "malformedRequestExample": {
+                "$ref": "#/components/examples/malformedRequestErrorExample"
               }
             }
           }
@@ -157022,6 +157043,12 @@
             "examples": {
               "forbiddenExample": {
                 "$ref": "#/components/examples/cnam_forbiddenErrorExample"
+              },
+              "accountNotInTokenExample": {
+                "$ref": "#/components/examples/accountNotInTokenErrorExample"
+              },
+              "apiAccessDisabledExample": {
+                "$ref": "#/components/examples/apiAccessDisabledErrorExample"
               }
             }
           }
@@ -157091,6 +157118,45 @@
             "examples": {
               "internalServerErrorExample": {
                 "$ref": "#/components/examples/cnam_internalServerErrorErrorExample"
+              }
+            }
+          }
+        }
+      },
+      "badGatewayResponse": {
+        "description": "Bad Gateway. The CNAM lookup could not be completed because of a downstream service failure. The dip is not billed.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/cnam_ApiErrors"
+            },
+            "examples": {
+              "badGatewayExample": {
+                "$ref": "#/components/examples/badGatewayErrorExample"
+              }
+            }
+          }
+        }
+      },
+      "serviceUnavailableResponse": {
+        "description": "Service Unavailable. The CNAM API is temporarily at capacity and the lookup was not attempted. The dip is not billed.",
+        "headers": {
+          "Retry-After": {
+            "description": "How many seconds to wait before retrying.",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/cnam_ApiErrors"
+            },
+            "examples": {
+              "serviceUnavailableExample": {
+                "$ref": "#/components/examples/cnam_serviceUnavailableErrorExample"
               }
             }
           }
@@ -159501,7 +159567,7 @@
           }
         }
       },
-      "serviceUnavailableResponse": {
+      "global_serviceUnavailableResponse": {
         "description": "Service Unavailable",
         "content": {
           "application/json": {
@@ -174038,10 +174104,11 @@
       "dryRun": {
         "name": "dryRun",
         "in": "query",
+        "required": true,
         "schema": {
           "type": "boolean",
-          "description": "If set to `true`, the request is performed as a dry run: a placeholder caller name is returned and the dip is\nnot billed.",
-          "example": false
+          "description": "If set to `true`, the request is performed as a dry run: a placeholder caller name is returned and the dip is\nnot billed.\n\nCurrently required to be `true`: during the first phase of the production rollout, billed dips are not yet\navailable.",
+          "example": true
         }
       },
       "emergency_provisioning_accountId": {
@@ -183486,12 +183553,30 @@
           "description": "Invalid telephone numbers '[+15032241124, +18632167633, +19133648872, +18882889734]'"
         }
       },
+      "cnamInfoDryRunExample": {
+        "summary": "Dry run (placeholder caller name, not billed)",
+        "value": {
+          "links": [
+            {
+              "href": "https://api.bandwidth.com/api/v2/accounts/1234567/cnam/phone-numbers/%2B12345678901",
+              "rel": "self",
+              "method": "GET"
+            }
+          ],
+          "data": {
+            "callerName": "John Doe",
+            "requestId": "b64b5e72-a850-4f38-98d4-5022cacd3f0f",
+            "dryRun": true
+          },
+          "errors": [ ]
+        }
+      },
       "cnamInfoExample": {
         "summary": "Caller name found",
         "value": {
           "links": [
             {
-              "href": "https://api.bandwidth.com/api/v1/accounts/1234567/cnam/phone-numbers/%2B12345678901",
+              "href": "https://api.bandwidth.com/api/v2/accounts/1234567/cnam/phone-numbers/%2B12345678901",
               "rel": "self",
               "method": "GET"
             }
@@ -183504,16 +183589,89 @@
           "errors": [ ]
         }
       },
-      "cnam_badRequestErrorExample": {
-        "summary": "Bad Request",
+      "invalidAccountIdErrorExample": {
+        "summary": "Invalid account ID",
         "value": {
           "data": null,
           "links": [ ],
           "errors": [
             {
               "type": "bad-request",
-              "code": "CA-0000",
-              "description": "Malformed phone number.",
+              "code": "CA-0005",
+              "description": "Invalid account ID 'abc': must be numeric.",
+              "source": {
+                "method": "GET",
+                "reference": "/accounts/abc/cnam/phone-numbers/%2B12345678901"
+              }
+            }
+          ]
+        }
+      },
+      "malformedPhoneNumberErrorExample": {
+        "summary": "Malformed phone number",
+        "value": {
+          "data": null,
+          "links": [ ],
+          "errors": [
+            {
+              "type": "bad-request",
+              "code": "CA-0006",
+              "description": "Malformed phone number '12345678901': must be a US/Canada E.164 number (+1NXXNXXXXXX).",
+              "source": {
+                "method": "GET",
+                "reference": "/accounts/1234567/cnam/phone-numbers/12345678901"
+              }
+            }
+          ]
+        }
+      },
+      "invalidParameterErrorExample": {
+        "summary": "Invalid query parameter",
+        "value": {
+          "data": null,
+          "links": [ ],
+          "errors": [
+            {
+              "type": "bad-request",
+              "code": "CA-0007",
+              "description": "Query parameter 'dryRun' is invalid: must be a valid Boolean.",
+              "source": {
+                "parameter": "dryRun",
+                "method": "GET",
+                "reference": "/accounts/1234567/cnam/phone-numbers/%2B12345678901"
+              }
+            }
+          ]
+        }
+      },
+      "notAcceptableErrorExample": {
+        "summary": "Unsupported Accept header",
+        "value": {
+          "data": null,
+          "links": [ ],
+          "errors": [
+            {
+              "type": "bad-request",
+              "code": "CA-0014",
+              "description": "Requested media type is not acceptable. Supported: application/json.",
+              "source": {
+                "method": "GET",
+                "reference": "/accounts/1234567/cnam/phone-numbers/%2B12345678901"
+              }
+            }
+          ]
+        }
+      },
+      "malformedRequestErrorExample": {
+        "summary": "Malformed request",
+        "value": {
+          "data": null,
+          "links": [ ],
+          "errors": [
+            {
+              "type": "bad-request",
+              "code": "CA-0015",
+              "description": "The request is malformed.",
               "source": {
                 "method": "GET",
                 "reference": "/accounts/1234567/cnam/phone-numbers/%2B12345678901"
@@ -183530,7 +183688,7 @@
           "errors": [
             {
               "type": "unauthorized",
-              "code": "CA-0100",
+              "code": "CA-0002",
               "description": "You must be properly authenticated to access this resource.",
               "source": {
                 "method": "GET",
@@ -183548,8 +183706,44 @@
           "errors": [
             {
               "type": "forbidden",
-              "code": "CA-0200",
-              "description": "You do not have access to this resource.",
+              "code": "CA-0003",
+              "description": "You do not have permission to access this resource.",
+              "source": {
+                "method": "GET",
+                "reference": "/accounts/1234567/cnam/phone-numbers/%2B12345678901"
+              }
+            }
+          ]
+        }
+      },
+      "accountNotInTokenErrorExample": {
+        "summary": "Account not associated with the token",
+        "value": {
+          "data": null,
+          "links": [ ],
+          "errors": [
+            {
+              "type": "forbidden",
+              "code": "CA-0004",
+              "description": "Access denied: account 1234567 is not associated with this token.",
+              "source": {
+                "method": "GET",
+                "reference": "/accounts/1234567/cnam/phone-numbers/%2B12345678901"
+              }
+            }
+          ]
+        }
+      },
+      "apiAccessDisabledErrorExample": {
+        "summary": "CNAM API not enabled for the account",
+        "value": {
+          "data": null,
+          "links": [ ],
+          "errors": [
+            {
+              "type": "forbidden",
+              "code": "CA-0009",
+              "description": "CNAM API access is not enabled for account 1234567.",
               "source": {
                 "method": "GET",
                 "reference": "/accounts/1234567/cnam/phone-numbers/%2B12345678901"
@@ -183566,11 +183760,11 @@
           "errors": [
             {
               "type": "resource-not-found",
-              "code": "CA-0300",
-              "description": "Resource not found.",
+              "code": "CA-0010",
+              "description": "No endpoint found at GET /api/v2/accounts/1234567/cnam/phone-numbers.",
               "source": {
                 "method": "GET",
-                "reference": "/accounts/1234567/cnam/phone-numbers/%2B12345678901"
+                "reference": "/accounts/1234567/cnam/phone-numbers"
               }
             }
           ]
@@ -183584,7 +183778,7 @@
           "errors": [
             {
               "type": "method-not-allowed",
-              "code": "CA-0400",
+              "code": "CA-0011",
               "description": "POST is not supported at this URI.",
               "source": {
                 "method": "POST"
@@ -183601,8 +183795,8 @@
           "errors": [
             {
               "type": "rate-limiting",
-              "code": "CA-0500",
-              "description": "Rate Limit Exceeded. Try again in 1 second."
+              "code": "CA-0012",
+              "description": "Rate Limit Exceeded. Try again in 1 second(s)."
             }
           ]
         }
@@ -183615,8 +183809,36 @@
           "errors": [
             {
               "type": "internal-server-error",
-              "code": "CA-0600",
-              "description": "Encountered an unexpected error while processing your request."
+              "code": "CA-0001",
+              "description": "An internal error has occurred during the request. If this issue persists, please contact Bandwidth support."
+            }
+          ]
+        }
+      },
+      "badGatewayErrorExample": {
+        "summary": "Bad Gateway (not billed)",
+        "value": {
+          "data": null,
+          "links": [ ],
+          "errors": [
+            {
+              "type": "bad-gateway",
+              "code": "CA-0016",
+              "description": "The CNAM lookup could not be completed. The dip was not billed; try again later."
+            }
+          ]
+        }
+      },
+      "cnam_serviceUnavailableErrorExample": {
+        "summary": "Service Unavailable (not billed)",
+        "value": {
+          "data": null,
+          "links": [ ],
+          "errors": [
+            {
+              "type": "service-unavailable",
+              "code": "CA-0017",
+              "description": "CNAM API is temporarily at capacity. The dip was not billed; try again in 1 second(s)."
             }
           ]
         }
@@ -205968,8 +206190,8 @@
           },
           "DryRun": {
             "type": "boolean",
-            "description": "If set to `true`, the request is performed as a dry run: a placeholder caller name is returned and the dip is\nnot billed.",
-            "example": false
+            "description": "If set to `true`, the request is performed as a dry run: a placeholder caller name is returned and the dip is\nnot billed.\n\nCurrently required to be `true`: during the first phase of the production rollout, billed dips are not yet\navailable.",
+            "example": true
           },
           "ApiErrorsData": {
             "type": "object",

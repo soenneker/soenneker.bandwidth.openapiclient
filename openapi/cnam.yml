@@ -12,14 +12,29 @@ info:
     to `true`, in which case a placeholder
 
     name is returned and the dip is not billed.
+
+
+    **`dryRun=true` is currently required on every request.** The CNAM API is in
+    the first phase of its production
+
+    rollout and billed dips are not yet available, so only dry runs are
+    supported for now. This page will be updated
+
+    when billed dips become available.
+
+
+    ## Base URL
+
+
+    https://api.bandwidth.com/api/v2
   contact:
     name: Bandwidth
     url: https://support.bandwidth.com
     email: support@bandwidth.com
   termsOfService: https://www.bandwidth.com/legal/terms-of-use-bandwidthcom-web-sites/
-  version: 1.0.0
+  version: 2.0.0
 servers:
-  - url: https://api.bandwidth.com/api/v1
+  - url: https://api.bandwidth.com/api/v2
     description: Production
 paths:
   /accounts/{accountId}/cnam/phone-numbers/{phoneNumber}:
@@ -36,6 +51,18 @@ paths:
         run returns a placeholder name and the
 
         dip is not billed.
+
+
+        **`dryRun=true` is currently required.** During the first phase of the
+        production rollout, billed dips are
+
+        not yet available, so every request must be a dry run.
+
+
+        A dip is not billed when the lookup cannot be completed (`502 Bad
+        Gateway`) or when the CNAM API is
+
+        temporarily at capacity (`503 Service Unavailable`).
       operationId: getCnam
       parameters:
         - $ref: '#/components/parameters/accountId'
@@ -58,6 +85,10 @@ paths:
           $ref: '#/components/responses/tooManyRequestsResponse'
         '500':
           $ref: '#/components/responses/internalServerErrorResponse'
+        '502':
+          $ref: '#/components/responses/badGatewayResponse'
+        '503':
+          $ref: '#/components/responses/serviceUnavailableResponse'
 components:
   parameters:
     accountId:
@@ -77,7 +108,7 @@ components:
       schema:
         $ref: '#/components/schemas/dryRun'
       in: query
-      required: false
+      required: true
   responses:
     cnamInfoResponse:
       description: OK
@@ -86,6 +117,8 @@ components:
           schema:
             $ref: '#/components/schemas/cnamInfo'
           examples:
+            cnamInfoDryRunExample:
+              $ref: '#/components/examples/cnamInfoDryRunExample'
             cnamInfoExample:
               $ref: '#/components/examples/cnamInfoExample'
     badRequestResponse:
@@ -95,8 +128,16 @@ components:
           schema:
             $ref: '#/components/schemas/apiErrors'
           examples:
-            badRequestExample:
-              $ref: '#/components/examples/badRequestErrorExample'
+            invalidAccountIdExample:
+              $ref: '#/components/examples/invalidAccountIdErrorExample'
+            malformedPhoneNumberExample:
+              $ref: '#/components/examples/malformedPhoneNumberErrorExample'
+            invalidParameterExample:
+              $ref: '#/components/examples/invalidParameterErrorExample'
+            notAcceptableExample:
+              $ref: '#/components/examples/notAcceptableErrorExample'
+            malformedRequestExample:
+              $ref: '#/components/examples/malformedRequestErrorExample'
     unauthorizedResponse:
       description: Unauthorized
       content:
@@ -115,6 +156,10 @@ components:
           examples:
             forbiddenExample:
               $ref: '#/components/examples/forbiddenErrorExample'
+            accountNotInTokenExample:
+              $ref: '#/components/examples/accountNotInTokenErrorExample'
+            apiAccessDisabledExample:
+              $ref: '#/components/examples/apiAccessDisabledErrorExample'
     notFoundResponse:
       description: Not Found
       content:
@@ -157,6 +202,34 @@ components:
           examples:
             internalServerErrorExample:
               $ref: '#/components/examples/internalServerErrorErrorExample'
+    badGatewayResponse:
+      description: >-
+        Bad Gateway. The CNAM lookup could not be completed because of a
+        downstream service failure. The dip is not billed.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/apiErrors'
+          examples:
+            badGatewayExample:
+              $ref: '#/components/examples/badGatewayErrorExample'
+    serviceUnavailableResponse:
+      description: >-
+        Service Unavailable. The CNAM API is temporarily at capacity and the
+        lookup was not attempted. The dip is not billed.
+      headers:
+        Retry-After:
+          description: How many seconds to wait before retrying.
+          schema:
+            type: integer
+            example: 1
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/apiErrors'
+          examples:
+            serviceUnavailableExample:
+              $ref: '#/components/examples/serviceUnavailableErrorExample'
   schemas:
     accountId:
       type: number
@@ -175,7 +248,13 @@ components:
         caller name is returned and the dip is
 
         not billed.
-      example: false
+
+
+        Currently required to be `true`: during the first phase of the
+        production rollout, billed dips are not yet
+
+        available.
+      example: true
     cnamInfo:
       type: object
       description: Caller-name information for the requested phone number.
@@ -190,7 +269,7 @@ components:
             $ref: '#/components/schemas/link'
           example:
             - href: >-
-                https://api.bandwidth.com/api/v1/accounts/1234567/cnam/phone-numbers/%2B12345678901
+                https://api.bandwidth.com/api/v2/accounts/1234567/cnam/phone-numbers/%2B12345678901
               rel: self
               method: GET
         data:
@@ -243,20 +322,20 @@ components:
           description: >-
             A short, human-readable summary of the problem that SHOULD NOT
             change from occurrence to occurrence of the problem.
-          example: request-error
+          example: bad-request
         description:
           type: string
           description: >-
             A human-readable explanation that SHOULD be specific to this
             occurrence of the problem.
-          example: There was an issue with a field in your request
+          example: 'Query parameter ''dryRun'' is invalid: must be a valid Boolean.'
         code:
           type: string
           nullable: true
           description: >-
             An application-specific error code for services with extensive error
             scenarios to supplement `description`.
-          example: CA-0000
+          example: CA-0007
         source:
           type: object
           nullable: true
@@ -288,7 +367,7 @@ components:
           type: string
           description: URI of the link.
           example: >-
-            https://api.bandwidth.com/api/v1/accounts/1234567/cnam/phone-numbers/%2B12345678901
+            https://api.bandwidth.com/api/v2/accounts/1234567/cnam/phone-numbers/%2B12345678901
         rel:
           type: string
           description: Specifies the relationship between this link and the resource.
@@ -320,12 +399,25 @@ components:
           items:
             $ref: '#/components/schemas/apiError'
   examples:
+    cnamInfoDryRunExample:
+      summary: Dry run (placeholder caller name, not billed)
+      value:
+        links:
+          - href: >-
+              https://api.bandwidth.com/api/v2/accounts/1234567/cnam/phone-numbers/%2B12345678901
+            rel: self
+            method: GET
+        data:
+          callerName: John Doe
+          requestId: b64b5e72-a850-4f38-98d4-5022cacd3f0f
+          dryRun: true
+        errors: []
     cnamInfoExample:
       summary: Caller name found
       value:
         links:
           - href: >-
-              https://api.bandwidth.com/api/v1/accounts/1234567/cnam/phone-numbers/%2B12345678901
+              https://api.bandwidth.com/api/v2/accounts/1234567/cnam/phone-numbers/%2B12345678901
             rel: self
             method: GET
         data:
@@ -333,15 +425,68 @@ components:
           requestId: b64b5e72-a850-4f38-98d4-5022cacd3f0f
           dryRun: false
         errors: []
-    badRequestErrorExample:
-      summary: Bad Request
+    invalidAccountIdErrorExample:
+      summary: Invalid account ID
       value:
         data: null
         links: []
         errors:
           - type: bad-request
-            code: CA-0000
-            description: Malformed phone number.
+            code: CA-0005
+            description: 'Invalid account ID ''abc'': must be numeric.'
+            source:
+              method: GET
+              reference: /accounts/abc/cnam/phone-numbers/%2B12345678901
+    malformedPhoneNumberErrorExample:
+      summary: Malformed phone number
+      value:
+        data: null
+        links: []
+        errors:
+          - type: bad-request
+            code: CA-0006
+            description: >-
+              Malformed phone number '12345678901': must be a US/Canada E.164
+              number (+1NXXNXXXXXX).
+            source:
+              method: GET
+              reference: /accounts/1234567/cnam/phone-numbers/12345678901
+    invalidParameterErrorExample:
+      summary: Invalid query parameter
+      value:
+        data: null
+        links: []
+        errors:
+          - type: bad-request
+            code: CA-0007
+            description: 'Query parameter ''dryRun'' is invalid: must be a valid Boolean.'
+            source:
+              parameter: dryRun
+              method: GET
+              reference: /accounts/1234567/cnam/phone-numbers/%2B12345678901
+    notAcceptableErrorExample:
+      summary: Unsupported Accept header
+      value:
+        data: null
+        links: []
+        errors:
+          - type: bad-request
+            code: CA-0014
+            description: >-
+              Requested media type is not acceptable. Supported:
+              application/json.
+            source:
+              method: GET
+              reference: /accounts/1234567/cnam/phone-numbers/%2B12345678901
+    malformedRequestErrorExample:
+      summary: Malformed request
+      value:
+        data: null
+        links: []
+        errors:
+          - type: bad-request
+            code: CA-0015
+            description: The request is malformed.
             source:
               method: GET
               reference: /accounts/1234567/cnam/phone-numbers/%2B12345678901
@@ -352,7 +497,7 @@ components:
         links: []
         errors:
           - type: unauthorized
-            code: CA-0100
+            code: CA-0002
             description: You must be properly authenticated to access this resource.
             source:
               method: GET
@@ -364,8 +509,32 @@ components:
         links: []
         errors:
           - type: forbidden
-            code: CA-0200
-            description: You do not have access to this resource.
+            code: CA-0003
+            description: You do not have permission to access this resource.
+            source:
+              method: GET
+              reference: /accounts/1234567/cnam/phone-numbers/%2B12345678901
+    accountNotInTokenErrorExample:
+      summary: Account not associated with the token
+      value:
+        data: null
+        links: []
+        errors:
+          - type: forbidden
+            code: CA-0004
+            description: 'Access denied: account 1234567 is not associated with this token.'
+            source:
+              method: GET
+              reference: /accounts/1234567/cnam/phone-numbers/%2B12345678901
+    apiAccessDisabledErrorExample:
+      summary: CNAM API not enabled for the account
+      value:
+        data: null
+        links: []
+        errors:
+          - type: forbidden
+            code: CA-0009
+            description: CNAM API access is not enabled for account 1234567.
             source:
               method: GET
               reference: /accounts/1234567/cnam/phone-numbers/%2B12345678901
@@ -376,11 +545,13 @@ components:
         links: []
         errors:
           - type: resource-not-found
-            code: CA-0300
-            description: Resource not found.
+            code: CA-0010
+            description: >-
+              No endpoint found at GET
+              /api/v2/accounts/1234567/cnam/phone-numbers.
             source:
               method: GET
-              reference: /accounts/1234567/cnam/phone-numbers/%2B12345678901
+              reference: /accounts/1234567/cnam/phone-numbers
     methodNotAllowedErrorExample:
       summary: Method Not Allowed
       value:
@@ -388,7 +559,7 @@ components:
         links: []
         errors:
           - type: method-not-allowed
-            code: CA-0400
+            code: CA-0011
             description: POST is not supported at this URI.
             source:
               method: POST
@@ -399,8 +570,8 @@ components:
         links: []
         errors:
           - type: rate-limiting
-            code: CA-0500
-            description: Rate Limit Exceeded. Try again in 1 second.
+            code: CA-0012
+            description: Rate Limit Exceeded. Try again in 1 second(s).
     internalServerErrorErrorExample:
       summary: Internal Server Error
       value:
@@ -408,8 +579,32 @@ components:
         links: []
         errors:
           - type: internal-server-error
-            code: CA-0600
-            description: Encountered an unexpected error while processing your request.
+            code: CA-0001
+            description: >-
+              An internal error has occurred during the request. If this issue
+              persists, please contact Bandwidth support.
+    badGatewayErrorExample:
+      summary: Bad Gateway (not billed)
+      value:
+        data: null
+        links: []
+        errors:
+          - type: bad-gateway
+            code: CA-0016
+            description: >-
+              The CNAM lookup could not be completed. The dip was not billed;
+              try again later.
+    serviceUnavailableErrorExample:
+      summary: Service Unavailable (not billed)
+      value:
+        data: null
+        links: []
+        errors:
+          - type: service-unavailable
+            code: CA-0017
+            description: >-
+              CNAM API is temporarily at capacity. The dip was not billed; try
+              again in 1 second(s).
   securitySchemes:
     Bearer:
       type: http

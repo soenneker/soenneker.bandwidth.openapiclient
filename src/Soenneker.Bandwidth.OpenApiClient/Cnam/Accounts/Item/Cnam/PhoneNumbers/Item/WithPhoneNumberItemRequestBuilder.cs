@@ -22,7 +22,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Cnam.Accounts.Item.Cnam.PhoneNumbers
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPhoneNumberItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/cnam/accounts/{accountId}/cnam/phone-numbers/{phoneNumber}{?dryRun*}", pathParameters)
+        public WithPhoneNumberItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/cnam/accounts/{accountId}/cnam/phone-numbers/{phoneNumber}?dryRun={dryRun}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,11 @@ namespace Soenneker.Bandwidth.OpenApiClient.Cnam.Accounts.Item.Cnam.PhoneNumbers
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithPhoneNumberItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/cnam/accounts/{accountId}/cnam/phone-numbers/{phoneNumber}{?dryRun*}", rawUrl)
+        public WithPhoneNumberItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/cnam/accounts/{accountId}/cnam/phone-numbers/{phoneNumber}?dryRun={dryRun}", rawUrl)
         {
         }
         /// <summary>
-        /// Retrieve caller-name information for a calling number via a single on-demand HTTP dip.Set the `dryRun` query parameter to `true` to perform a dry run. A dry run returns a placeholder name and thedip is not billed.
+        /// Retrieve caller-name information for a calling number via a single on-demand HTTP dip.Set the `dryRun` query parameter to `true` to perform a dry run. A dry run returns a placeholder name and thedip is not billed.**`dryRun=true` is currently required.** During the first phase of the production rollout, billed dips arenot yet available, so every request must be a dry run.A dip is not billed when the lookup cannot be completed (`502 Bad Gateway`) or when the CNAM API istemporarily at capacity (`503 Service Unavailable`).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Bandwidth.OpenApiClient.Models.CnamInfo"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -46,6 +46,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Cnam.Accounts.Item.Cnam.PhoneNumbers
         /// <exception cref="global::Soenneker.Bandwidth.OpenApiClient.Models.CnamApiErrors">When receiving a 405 status code</exception>
         /// <exception cref="global::Soenneker.Bandwidth.OpenApiClient.Models.CnamApiErrors">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Bandwidth.OpenApiClient.Models.CnamApiErrors">When receiving a 500 status code</exception>
+        /// <exception cref="global::Soenneker.Bandwidth.OpenApiClient.Models.CnamApiErrors">When receiving a 502 status code</exception>
+        /// <exception cref="global::Soenneker.Bandwidth.OpenApiClient.Models.CnamApiErrors">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Bandwidth.OpenApiClient.Models.CnamInfo?> GetAsync(Action<RequestConfiguration<global::Soenneker.Bandwidth.OpenApiClient.Cnam.Accounts.Item.Cnam.PhoneNumbers.Item.WithPhoneNumberItemRequestBuilder.WithPhoneNumberItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -65,13 +67,15 @@ namespace Soenneker.Bandwidth.OpenApiClient.Cnam.Accounts.Item.Cnam.PhoneNumbers
                 { "405", global::Soenneker.Bandwidth.OpenApiClient.Models.CnamApiErrors.CreateFromDiscriminatorValue },
                 { "429", global::Soenneker.Bandwidth.OpenApiClient.Models.CnamApiErrors.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Bandwidth.OpenApiClient.Models.CnamApiErrors.CreateFromDiscriminatorValue },
+                { "502", global::Soenneker.Bandwidth.OpenApiClient.Models.CnamApiErrors.CreateFromDiscriminatorValue },
+                { "503", global::Soenneker.Bandwidth.OpenApiClient.Models.CnamApiErrors.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Soenneker.Bandwidth.OpenApiClient.Models.CnamInfo>(requestInfo, global::Soenneker.Bandwidth.OpenApiClient.Models.CnamInfo.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieve caller-name information for a calling number via a single on-demand HTTP dip.Set the `dryRun` query parameter to `true` to perform a dry run. A dry run returns a placeholder name and thedip is not billed.
+        /// Retrieve caller-name information for a calling number via a single on-demand HTTP dip.Set the `dryRun` query parameter to `true` to perform a dry run. A dry run returns a placeholder name and thedip is not billed.**`dryRun=true` is currently required.** During the first phase of the production rollout, billed dips arenot yet available, so every request must be a dry run.A dip is not billed when the lookup cannot be completed (`502 Bad Gateway`) or when the CNAM API istemporarily at capacity (`503 Service Unavailable`).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -84,7 +88,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Cnam.Accounts.Item.Cnam.PhoneNumbers
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Bandwidth.OpenApiClient.Cnam.Accounts.Item.Cnam.PhoneNumbers.Item.WithPhoneNumberItemRequestBuilder.WithPhoneNumberItemRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.GET, global::Soenneker.OpenApi.Generated.OpenApiServiceRoutes.Resolve(UrlTemplate, RequestAdapter.BaseUrl, "https://api.bandwidth.com/api/v1", "/cnam/accounts/{accountId}/cnam/phone-numbers/{phoneNumber}", PathParameters.ContainsKey("request-raw-url")), PathParameters);
+            var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
@@ -99,7 +103,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Cnam.Accounts.Item.Cnam.PhoneNumbers
             return new global::Soenneker.Bandwidth.OpenApiClient.Cnam.Accounts.Item.Cnam.PhoneNumbers.Item.WithPhoneNumberItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieve caller-name information for a calling number via a single on-demand HTTP dip.Set the `dryRun` query parameter to `true` to perform a dry run. A dry run returns a placeholder name and thedip is not billed.
+        /// Retrieve caller-name information for a calling number via a single on-demand HTTP dip.Set the `dryRun` query parameter to `true` to perform a dry run. A dry run returns a placeholder name and thedip is not billed.**`dryRun=true` is currently required.** During the first phase of the production rollout, billed dips arenot yet available, so every request must be a dry run.A dip is not billed when the lookup cannot be completed (`502 Bad Gateway`) or when the CNAM API istemporarily at capacity (`503 Service Unavailable`).
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithPhoneNumberItemRequestBuilderGetQueryParameters 
