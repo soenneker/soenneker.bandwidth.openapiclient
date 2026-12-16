@@ -48,7 +48,7 @@ info:
 
     Starting February 2, 2027, the verification status response (`GET
     /accounts/{accountId}/phoneNumbers/{phoneNumber}/tollFreeVerification`) and
-    verification webhooks will include two new fields:
+    verification webhooks will include these new fields:
 
 
     - **`decisionSource`**: Who made the verification decision, `BANDWIDTH` or
@@ -61,6 +61,19 @@ info:
     the status response, in `UNVERIFIED` webhooks, and in each
     `additionalDenialReasons` entry. See [Bandwidth Toll-Free Vetting Rejection
     Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).
+
+    - **`verificationStatus`**: The verification status of the toll-free number
+    itself, `VERIFIED` or `UNVERIFIED`. It changes only when Bandwidth's
+    third-party verification partner approves a submission, rejects a submission
+    that does not qualify for resubmission, when the time allowed to resubmit a
+    rejected submission runs out, or when the number is blocked. Returned in the
+    status response and in `VERIFIED` and `UNVERIFIED` webhooks.
+
+    - **`submissionStatus`**: The status of the most recent verification
+    submission for the toll-free number: `PENDING`, `BW_VETTING_SUCCESS`,
+    `APPROVED`, or `REJECTED`. Returned in the status response and in `VERIFIED`
+    and `UNVERIFIED` webhooks. The existing `status` field is unchanged and is
+    still returned.
 security:
   - OAuth2: []
 servers:
@@ -3032,6 +3045,83 @@ components:
         - BANDWIDTH
         - PARTNER
       example: BANDWIDTH
+    verificationStatus:
+      type: string
+      nullable: true
+      description: >-
+        The verification status of the toll-free number itself, separate from
+        the status of its most recent submission (see `submissionStatus`).
+
+
+        - `VERIFIED`: The toll-free number is verified. A number becomes
+        `VERIFIED` when Bandwidth's third-party verification partner approves a
+        submission.
+
+        - `UNVERIFIED`: The toll-free number is not verified. A number becomes
+        `UNVERIFIED` when the partner rejects a submission that does not qualify
+        for resubmission (`resubmitAllowed` is `false`), when the time allowed
+        to resubmit a rejected submission runs out, or when the number is
+        blocked (`blocked` is `true`).
+
+
+        Nothing else changes this field. For example, a verified number with a
+        new submission in progress has `verificationStatus` `VERIFIED` and
+        `submissionStatus` `PENDING`. A verified number whose new submission was
+        rejected has `VERIFIED` and `REJECTED` if the rejection came from
+        Bandwidth's review, or while the submission still qualifies for
+        resubmission.
+
+
+        The existing `status` field is unchanged and is still returned.
+
+
+        This field is `null` or omitted if it has no value.
+
+
+        **This field will be present starting February 2, 2027.**
+      enum:
+        - VERIFIED
+        - UNVERIFIED
+      example: VERIFIED
+    submissionStatus:
+      type: string
+      nullable: true
+      description: >-
+        The status of the most recent verification submission for the toll-free
+        number, separate from the verification status of the number itself (see
+        `verificationStatus`).
+
+
+        - `PENDING`: The submission is pending a decision.
+
+        - `BW_VETTING_SUCCESS`: The submission has passed Bandwidth's vetting.
+
+        - `APPROVED`: The submission was approved.
+
+        - `REJECTED`: The submission was rejected.
+
+
+        A pending submission does not change `verificationStatus`, and a
+        rejected one does not always change it. A verified number can have
+        `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING`, or
+        with `REJECTED` if the rejection came from Bandwidth's review or while
+        the submission still qualifies for resubmission. See
+        `verificationStatus`.
+
+
+        The existing `status` field is unchanged and is still returned.
+
+
+        This field is `null` or omitted if it has no value.
+
+
+        **This field will be present starting February 2, 2027.**
+      enum:
+        - PENDING
+        - APPROVED
+        - REJECTED
+        - BW_VETTING_SUCCESS
+      example: APPROVED
     rejectionCode:
       type: string
       nullable: true
@@ -3090,12 +3180,16 @@ components:
       example: Toll-free number was used to send spam messages
       type: string
     privacyPolicyUrl:
-      description: The Toll-Free Verification request privacy policy URL.
+      description: >-
+        The Toll-Free Verification request privacy policy URL. This field will
+        become required in February 2027.
       maxLength: 500
       example: http://your-company.com/privacyPolicy
       type: string
     termsAndConditionsUrl:
-      description: The Toll-Free Verification request terms and conditions policy URL.
+      description: >-
+        The Toll-Free Verification request terms and conditions policy URL. This
+        field will become required in February 2027.
       maxLength: 500
       example: http://your-company.com/termsAndConditions
       type: string
@@ -3455,6 +3549,10 @@ components:
           $ref: '#/components/schemas/tfvUnverifiedStatus'
         decisionSource:
           $ref: '#/components/schemas/decisionSource'
+        verificationStatus:
+          $ref: '#/components/schemas/verificationStatus'
+        submissionStatus:
+          $ref: '#/components/schemas/submissionStatus'
         blocked:
           $ref: '#/components/schemas/blocked'
         blockedReason:
@@ -3470,6 +3568,10 @@ components:
           $ref: '#/components/schemas/tfvCallbackStatusEnum'
         decisionSource:
           $ref: '#/components/schemas/decisionSource'
+        verificationStatus:
+          $ref: '#/components/schemas/verificationStatus'
+        submissionStatus:
+          $ref: '#/components/schemas/submissionStatus'
         internalTicketNumber:
           $ref: '#/components/schemas/internalTicketNumberForWebhook'
     blockedWebhook:
@@ -3483,6 +3585,10 @@ components:
           $ref: '#/components/schemas/tfvCallbackStatusEnum'
         decisionSource:
           $ref: '#/components/schemas/decisionSource'
+        verificationStatus:
+          $ref: '#/components/schemas/verificationStatus'
+        submissionStatus:
+          $ref: '#/components/schemas/submissionStatus'
         internalTicketNumber:
           $ref: '#/components/schemas/internalTicketNumberForWebhook'
         blocked:
@@ -3650,7 +3756,11 @@ components:
         - COVID-19 Alerts
     useCase:
       type: string
-      description: The category of the use case.
+      description: >-
+        The category of the use case. Must be a single value that exactly
+        matches one of the values returned by `GET
+        /tollFreeVerification/useCases`. Starting February 2, 2027, requests
+        with a value that is not on that list will be rejected.
       minLength: 0
       maxLength: 500
       example: 2FA
@@ -3839,6 +3949,10 @@ components:
           $ref: '#/components/schemas/resubmitAllowed'
         decisionSource:
           $ref: '#/components/schemas/decisionSource'
+        verificationStatus:
+          $ref: '#/components/schemas/verificationStatus'
+        submissionStatus:
+          $ref: '#/components/schemas/submissionStatus'
         createdDateTime:
           type: string
           description: Date and time the verification request was created.

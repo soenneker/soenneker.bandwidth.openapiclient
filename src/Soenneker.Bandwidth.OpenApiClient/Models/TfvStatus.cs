@@ -47,6 +47,10 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
             if (parseNode.GetChildNode("submission") is null) { _explicitNullValueSubmission = default!; _explicitNullProperties?.Remove("submission"); }
             else if (parseNode.GetChildNode("submission") is { } nullNodeSubmission && nullNodeSubmission.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Submission = null;
+            if (parseNode.GetChildNode("submissionStatus") is null) { _explicitNullValueSubmissionStatus = default!; _explicitNullProperties?.Remove("submissionStatus"); }
+            else if (parseNode.GetChildNode("submissionStatus") is { } nullNodeSubmissionStatus && nullNodeSubmissionStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SubmissionStatus = null;
+            if (parseNode.GetChildNode("verificationStatus") is null) { _explicitNullValueVerificationStatus = default!; _explicitNullProperties?.Remove("verificationStatus"); }
+            else if (parseNode.GetChildNode("verificationStatus") is { } nullNodeVerificationStatus && nullNodeVerificationStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VerificationStatus = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -152,6 +156,12 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         public global::Soenneker.Bandwidth.OpenApiClient.Models.TfvSubmissionInfo Submission { get => _explicitNullValueSubmission; set { _explicitNullValueSubmission = value; AdditionalData?.Remove("submission"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("submission"); else _explicitNullProperties?.Remove("submission"); } }
         private global::Soenneker.Bandwidth.OpenApiClient.Models.TfvSubmissionInfo _explicitNullValueSubmission = default!;
 #endif
+        /// <summary>The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see `verificationStatus`).- `PENDING`: The submission is pending a decision.- `BW_VETTING_SUCCESS`: The submission has passed Bandwidth&apos;s vetting.- `APPROVED`: The submission was approved.- `REJECTED`: The submission was rejected.A pending submission does not change `verificationStatus`, and a rejected one does not always change it. A verified number can have `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING`, or with `REJECTED` if the rejection came from Bandwidth&apos;s review or while the submission still qualifies for resubmission. See `verificationStatus`.The existing `status` field is unchanged and is still returned.This field is `null` or omitted if it has no value.**This field will be present starting February 2, 2027.**</summary>
+        public global::Soenneker.Bandwidth.OpenApiClient.Models.SubmissionStatus? SubmissionStatus { get => _explicitNullValueSubmissionStatus; set { _explicitNullValueSubmissionStatus = value; AdditionalData?.Remove("submissionStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("submissionStatus"); else _explicitNullProperties?.Remove("submissionStatus"); } }
+        private global::Soenneker.Bandwidth.OpenApiClient.Models.SubmissionStatus? _explicitNullValueSubmissionStatus = default!;
+        /// <summary>The verification status of the toll-free number itself, separate from the status of its most recent submission (see `submissionStatus`).- `VERIFIED`: The toll-free number is verified. A number becomes `VERIFIED` when Bandwidth&apos;s third-party verification partner approves a submission.- `UNVERIFIED`: The toll-free number is not verified. A number becomes `UNVERIFIED` when the partner rejects a submission that does not qualify for resubmission (`resubmitAllowed` is `false`), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (`blocked` is `true`).Nothing else changes this field. For example, a verified number with a new submission in progress has `verificationStatus` `VERIFIED` and `submissionStatus` `PENDING`. A verified number whose new submission was rejected has `VERIFIED` and `REJECTED` if the rejection came from Bandwidth&apos;s review, or while the submission still qualifies for resubmission.The existing `status` field is unchanged and is still returned.This field is `null` or omitted if it has no value.**This field will be present starting February 2, 2027.**</summary>
+        public global::Soenneker.Bandwidth.OpenApiClient.Models.VerificationStatus? VerificationStatus { get => _explicitNullValueVerificationStatus; set { _explicitNullValueVerificationStatus = value; AdditionalData?.Remove("verificationStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("verificationStatus"); else _explicitNullProperties?.Remove("verificationStatus"); } }
+        private global::Soenneker.Bandwidth.OpenApiClient.Models.VerificationStatus? _explicitNullValueVerificationStatus = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Bandwidth.OpenApiClient.Models.TfvStatus"/> and sets the default values.
         /// </summary>
@@ -175,7 +185,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "additionalDenialReasons", n => { AdditionalDenialReasons = n.GetCollectionOfObjectValues<global::Soenneker.Bandwidth.OpenApiClient.Models.AdditionalDenialReason>(global::Soenneker.Bandwidth.OpenApiClient.Models.AdditionalDenialReason.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "blocked", n => { Blocked = n.GetBoolValue(); } },
@@ -192,6 +202,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
                 { "resubmitAllowed", n => { ResubmitAllowed = n.GetBoolValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.TfvStatusEnum>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "submission", n => { Submission = n.GetObjectValue<global::Soenneker.Bandwidth.OpenApiClient.Models.TfvSubmissionInfo>(global::Soenneker.Bandwidth.OpenApiClient.Models.TfvSubmissionInfo.CreateFromDiscriminatorValue); } },
+                { "submissionStatus", n => { var parsed = n.GetEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.SubmissionStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSubmissionStatus = default; _explicitNullProperties?.Remove("submissionStatus"); AdditionalData["submissionStatus"] = unknown; } else { SubmissionStatus = parsed; AdditionalData.Remove("submissionStatus"); } } },
+                { "verificationStatus", n => { var parsed = n.GetEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.VerificationStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueVerificationStatus = default; _explicitNullProperties?.Remove("verificationStatus"); AdditionalData["verificationStatus"] = unknown; } else { VerificationStatus = parsed; AdditionalData.Remove("verificationStatus"); } } },
             };
         }
         /// <summary>
@@ -216,6 +228,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             writer.WriteBoolValue("resubmitAllowed", ResubmitAllowed);
             writer.WriteEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.TfvStatusEnum>("status", Status);
             writer.WriteObjectValue<global::Soenneker.Bandwidth.OpenApiClient.Models.TfvSubmissionInfo>("submission", Submission);
+            writer.WriteEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.SubmissionStatus>("submissionStatus", SubmissionStatus);
+            writer.WriteEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.VerificationStatus>("verificationStatus", VerificationStatus);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

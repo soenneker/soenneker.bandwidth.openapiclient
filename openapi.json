@@ -69605,7 +69605,11 @@
         "items": {
           "type": "string"
         },
-        "description": "IDs of existing emergency notifications attached to this endpoint. At most 3. Replacing this array attaches and detaches links only; the notifications themselves are unchanged. North America only."
+        "description": "IDs of existing emergency notifications attached to this endpoint. At most 3. Replacing this array attaches and detaches links only; the notifications themselves are unchanged. North America only.",
+        "example": [
+          "Notification1",
+          "Notification2"
+        ]
       },
       "ListAddressesBody": {
         "title": "List Addresses",
@@ -69618,7 +69622,14 @@
             ],
             "items": {
               "$ref": "#/components/schemas/Links"
-            }
+            },
+            "example": [
+              {
+                "href": "/relative/uri",
+                "rel": "RelatedResource",
+                "method": "GET"
+              }
+            ]
           },
           "addresses": {
             "type": "array",
@@ -69640,7 +69651,14 @@
             ],
             "items": {
               "$ref": "#/components/schemas/Links"
-            }
+            },
+            "example": [
+              {
+                "href": "/relative/uri",
+                "rel": "RelatedResource",
+                "method": "GET"
+              }
+            ]
           },
           "addresses": {
             "type": "array",
@@ -89712,7 +89730,11 @@
               "type": "string",
               "example": "123456"
             },
-            "description": "The accounts whose data the report covers. These are the same account IDs you would use if you ran the report yourself. They are not necessarily the account that owns the schedule (see `ownerAccountId`). If omitted, defaults to the account(s) tied to the caller's token. Internal/admin callers must provide at least one account ID explicitly."
+            "description": "The accounts whose data the report covers. These are the same account IDs you would use if you ran the report yourself. They are not necessarily the account that owns the schedule (see `ownerAccountId`). If omitted, defaults to the account(s) tied to the caller's token. Internal/admin callers must provide at least one account ID explicitly.",
+            "example": [
+              "123456",
+              "654321"
+            ]
           },
           "filters": {
             "$ref": "#/components/schemas/ReportScheduleObjectFilters"
@@ -89794,7 +89816,11 @@
               "type": "string",
               "example": "123456"
             },
-            "description": "The accounts whose data the report covers. These are the same account IDs you would use if you ran the report yourself. They are not necessarily the account that owns the schedule (see `ownerAccountId`). Sending `null` has no effect; the schedule keeps its existing accounts."
+            "description": "The accounts whose data the report covers. These are the same account IDs you would use if you ran the report yourself. They are not necessarily the account that owns the schedule (see `ownerAccountId`). Sending `null` has no effect; the schedule keeps its existing accounts.",
+            "example": [
+              "123456",
+              "654321"
+            ]
           },
           "filters": {
             "$ref": "#/components/schemas/ReportSchedulePatchObjectFilters"
@@ -92156,7 +92182,13 @@
             ],
             "items": {
               "$ref": "#/components/schemas/insights_Link"
-            }
+            },
+            "example": [
+              {
+                "rel": "reportDownload",
+                "href": "https://insights.bandwidth.com/api/v1/reports/67a95525-4618-418b-ad8b-4ddd8562ad37/file"
+              }
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/ReportCreatedResponseResponseData"
@@ -92381,7 +92413,13 @@
             ],
             "items": {
               "$ref": "#/components/schemas/insights_Link"
-            }
+            },
+            "example": [
+              {
+                "rel": "next",
+                "href": "https://insights.bandwidth.com/api/v1/voice/calls?callResult=completed&offset=1&limit=1&sort=startTime:desc"
+              }
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/ListCallsResponseResponseData"
@@ -112269,7 +112307,13 @@
             "items": {
               "type": "string"
             },
-            "description": "List of phone numbers included in the order, in E.164 format."
+            "description": "List of phone numbers included in the order, in E.164 format.",
+            "example": [
+              "+19199918388",
+              "+14158714245",
+              "+14352154439",
+              "+14352154466"
+            ]
           },
           "errors": {
             "type": [
@@ -112311,7 +112355,10 @@
             "items": {
               "type": "string"
             },
-            "description": "The phone numbers associated with this error."
+            "description": "The phone numbers associated with this error.",
+            "example": [
+              "+19199918388"
+            ]
           }
         }
       },
@@ -131279,7 +131326,12 @@
             "items": {
               "type": "string"
             },
-            "description": "Collection of suggested canonical values for the sub-attribute."
+            "description": "Collection of suggested canonical values for the sub-attribute.",
+            "example": [
+              "work",
+              "home",
+              "other"
+            ]
           }
         },
         "description": "Sub-attribute definition for a complex attribute (RFC 7643 §7)."
@@ -131347,7 +131399,12 @@
             "items": {
               "type": "string"
             },
-            "description": "Collection of suggested canonical values for the attribute."
+            "description": "Collection of suggested canonical values for the attribute.",
+            "example": [
+              "work",
+              "home",
+              "other"
+            ]
           },
           "subAttributes": {
             "type": [
@@ -137676,7 +137733,17 @@
             "items": {
               "$ref": "#/components/schemas/FilterCriteria"
             },
-            "description": "The filters to be applied to subscription"
+            "description": "The filters to be applied to subscription",
+            "example": [
+              {
+                "field": "status",
+                "operator": "IN",
+                "value": [
+                  "APPROVED",
+                  "PENDING"
+                ]
+              }
+            ]
           },
           "blocked": {
             "type": "boolean",
@@ -137766,7 +137833,17 @@
             "items": {
               "$ref": "#/components/schemas/FilterCriteria"
             },
-            "description": "The filters to be applied to subscription"
+            "description": "The filters to be applied to subscription",
+            "example": [
+              {
+                "field": "status",
+                "operator": "IN",
+                "value": [
+                  "APPROVED",
+                  "PENDING"
+                ]
+              }
+            ]
           },
           "blocked": {
             "type": "boolean",
@@ -137856,7 +137933,17 @@
             "items": {
               "$ref": "#/components/schemas/FilterCriteria"
             },
-            "description": "The filters to be applied to subscription"
+            "description": "The filters to be applied to subscription",
+            "example": [
+              {
+                "field": "status",
+                "operator": "IN",
+                "value": [
+                  "APPROVED",
+                  "PENDING"
+                ]
+              }
+            ]
           },
           "blocked": {
             "type": "boolean",
@@ -138167,6 +138254,10 @@
               false
             ]
           }
+        ],
+        "example": [
+          "APPROVED",
+          "PENDING"
         ]
       },
       "WebhookSubscriptionResponseAllOf2WebhookSubscription": {
@@ -141994,6 +142085,68 @@
           ]
         }
       },
+      "VerificationStatus": {
+        "enum": [
+          "VERIFIED",
+          "UNVERIFIED"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see `submissionStatus`).\n\n- `VERIFIED`: The toll-free number is verified. A number becomes `VERIFIED` when Bandwidth's third-party verification partner approves a submission.\n- `UNVERIFIED`: The toll-free number is not verified. A number becomes `UNVERIFIED` when the partner rejects a submission that does not qualify for resubmission (`resubmitAllowed` is `false`), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (`blocked` is `true`).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has `verificationStatus` `VERIFIED` and `submissionStatus` `PENDING`. A verified number whose new submission was rejected has `VERIFIED` and `REJECTED` if the rejection came from Bandwidth's review, or while the submission still qualifies for resubmission.\n\nThe existing `status` field is unchanged and is still returned.\n\nThis field is `null` or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+        "example": "VERIFIED",
+        "x-ms-enum": {
+          "name": "VerificationStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "VERIFIED",
+              "name": "Verified"
+            },
+            {
+              "value": "UNVERIFIED",
+              "name": "Unverified"
+            }
+          ]
+        }
+      },
+      "SubmissionStatus": {
+        "enum": [
+          "PENDING",
+          "APPROVED",
+          "REJECTED",
+          "BW_VETTING_SUCCESS"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see `verificationStatus`).\n\n- `PENDING`: The submission is pending a decision.\n- `BW_VETTING_SUCCESS`: The submission has passed Bandwidth's vetting.\n- `APPROVED`: The submission was approved.\n- `REJECTED`: The submission was rejected.\n\nA pending submission does not change `verificationStatus`, and a rejected one does not always change it. A verified number can have `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING`, or with `REJECTED` if the rejection came from Bandwidth's review or while the submission still qualifies for resubmission. See `verificationStatus`.\n\nThe existing `status` field is unchanged and is still returned.\n\nThis field is `null` or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+        "example": "APPROVED",
+        "x-ms-enum": {
+          "name": "SubmissionStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PENDING",
+              "name": "Pending"
+            },
+            {
+              "value": "APPROVED",
+              "name": "Approved"
+            },
+            {
+              "value": "REJECTED",
+              "name": "Rejected"
+            },
+            {
+              "value": "BW_VETTING_SUCCESS",
+              "name": "BwVettingSuccess"
+            }
+          ]
+        }
+      },
       "RejectionCode": {
         "type": [
           "null",
@@ -142244,7 +142397,7 @@
             "maxLength": 500,
             "minLength": 0,
             "type": "string",
-            "description": "The category of the use case.",
+            "description": "The category of the use case. Must be a single value that exactly matches one of the values returned by `GET /tollFreeVerification/useCases`. Starting February 2, 2027, requests with a value that is not on that list will be rejected.",
             "example": "2FA"
           },
           "useCaseSummary": {
@@ -142280,13 +142433,13 @@
           "privacyPolicyUrl": {
             "maxLength": 500,
             "type": "string",
-            "description": "The Toll-Free Verification request privacy policy URL.",
+            "description": "The Toll-Free Verification request privacy policy URL. This field will become required in February 2027.",
             "example": "http://your-company.com/privacyPolicy"
           },
           "termsAndConditionsUrl": {
             "maxLength": 500,
             "type": "string",
-            "description": "The Toll-Free Verification request terms and conditions policy URL.",
+            "description": "The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027.",
             "example": "http://your-company.com/termsAndConditions"
           },
           "businessDba": {
@@ -142350,7 +142503,7 @@
             "maxLength": 500,
             "minLength": 0,
             "type": "string",
-            "description": "The category of the use case.",
+            "description": "The category of the use case. Must be a single value that exactly matches one of the values returned by `GET /tollFreeVerification/useCases`. Starting February 2, 2027, requests with a value that is not on that list will be rejected.",
             "example": "2FA"
           },
           "useCaseSummary": {
@@ -142379,13 +142532,13 @@
           "privacyPolicyUrl": {
             "maxLength": 500,
             "type": "string",
-            "description": "The Toll-Free Verification request privacy policy URL.",
+            "description": "The Toll-Free Verification request privacy policy URL. This field will become required in February 2027.",
             "example": "http://your-company.com/privacyPolicy"
           },
           "termsAndConditionsUrl": {
             "maxLength": 500,
             "type": "string",
-            "description": "The Toll-Free Verification request terms and conditions policy URL.",
+            "description": "The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027.",
             "example": "http://your-company.com/termsAndConditions"
           },
           "businessDba": {
@@ -142564,6 +142717,12 @@
           "decisionSource": {
             "$ref": "#/components/schemas/DecisionSource"
           },
+          "verificationStatus": {
+            "$ref": "#/components/schemas/VerificationStatus"
+          },
+          "submissionStatus": {
+            "$ref": "#/components/schemas/SubmissionStatus"
+          },
           "blocked": {
             "type": "boolean",
             "description": "Whether a Toll-Free Verification is blocked. This attribute will only be defined when the number is blocked.",
@@ -142598,6 +142757,12 @@
           "decisionSource": {
             "$ref": "#/components/schemas/DecisionSource"
           },
+          "verificationStatus": {
+            "$ref": "#/components/schemas/VerificationStatus"
+          },
+          "submissionStatus": {
+            "$ref": "#/components/schemas/SubmissionStatus"
+          },
           "internalTicketNumber": {
             "type": "string",
             "description": "Unique identifier (UUID) generated by Bandwidth to assist in tracking the verification status of a toll-free number.",
@@ -142626,6 +142791,12 @@
           },
           "decisionSource": {
             "$ref": "#/components/schemas/DecisionSource"
+          },
+          "verificationStatus": {
+            "$ref": "#/components/schemas/VerificationStatus"
+          },
+          "submissionStatus": {
+            "$ref": "#/components/schemas/SubmissionStatus"
           },
           "internalTicketNumber": {
             "type": "string",
@@ -143007,7 +143178,21 @@
             "items": {
               "$ref": "#/components/schemas/AdditionalDenialReason"
             },
-            "description": "An optional list of denial reasons in addition to declineReasonDescription when multiple reasons apply."
+            "description": "An optional list of denial reasons in addition to declineReasonDescription when multiple reasons apply.",
+            "example": [
+              {
+                "statusCode": 8105,
+                "reason": "Reason A",
+                "resubmitAllowed": true,
+                "rejectionCode": "TF-8105"
+              },
+              {
+                "statusCode": 9102,
+                "reason": "Reason B",
+                "resubmitAllowed": true,
+                "rejectionCode": "TF-9102"
+              }
+            ]
           },
           "resubmitAllowed": {
             "type": "boolean",
@@ -143016,6 +143201,12 @@
           },
           "decisionSource": {
             "$ref": "#/components/schemas/DecisionSource"
+          },
+          "verificationStatus": {
+            "$ref": "#/components/schemas/VerificationStatus"
+          },
+          "submissionStatus": {
+            "$ref": "#/components/schemas/SubmissionStatus"
           },
           "createdDateTime": {
             "type": "string",
@@ -143067,7 +143258,7 @@
             "maxLength": 500,
             "minLength": 0,
             "type": "string",
-            "description": "The category of the use case.",
+            "description": "The category of the use case. Must be a single value that exactly matches one of the values returned by `GET /tollFreeVerification/useCases`. Starting February 2, 2027, requests with a value that is not on that list will be rejected.",
             "example": "2FA"
           },
           "useCaseSummary": {
@@ -143096,13 +143287,13 @@
           "privacyPolicyUrl": {
             "maxLength": 500,
             "type": "string",
-            "description": "The Toll-Free Verification request privacy policy URL.",
+            "description": "The Toll-Free Verification request privacy policy URL. This field will become required in February 2027.",
             "example": "http://your-company.com/privacyPolicy"
           },
           "termsAndConditionsUrl": {
             "maxLength": 500,
             "type": "string",
-            "description": "The Toll-Free Verification request terms and conditions policy URL.",
+            "description": "The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027.",
             "example": "http://your-company.com/termsAndConditions"
           },
           "businessDba": {
@@ -145142,7 +145333,11 @@
         "items": {
           "$ref": "#/components/schemas/voice_application_management_Region"
         },
-        "description": "The regions where calls to the application's default-realm SIP identity are permitted to authenticate. An application with no allowed regions cannot authenticate. Custom SIP domains use each SIP user's `allowedRegions` instead."
+        "description": "The regions where calls to the application's default-realm SIP identity are permitted to authenticate. An application with no allowed regions cannot authenticate. Custom SIP domains use each SIP user's `allowedRegions` instead.",
+        "example": [
+          "US",
+          "EU"
+        ]
       },
       "voice_application_management_CallbackCreds": {
         "title": "Callback Credentials",
@@ -147059,7 +147254,13 @@
         "items": {
           "$ref": "#/components/schemas/IncompatibilityReason"
         },
-        "description": "The reasons a voice configuration package is incompatible with the phone numbers in the search criteria. Populated when isCompatible is false; returned as null when the package is compatible or compatibility is not evaluated."
+        "description": "The reasons a voice configuration package is incompatible with the phone numbers in the search criteria. Populated when isCompatible is false; returned as null when the package is compatible or compatibility is not evaluated.",
+        "example": [
+          {
+            "type": "STIR_SHAKEN",
+            "description": "The voice configuration package has STIR/SHAKEN enabled, but one or more of the requested phone numbers do not support STIR/SHAKEN."
+          }
+        ]
       },
       "VoiceConfigurationPackageSearchResult": {
         "type": "object",
@@ -153489,7 +153690,10 @@
             "items": {
               "type": "string"
             },
-            "description": "If this member had a value set for `callIdsToCoach` in its [Conference](/docs/voice/bxml/conference) verb or this list was added with a previous PUT request to modify the member, this is that list of calls.\n\nIf present in a PUT request, modifies the calls that this member is coaching. Has no effect if omitted. See the documentation for the [Conference](/docs/voice/bxml/conference) verb for more details about coaching.\nNote that this will not add the matching calls to the conference; each call must individually execute a Conference verb to join."
+            "description": "If this member had a value set for `callIdsToCoach` in its [Conference](/docs/voice/bxml/conference) verb or this list was added with a previous PUT request to modify the member, this is that list of calls.\n\nIf present in a PUT request, modifies the calls that this member is coaching. Has no effect if omitted. See the documentation for the [Conference](/docs/voice/bxml/conference) verb for more details about coaching.\nNote that this will not add the matching calls to the conference; each call must individually execute a Conference verb to join.",
+            "example": [
+              "c-25ac29a2-1331029c-2cb0-4a07-b215-b22865662d85"
+            ]
           }
         }
       },
@@ -153514,7 +153718,10 @@
             "items": {
               "type": "string"
             },
-            "description": "If this member had a value set for `callIdsToCoach` in its [Conference](/docs/voice/bxml/conference) verb or this list was added with a previous PUT request to modify the member, this is that list of calls.\n\nModifies the calls that this member is coaching. Has no effect if omitted. See the documentation for the [Conference](/docs/voice/bxml/conference) verb for more details about coaching.\n\nNote that this will not add the matching calls to the conference; each call must individually execute a Conference verb to join."
+            "description": "If this member had a value set for `callIdsToCoach` in its [Conference](/docs/voice/bxml/conference) verb or this list was added with a previous PUT request to modify the member, this is that list of calls.\n\nModifies the calls that this member is coaching. Has no effect if omitted. See the documentation for the [Conference](/docs/voice/bxml/conference) verb for more details about coaching.\n\nNote that this will not add the matching calls to the conference; each call must individually execute a Conference verb to join.",
+            "example": [
+              "c-25ac29a2-1331029c-2cb0-4a07-b215-b22865662d85"
+            ]
           }
         }
       },
@@ -205131,7 +205338,8 @@
           },
           "ApiErrorsData": {
             "type": "object",
-            "nullable": true
+            "nullable": true,
+            "example": { }
           },
           "ExamplePayload": {
             "type": "object",
@@ -207063,7 +207271,14 @@
                   "$ref": "#/components/schemas/Link"
                 },
                 "description": "An array of links to other resources",
-                "nullable": true
+                "nullable": true,
+                "example": [
+                  {
+                    "href": "http://api/resources/id",
+                    "rel": "next",
+                    "method": "GET"
+                  }
+                ]
               },
               "data": {
                 "$ref": "#/components/schemas/GenericErrorResponseDataProperty"
@@ -207074,7 +207289,22 @@
                   "$ref": "#/components/schemas/Error"
                 },
                 "description": "An array of error objects",
-                "nullable": true
+                "nullable": true,
+                "example": [
+                  {
+                    "type": "object",
+                    "description": "string",
+                    "code": 1234,
+                    "source": {
+                      "type": "object",
+                      "parameter": "string",
+                      "field": "string",
+                      "header": "string",
+                      "reference": "string",
+                      "method": "string"
+                    }
+                  }
+                ]
               }
             },
             "description": "A generic error response object"
@@ -216939,7 +217169,17 @@
                   "$ref": "#/components/schemas/FilterCriteria"
                 },
                 "description": "The filters to be applied to subscription",
-                "nullable": true
+                "nullable": true,
+                "example": [
+                  {
+                    "field": "status",
+                    "operator": "IN",
+                    "value": [
+                      "APPROVED",
+                      "PENDING"
+                    ]
+                  }
+                ]
               },
               "blocked": {
                 "type": "boolean",
@@ -217740,13 +217980,13 @@
           "PrivacyPolicyUrl": {
             "maxLength": 500,
             "type": "string",
-            "description": "The Toll-Free Verification request privacy policy URL.",
+            "description": "The Toll-Free Verification request privacy policy URL. This field will become required in February 2027.",
             "example": "http://your-company.com/privacyPolicy"
           },
           "TermsAndConditionsUrl": {
             "maxLength": 500,
             "type": "string",
-            "description": "The Toll-Free Verification request terms and conditions policy URL.",
+            "description": "The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027.",
             "example": "http://your-company.com/termsAndConditions"
           },
           "BusinessDba": {
@@ -217807,7 +218047,7 @@
             "maxLength": 500,
             "minLength": 0,
             "type": "string",
-            "description": "The category of the use case.",
+            "description": "The category of the use case. Must be a single value that exactly matches one of the values returned by `GET /tollFreeVerification/useCases`. Starting February 2, 2027, requests with a value that is not on that list will be rejected.",
             "example": "2FA"
           },
           "UseCaseSummary": {

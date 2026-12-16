@@ -142,7 +142,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         public global::Soenneker.Bandwidth.OpenApiClient.Models.OptInWorkflow OptInWorkflow { get => _explicitNullValueOptInWorkflow; set { _explicitNullValueOptInWorkflow = value; AdditionalData?.Remove("optInWorkflow"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("optInWorkflow"); else _explicitNullProperties?.Remove("optInWorkflow"); } }
         private global::Soenneker.Bandwidth.OpenApiClient.Models.OptInWorkflow _explicitNullValueOptInWorkflow = default!;
 #endif
-        /// <summary>The Toll-Free Verification request privacy policy URL.</summary>
+        /// <summary>The Toll-Free Verification request privacy policy URL. This field will become required in February 2027.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PrivacyPolicyUrl { get => _explicitNullValuePrivacyPolicyUrl; set { _explicitNullValuePrivacyPolicyUrl = value; AdditionalData?.Remove("privacyPolicyUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("privacyPolicyUrl"); else _explicitNullProperties?.Remove("privacyPolicyUrl"); } }
@@ -162,7 +162,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         public string ProductionMessageContent { get => _explicitNullValueProductionMessageContent; set { _explicitNullValueProductionMessageContent = value; AdditionalData?.Remove("productionMessageContent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("productionMessageContent"); else _explicitNullProperties?.Remove("productionMessageContent"); } }
         private string _explicitNullValueProductionMessageContent = default!;
 #endif
-        /// <summary>The Toll-Free Verification request terms and conditions policy URL.</summary>
+        /// <summary>The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TermsAndConditionsUrl { get => _explicitNullValueTermsAndConditionsUrl; set { _explicitNullValueTermsAndConditionsUrl = value; AdditionalData?.Remove("termsAndConditionsUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("termsAndConditionsUrl"); else _explicitNullProperties?.Remove("termsAndConditionsUrl"); } }
@@ -172,7 +172,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         public string TermsAndConditionsUrl { get => _explicitNullValueTermsAndConditionsUrl; set { _explicitNullValueTermsAndConditionsUrl = value; AdditionalData?.Remove("termsAndConditionsUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("termsAndConditionsUrl"); else _explicitNullProperties?.Remove("termsAndConditionsUrl"); } }
         private string _explicitNullValueTermsAndConditionsUrl = default!;
 #endif
-        /// <summary>The category of the use case.</summary>
+        /// <summary>The category of the use case. Must be a single value that exactly matches one of the values returned by `GET /tollFreeVerification/useCases`. Starting February 2, 2027, requests with a value that is not on that list will be rejected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? UseCase { get => _explicitNullValueUseCase; set { _explicitNullValueUseCase = value; AdditionalData?.Remove("useCase"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("useCase"); else _explicitNullProperties?.Remove("useCase"); } }
