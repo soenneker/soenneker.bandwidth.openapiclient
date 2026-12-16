@@ -7551,7 +7551,7 @@
           "Endpoints"
         ],
         "summary": "Update Endpoint",
-        "description": "Update an endpoint. Only supported in the North America (NA) region.\n\nThe request body is one of two shapes (not both):\n\n- \u0060action\u0060 and \u0060addressId\u0060 \u2014 provision or unprovision an address (**202 Accepted**). Attachments are unchanged.\n- \u0060notificationIds\u0060 \u2014 replace the notifications attached to this endpoint (**200 OK**). The array is the complete set of attached notification IDs after the request (at most 3). This updates the links only \u2014 the notifications themselves are unchanged and must already exist. An empty array detaches all notifications. Attaching more than 3 returns **409 Conflict**.",
+        "description": "Update an endpoint. Only supported in the North America (NA) region.\n\nThe request body is one of two shapes (not both):\n\n- \u0060action\u0060 and \u0060addressId\u0060 \u2014 provision or unprovision an address (**202 Accepted**). Attachments are unchanged.\n- \u0060notificationIds\u0060 \u2014 replace the notifications attached to this endpoint (**200 OK**). The array is the complete set of attached notification IDs after the request (at most 3). This updates the links only \u2014 the notifications themselves are unchanged and must already exist. An empty array detaches all notifications. Attaching more than 3 returns **409 Conflict**. Replacing notifications requires the same access as creating, updating and deleting notifications (E911 Management); other callers, including end users and endpoint editors, receive **403 Forbidden**.",
         "operationId": "EmergencyProvisioningUpdateEndpoint",
         "parameters": [
           {
@@ -8864,7 +8864,7 @@
           "Notification Groups"
         ],
         "summary": "Update Notification Group",
-        "description": "Update emergency notification group. (North America Only)",
+        "description": "Update an emergency notification group\u0027s description and notifications. Does not change which endpoints belong to the group; to add or remove endpoints, use Update Notification Group Endpoints. (North America Only)",
         "operationId": "EmergencyProvisioningUpdateNotificationGroup",
         "parameters": [
           {
@@ -8993,6 +8993,98 @@
           "405": {
             "description": "Method Not Allowed",
             "$ref": "#/components/responses/emergency_provisioning_notAllowedError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/emergency_provisioning_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/emergency_provisioning_internalServerError"
+          }
+        },
+        "security": [
+          {
+            "emergency_provisioning_Basic": []
+          },
+          {
+            "Token": []
+          },
+          {
+            "ApiKey": []
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2"
+          }
+        ]
+      }
+    },
+    "/emergency-provisioning/accounts/{accountId}/emergency/notificationGroups/{groupId}/associations": {
+      "patch": {
+        "tags": [
+          "Notification Groups"
+        ],
+        "summary": "Update Notification Group Endpoints",
+        "description": "Add endpoints to, or remove endpoints from, an existing emergency notification group. (North America Only)\n\nSet \u0060action\u0060 to \u0060ADD\u0060 or \u0060REMOVE\u0060 and list the endpoints in \u0060endpointIds\u0060.\n\n- Add: each endpoint must exist on the account and must not already belong to any notification group, including this one. To move an endpoint from one group to another, remove it from its current group first.\n- Remove: each endpoint must exist on the account and must not belong to a different group. An endpoint that is in no group is ignored. The endpoint itself is unchanged; only its group membership is removed.\n\n\u0060endpointIds\u0060 holds at most 5000 endpoint IDs. The request is all-or-nothing: if any endpoint fails validation, no membership changes. Returns the updated group.\n\nRetries: repeating a remove is safe. Repeating an add that already succeeded returns **409** (code 8099), because the endpoints are now in this group; read the group to confirm membership before retrying.\n\nTo change the group\u0027s description or notifications, use Update Notification Group.",
+        "operationId": "EmergencyProvisioningUpdateNotificationGroupEndpoints",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "Your Bandwidth Account ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "9900000"
+          },
+          {
+            "name": "groupId",
+            "in": "path",
+            "description": "Unique emergency notification group ID.",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/updateNotificationGroupEndpoints"
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "$ref": "#/components/responses/updateNotificationGroup"
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/emergency_provisioning_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/emergency_provisioning_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/emergency_provisioning_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found \u2014 the notification group (code 8079) or one or more endpoints (code 8034) do not exist on the account.",
+            "$ref": "#/components/responses/updateNotificationGroupEndpointsNotFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/emergency_provisioning_notAllowedError"
+          },
+          "409": {
+            "description": "Conflict \u2014 an endpoint to add already belongs to a notification group, including this one (code 8099), or an endpoint to remove belongs to a different group (code 8121).",
+            "$ref": "#/components/responses/updateNotificationGroupEndpointsConflictError"
+          },
+          "422": {
+            "description": "Unprocessable Entity \u2014 \u0060endpointIds\u0060 is empty (code 8094).",
+            "$ref": "#/components/responses/updateNotificationGroupEndpointsUnprocessableError"
           },
           "429": {
             "description": "Too Many Requests",
@@ -72589,6 +72681,59 @@
           }
         },
         "description": "Notification Groups Update Request."
+      },
+      "UpdateNotificationGroupEndpointsBody": {
+        "title": "Update Notification Group Endpoints Request",
+        "required": [
+          "action",
+          "endpointIds"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "description": "Whether to add the listed endpoints to the group or remove them from it.",
+            "$ref": "#/components/schemas/NotificationGroupEndpointsAction"
+          },
+          "endpointIds": {
+            "maxItems": 5000,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Endpoints to add or remove, at most 5000. Each must exist on the account. For \u0060ADD\u0060, each must not belong to any notification group, including this one. For \u0060REMOVE\u0060, each must not belong to a different group; an endpoint that is in no group is ignored.",
+            "example": [
+              "9195551234"
+            ]
+          }
+        },
+        "additionalProperties": {
+          "not": {}
+        },
+        "description": "Add or remove endpoints on a notification group."
+      },
+      "NotificationGroupEndpointsAction": {
+        "enum": [
+          "ADD",
+          "REMOVE"
+        ],
+        "type": "string",
+        "description": "Whether to add the listed endpoints to the group or remove them from it.",
+        "x-ms-enum": {
+          "name": "NotificationGroupEndpointsAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ADD",
+              "name": "Add"
+            },
+            {
+              "value": "REMOVE",
+              "name": "Remove"
+            }
+          ]
+        },
+        "example": "ADD"
       },
       "ListEndpoints": {
         "title": "List Endpoints",
@@ -162171,6 +162316,57 @@
           }
         }
       },
+      "updateNotificationGroupEndpointsNotFoundError": {
+        "description": "Not Found \u2014 the notification group (code 8079) or one or more endpoints (code 8034) do not exist on the account.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/EmergencyProvisioningGenericError"
+            },
+            "examples": {
+              "groupNotFound": {
+                "$ref": "#/components/examples/notificationGroupNotFoundErrorExample"
+              },
+              "endpointsNotFound": {
+                "$ref": "#/components/examples/endpointsNotFoundErrorExample"
+              }
+            }
+          }
+        }
+      },
+      "updateNotificationGroupEndpointsConflictError": {
+        "description": "Conflict \u2014 an endpoint to add already belongs to a notification group, including this one (code 8099), or an endpoint to remove belongs to a different group (code 8121).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/EmergencyProvisioningGenericError"
+            },
+            "examples": {
+              "endpointsAlreadyInGroup": {
+                "$ref": "#/components/examples/endpointsAlreadyInGroupErrorExample"
+              },
+              "endpointsInDifferentGroup": {
+                "$ref": "#/components/examples/endpointsInDifferentGroupErrorExample"
+              }
+            }
+          }
+        }
+      },
+      "updateNotificationGroupEndpointsUnprocessableError": {
+        "description": "Unprocessable Entity \u2014 \u0060endpointIds\u0060 is empty (code 8094).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/EmergencyProvisioningGenericError"
+            },
+            "examples": {
+              "noEndpointIds": {
+                "$ref": "#/components/examples/noEndpointIdsErrorExample"
+              }
+            }
+          }
+        }
+      },
       "emergency_provisioning_badRequestError": {
         "description": "Bad Request",
         "content": {
@@ -189022,6 +189218,100 @@
           ]
         }
       },
+      "addNotificationGroupEndpointsRequest": {
+        "summary": "Add endpoints to a group",
+        "value": {
+          "action": "ADD",
+          "endpointIds": [
+            "9195551234",
+            "9195551235"
+          ]
+        }
+      },
+      "removeNotificationGroupEndpointsRequest": {
+        "summary": "Remove endpoints from a group",
+        "value": {
+          "action": "REMOVE",
+          "endpointIds": [
+            "9195555678"
+          ]
+        }
+      },
+      "notificationGroupNotFoundErrorExample": {
+        "summary": "A 404 returned when the notification group does not exist",
+        "value": {
+          "links": [],
+          "data": null,
+          "errors": [
+            {
+              "id": "optional-error-id",
+              "type": "notification-group-not-found",
+              "description": "Notification group \u0027NotificationGroup1\u0027 does not exist.",
+              "code": 8079
+            }
+          ]
+        }
+      },
+      "endpointsNotFoundErrorExample": {
+        "summary": "A 404 returned when one or more endpoints do not exist on the account",
+        "value": {
+          "links": [],
+          "data": null,
+          "errors": [
+            {
+              "id": "optional-error-id",
+              "type": "endpoints-not-found",
+              "description": "Endpoint(s) 9195551234 do not exist on the account.",
+              "code": 8034
+            }
+          ]
+        }
+      },
+      "endpointsAlreadyInGroupErrorExample": {
+        "summary": "A 409 returned when an endpoint to add already belongs to a notification group",
+        "value": {
+          "links": [],
+          "data": null,
+          "errors": [
+            {
+              "id": "optional-error-id",
+              "type": "endpoints-already-in-group",
+              "description": "Endpoint(s) 9195551234 already belong to a notification group. Remove them from that group first.",
+              "code": 8099
+            }
+          ]
+        }
+      },
+      "endpointsInDifferentGroupErrorExample": {
+        "summary": "A 409 returned when an endpoint to remove belongs to a different group",
+        "value": {
+          "links": [],
+          "data": null,
+          "errors": [
+            {
+              "id": "optional-error-id",
+              "type": "endpoints-in-different-group",
+              "description": "Endpoint(s) 9195555678 do not belong to group NotificationGroup1.",
+              "code": 8121
+            }
+          ]
+        }
+      },
+      "noEndpointIdsErrorExample": {
+        "summary": "A 422 returned when endpointIds is empty",
+        "value": {
+          "links": [],
+          "data": null,
+          "errors": [
+            {
+              "id": "optional-error-id",
+              "type": "endpoint-ids-missing",
+              "description": "Request must include at least one endpoint ID in endpointIds.",
+              "code": 8094
+            }
+          ]
+        }
+      },
       "emergency_provisioning_badRequestErrorExample": {
         "summary": "An example of a generic Bad Request Error",
         "value": {
@@ -204606,6 +204896,23 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/UpdateNotificationGroupBody"
+            }
+          }
+        }
+      },
+      "updateNotificationGroupEndpoints": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateNotificationGroupEndpointsBody"
+            },
+            "examples": {
+              "addEndpoints": {
+                "$ref": "#/components/examples/addNotificationGroupEndpointsRequest"
+              },
+              "removeEndpoints": {
+                "$ref": "#/components/examples/removeNotificationGroupEndpointsRequest"
+              }
             }
           }
         }

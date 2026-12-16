@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Bandwidth.OpenApiClient.EmergencyProvisioning.Accounts.Item.Emergency.NotificationGroups.Item.Associations;
 using Soenneker.Bandwidth.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -17,6 +18,11 @@ namespace Soenneker.Bandwidth.OpenApiClient.EmergencyProvisioning.Accounts.Item.
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithGroupItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The associations property</summary>
+        public global::Soenneker.Bandwidth.OpenApiClient.EmergencyProvisioning.Accounts.Item.Emergency.NotificationGroups.Item.Associations.AssociationsRequestBuilder Associations
+        {
+            get => new global::Soenneker.Bandwidth.OpenApiClient.EmergencyProvisioning.Accounts.Item.Emergency.NotificationGroups.Item.Associations.AssociationsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Bandwidth.OpenApiClient.EmergencyProvisioning.Accounts.Item.Emergency.NotificationGroups.Item.WithGroupItemRequestBuilder"/> and sets the default values.
         /// </summary>
@@ -107,7 +113,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.EmergencyProvisioning.Accounts.Item.
             return await RequestAdapter.SendAsync<global::Soenneker.Bandwidth.OpenApiClient.Models.NotificationGroups>(requestInfo, global::Soenneker.Bandwidth.OpenApiClient.Models.NotificationGroups.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update emergency notification group. (North America Only)
+        /// Update an emergency notification group&apos;s description and notifications. Does not change which endpoints belong to the group; to add or remove endpoints, use Update Notification Group Endpoints. (North America Only)
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Bandwidth.OpenApiClient.Models.NotificationGroups"/></returns>
         /// <param name="body">Notification Groups Update Request.</param>
@@ -184,7 +190,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.EmergencyProvisioning.Accounts.Item.
             return requestInfo;
         }
         /// <summary>
-        /// Update emergency notification group. (North America Only)
+        /// Update an emergency notification group&apos;s description and notifications. Does not change which endpoints belong to the group; to add or remove endpoints, use Update Notification Group Endpoints. (North America Only)
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Notification Groups Update Request.</param>

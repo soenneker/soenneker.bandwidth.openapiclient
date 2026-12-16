@@ -11568,15 +11568,6 @@ components:
           type: string
       title: Subscriber
       type: object
-    PortinsTotal:
-      properties:
-        Quantity:
-          properties:
-            Count:
-              description: Total count of port-ins.
-              type: integer
-          type: object
-      type: object
     ProcessingStatus:
       description: Order status.
       enum:
@@ -13703,22 +13694,6 @@ components:
                     port-in number.
                   type: integer
               type: object
-          type: object
-      type: object
-    TelephoneDetailsReportsNPAXX:
-      properties:
-        TelephoneDetailsReports:
-          properties:
-            Count:
-              description: >-
-                Total number of NPA-NXX codes associated with the specified
-                port-in number
-              type: integer
-            NPA-NXX:
-              description: >-
-                The first 6 digits of a 10-digit North American Numbering Plan
-                telephone number.
-              type: integer
           type: object
       type: object
     TelephoneDetailsTotals:
@@ -31190,78 +31165,6 @@ paths:
       summary: Create port-in order
       tags:
         - Porting
-  /accounts/{accountId}/portins/status:
-    get:
-      description: Gets Port In orders which were last modified in the specified date range
-      operationId: GetAllPortsByAccountIdAndRange
-      parameters:
-        - $ref: '#/components/parameters/AccountIdPathParam'
-        - in: query
-          name: startdate
-          schema:
-            type: string
-        - in: query
-          name: enddate
-          schema:
-            type: string
-        - in: query
-          name: page
-          schema:
-            type: string
-        - in: query
-          name: size
-          schema:
-            format: int32
-            type: integer
-      responses:
-        '200':
-          content:
-            application/xml:
-              schema:
-                $ref: '#/components/schemas/LNPResponseWrapper'
-          description: ''
-      summary: Get Port In Range
-      tags:
-        - Porting
-  /accounts/{accountId}/portins/totals:
-    get:
-      description: Retrieves the total count of port-ins.
-      operationId: RetrievePortinTotals
-      parameters:
-        - $ref: '#/components/parameters/AccountIdPathParam'
-        - description: The current status of the port-in.
-          example: complete
-          in: query
-          name: status
-          required: false
-          schema:
-            type: string
-        - description: The vendor ID of the port-in.
-          in: query
-          name: vendorId
-          required: false
-          schema:
-            type: string
-      responses:
-        '200':
-          content:
-            application/xml:
-              examples:
-                example:
-                  description: example
-                  value: |-
-                    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-                    <Quantity>
-                        <Count>1</Count>
-                    </Quantity>
-              schema:
-                $ref: '#/components/schemas/PortinsTotal'
-          description: >-
-            The total has been successfully calculated and displayed in the
-            payload.
-      summary: Retrieve total count of port-in orders
-      tags:
-        - Porting
   /accounts/{accountId}/portins/{orderId}:
     delete:
       description: >-
@@ -32771,43 +32674,6 @@ paths:
       summary: Update port-in order note
       tags:
         - Porting
-  /accounts/{accountId}/portins/{orderId}/npaNxx:
-    get:
-      description: >-
-        Retrieves a list of Npa-Nxx associated with the specified port-in number
-        and displays them in the payload.
-      operationId: ListPortinNpaNxx
-      parameters:
-        - $ref: '#/components/parameters/AccountIdPathParam'
-        - description: ''
-          in: path
-          name: orderId
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          content:
-            application/xml:
-              examples:
-                example:
-                  description: example
-                  value: |-
-                    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-                    <TelephoneDetailsReports>
-                        <TelephoneDetailsReport>
-                            <NPA-NXX>919280</NPA-NXX>
-                            <Count>1</Count>
-                        </TelephoneDetailsReport>
-                    </TelephoneDetailsReports>
-              schema:
-                $ref: '#/components/schemas/TelephoneDetailsReportsNPAXX'
-          description: >-
-            The Npa-Nxx have been successfully retrieved and displayed in the
-            payload.
-      summary: List port-in npaNxx
-      tags:
-        - Porting
   /accounts/{accountId}/portins/{orderId}/tns:
     get:
       description: >-
@@ -32841,40 +32707,6 @@ paths:
             The telephone numbers have been successfully retrieved and displayed
             in the payload.
       summary: List port-in tns
-      tags:
-        - Porting
-  /accounts/{accountId}/portins/{orderId}/totals:
-    get:
-      description: >-
-        Retrieves a total count of telephone numbers associated with the
-        specified port-in number and displays them in the payload.
-      operationId: RetrievePortinTnTotals
-      parameters:
-        - $ref: '#/components/parameters/AccountIdPathParam'
-        - description: ''
-          in: path
-          name: orderId
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          content:
-            application/xml:
-              examples:
-                example:
-                  description: example
-                  value: |-
-                    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-                    <Quantity>
-                        <Count>1</Count>
-                    </Quantity>
-              schema:
-                $ref: '#/components/schemas/Quantity'
-          description: >-
-            The total count of telephone numbers have been successfully
-            retrieved and displayed in the payload.
-      summary: Retrieve port-in total count of tns
       tags:
         - Porting
   /accounts/{accountId}/portouts:
