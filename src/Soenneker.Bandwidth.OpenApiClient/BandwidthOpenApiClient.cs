@@ -54,6 +54,7 @@ using Soenneker.Bandwidth.OpenApiClient.VoiceDebugLogs;
 using Soenneker.Bandwidth.OpenApiClient.VoiceIntegrations;
 using Soenneker.Bandwidth.OpenApiClient.VoicePhoneNumbers;
 using Soenneker.Bandwidth.OpenApiClient.VoiceStirShaken;
+using Soenneker.Bandwidth.OpenApiClient.Whatsapp;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -305,6 +306,11 @@ namespace Soenneker.Bandwidth.OpenApiClient
         public global::Soenneker.Bandwidth.OpenApiClient.VoiceStirShaken.VoiceStirShakenRequestBuilder VoiceStirShaken
         {
             get => new global::Soenneker.Bandwidth.OpenApiClient.VoiceStirShaken.VoiceStirShakenRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The whatsapp property</summary>
+        public global::Soenneker.Bandwidth.OpenApiClient.Whatsapp.WhatsappRequestBuilder Whatsapp
+        {
+            get => new global::Soenneker.Bandwidth.OpenApiClient.Whatsapp.WhatsappRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Bandwidth.OpenApiClient.BandwidthOpenApiClient"/> and sets the default values.

@@ -115,6 +115,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             else if (parseNode.GetChildNode("optOutMessage") is { } nullNodeOptOutMessage && nullNodeOptOutMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OptOutMessage = null;
             if (parseNode.GetChildNode("organizationName") is null) { _explicitNullValueOrganizationName = default!; _explicitNullProperties?.Remove("organizationName"); }
             else if (parseNode.GetChildNode("organizationName") is { } nullNodeOrganizationName && nullNodeOrganizationName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrganizationName = null;
+            if (parseNode.GetChildNode("physicalAddressId") is null) { _explicitNullValuePhysicalAddressId = default!; _explicitNullProperties?.Remove("physicalAddressId"); }
+            else if (parseNode.GetChildNode("physicalAddressId") is { } nullNodePhysicalAddressId && nullNodePhysicalAddressId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PhysicalAddressId = null;
             if (parseNode.GetChildNode("privacyPolicyUrl") is null) { _explicitNullValuePrivacyPolicyUrl = default!; _explicitNullProperties?.Remove("privacyPolicyUrl"); }
             else if (parseNode.GetChildNode("privacyPolicyUrl") is { } nullNodePrivacyPolicyUrl && nullNodePrivacyPolicyUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PrivacyPolicyUrl = null;
             if (parseNode.GetChildNode("programDescription") is null) { _explicitNullValueProgramDescription = default!; _explicitNullProperties?.Remove("programDescription"); }
@@ -123,6 +125,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             else if (parseNode.GetChildNode("programType") is { } nullNodeProgramType && nullNodeProgramType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProgramType = null;
             if (parseNode.GetChildNode("registrationCountryCodeA3") is null) { _explicitNullValueRegistrationCountryCodeA3 = default!; _explicitNullProperties?.Remove("registrationCountryCodeA3"); }
             else if (parseNode.GetChildNode("registrationCountryCodeA3") is { } nullNodeRegistrationCountryCodeA3 && nullNodeRegistrationCountryCodeA3.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RegistrationCountryCodeA3 = null;
+            if (parseNode.GetChildNode("registrationStateCode") is null) { _explicitNullValueRegistrationStateCode = default!; _explicitNullProperties?.Remove("registrationStateCode"); }
+            else if (parseNode.GetChildNode("registrationStateCode") is { } nullNodeRegistrationStateCode && nullNodeRegistrationStateCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RegistrationStateCode = null;
             if (parseNode.GetChildNode("shortCodeLeaseContactEmail") is null) { _explicitNullValueShortCodeLeaseContactEmail = default!; _explicitNullProperties?.Remove("shortCodeLeaseContactEmail"); }
             else if (parseNode.GetChildNode("shortCodeLeaseContactEmail") is { } nullNodeShortCodeLeaseContactEmail && nullNodeShortCodeLeaseContactEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ShortCodeLeaseContactEmail = null;
             if (parseNode.GetChildNode("shortCodeLeaseLength") is null) { _explicitNullValueShortCodeLeaseLength = default!; _explicitNullProperties?.Remove("shortCodeLeaseLength"); }
@@ -544,6 +548,16 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         public string OrganizationName { get => _explicitNullValueOrganizationName; set { _explicitNullValueOrganizationName = value; AdditionalData?.Remove("organizationName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organizationName"); else _explicitNullProperties?.Remove("organizationName"); } }
         private string _explicitNullValueOrganizationName = default!;
 #endif
+        /// <summary>Address Management Services (AMS) ID of the physical address of the business. Optional.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PhysicalAddressId { get => _explicitNullValuePhysicalAddressId; set { _explicitNullValuePhysicalAddressId = value; AdditionalData?.Remove("physicalAddressId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("physicalAddressId"); else _explicitNullProperties?.Remove("physicalAddressId"); } }
+        private string? _explicitNullValuePhysicalAddressId = default!;
+#nullable restore
+#else
+        public string PhysicalAddressId { get => _explicitNullValuePhysicalAddressId; set { _explicitNullValuePhysicalAddressId = value; AdditionalData?.Remove("physicalAddressId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("physicalAddressId"); else _explicitNullProperties?.Remove("physicalAddressId"); } }
+        private string _explicitNullValuePhysicalAddressId = default!;
+#endif
         /// <summary>The URL for the SMS privacy policy.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -577,6 +591,9 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         public string RegistrationCountryCodeA3 { get => _explicitNullValueRegistrationCountryCodeA3; set { _explicitNullValueRegistrationCountryCodeA3 = value; AdditionalData?.Remove("registrationCountryCodeA3"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registrationCountryCodeA3"); else _explicitNullProperties?.Remove("registrationCountryCodeA3"); } }
         private string _explicitNullValueRegistrationCountryCodeA3 = default!;
 #endif
+        /// <summary>Two-letter US state or territory code where the applying organization is registered. Optional. Only allowed when `registrationCountryCodeA3` is `USA`; if sent without a country, the country defaults to `USA`.</summary>
+        public global::Soenneker.Bandwidth.OpenApiClient.Models.RegistrationStateCode? RegistrationStateCode { get => _explicitNullValueRegistrationStateCode; set { _explicitNullValueRegistrationStateCode = value; AdditionalData?.Remove("registrationStateCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("registrationStateCode"); else _explicitNullProperties?.Remove("registrationStateCode"); } }
+        private global::Soenneker.Bandwidth.OpenApiClient.Models.RegistrationStateCode? _explicitNullValueRegistrationStateCode = default!;
         /// <summary>The email address of the contact for the short code lease. Required when isSelfOwned is false.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -676,7 +693,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(62)
+            return new Dictionary<string, Action<IParseNode>>(64)
             {
                 { "accountId", n => { AccountId = n.GetStringValue(); } },
                 { "addressId", n => { AddressId = n.GetStringValue(); } },
@@ -727,10 +744,12 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
                 { "optOutExplanation", n => { OptOutExplanation = n.GetStringValue(); } },
                 { "optOutMessage", n => { OptOutMessage = n.GetStringValue(); } },
                 { "organizationName", n => { OrganizationName = n.GetStringValue(); } },
+                { "physicalAddressId", n => { PhysicalAddressId = n.GetStringValue(); } },
                 { "privacyPolicyUrl", n => { PrivacyPolicyUrl = n.GetStringValue(); } },
                 { "programDescription", n => { ProgramDescription = n.GetStringValue(); } },
                 { "programType", n => { var parsed = n.GetEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.ProgramType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueProgramType = default; _explicitNullProperties?.Remove("programType"); AdditionalData["programType"] = unknown; } else { ProgramType = parsed; AdditionalData.Remove("programType"); } } },
                 { "registrationCountryCodeA3", n => { RegistrationCountryCodeA3 = n.GetStringValue(); } },
+                { "registrationStateCode", n => { var parsed = n.GetEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.RegistrationStateCode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRegistrationStateCode = default; _explicitNullProperties?.Remove("registrationStateCode"); AdditionalData["registrationStateCode"] = unknown; } else { RegistrationStateCode = parsed; AdditionalData.Remove("registrationStateCode"); } } },
                 { "shortCodeLeaseContactEmail", n => { ShortCodeLeaseContactEmail = n.GetStringValue(); } },
                 { "shortCodeLeaseLength", n => { ShortCodeLeaseLength = n.GetStringValue(); } },
                 { "shortCodePhoneNumber", n => { ShortCodePhoneNumber = n.GetStringValue(); } },
@@ -798,10 +817,12 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             writer.WriteStringValue("optOutExplanation", OptOutExplanation);
             writer.WriteStringValue("optOutMessage", OptOutMessage);
             writer.WriteStringValue("organizationName", OrganizationName);
+            writer.WriteStringValue("physicalAddressId", PhysicalAddressId);
             writer.WriteStringValue("privacyPolicyUrl", PrivacyPolicyUrl);
             writer.WriteStringValue("programDescription", ProgramDescription);
             writer.WriteEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.ProgramType>("programType", ProgramType);
             writer.WriteStringValue("registrationCountryCodeA3", RegistrationCountryCodeA3);
+            writer.WriteEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.RegistrationStateCode>("registrationStateCode", RegistrationStateCode);
             writer.WriteStringValue("shortCodeLeaseContactEmail", ShortCodeLeaseContactEmail);
             writer.WriteStringValue("shortCodeLeaseLength", ShortCodeLeaseLength);
             writer.WriteStringValue("shortCodePhoneNumber", ShortCodePhoneNumber);

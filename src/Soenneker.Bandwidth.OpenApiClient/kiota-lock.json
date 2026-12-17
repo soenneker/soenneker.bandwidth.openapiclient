@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "70F574A41D545C9D892BC0891E422942952A96D4CF4A4E29307106EDE65C5314C5F3D1AF566A4004EA1335383F0651ACFE5ADF24FAE9A2641FC14D66CD54FEFB",
+  "descriptionHash": "33FAA539A7B16FCA891EC602066C171E47468C14E93448102ED756C145FA4FE325505A4788F6956D890FEE56820F8DE615497A13BE08E337056F33BB599AD683",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "BandwidthOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Bandwidth.OpenApiClient",

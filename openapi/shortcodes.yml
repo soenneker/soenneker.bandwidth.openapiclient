@@ -1286,6 +1286,81 @@ components:
       example: daa9dd0f-de97-4103-8530-b31bf4be8fc0
       title: Address Id
       type: string
+    physicalAddressId:
+      description: >-
+        Address Management Services (AMS) ID of the physical address of the
+        business. Optional.
+      example: 4f7b2a1c-6d3e-4b8a-9c15-0e2d7a9b3f64
+      maxLength: 36
+      nullable: true
+      title: Physical Address Id
+      type: string
+    registrationStateCode:
+      description: >-
+        Two-letter US state or territory code where the applying organization is
+        registered. Optional. Only allowed when `registrationCountryCodeA3` is
+        `USA`; if sent without a country, the country defaults to `USA`.
+      example: NC
+      enum:
+        - AL
+        - AK
+        - AS
+        - AZ
+        - AR
+        - CA
+        - CO
+        - CT
+        - DE
+        - DC
+        - FL
+        - GA
+        - GU
+        - HI
+        - ID
+        - IL
+        - IN
+        - IA
+        - KS
+        - KY
+        - LA
+        - ME
+        - MD
+        - MA
+        - MI
+        - MN
+        - MS
+        - MO
+        - MT
+        - NE
+        - NV
+        - NH
+        - NJ
+        - NM
+        - NY
+        - NC
+        - ND
+        - MP
+        - OH
+        - OK
+        - OR
+        - PA
+        - PR
+        - RI
+        - SC
+        - SD
+        - TN
+        - TX
+        - UT
+        - VT
+        - VI
+        - VA
+        - WA
+        - WV
+        - WI
+        - WY
+      nullable: true
+      title: Registration State Code
+      type: string
     adminFeedbackSchema:
       properties:
         campaignId:
@@ -1326,6 +1401,8 @@ components:
               $ref: '#/components/schemas/accountId'
             addressId:
               $ref: '#/components/schemas/addressId'
+            physicalAddressId:
+              $ref: '#/components/schemas/physicalAddressId'
             campaignId:
               $ref: '#/components/schemas/campaignId'
             campaignStatus:
@@ -1451,6 +1528,8 @@ components:
               $ref: '#/components/schemas/accountId'
             addressId:
               $ref: '#/components/schemas/addressId'
+            physicalAddressId:
+              $ref: '#/components/schemas/physicalAddressId'
             campaignId:
               $ref: '#/components/schemas/campaignId'
             campaignStatus:
@@ -1632,6 +1711,8 @@ components:
           $ref: '#/components/schemas/organizationName'
         registrationCountryCodeA3:
           $ref: '#/components/schemas/registrationCountryCodeA3'
+        registrationStateCode:
+          $ref: '#/components/schemas/registrationStateCode'
         stockMarketSymbol:
           $ref: '#/components/schemas/stockMarketSymbol'
         federalTaxId:
@@ -1697,6 +1778,8 @@ components:
         - properties:
             addressId:
               $ref: '#/components/schemas/addressId'
+            physicalAddressId:
+              $ref: '#/components/schemas/physicalAddressId'
             countryCodeA3:
               $ref: '#/components/schemas/countryCodeA3'
             customerProfileId:
@@ -1824,6 +1907,8 @@ components:
               $ref: '#/components/schemas/accountId'
             addressId:
               $ref: '#/components/schemas/addressId'
+            physicalAddressId:
+              $ref: '#/components/schemas/physicalAddressId'
             campaignId:
               $ref: '#/components/schemas/campaignId'
             campaignStatus:
@@ -1884,6 +1969,8 @@ components:
               $ref: '#/components/schemas/accountId'
             addressId:
               $ref: '#/components/schemas/addressId'
+            physicalAddressId:
+              $ref: '#/components/schemas/physicalAddressId'
             campaignId:
               $ref: '#/components/schemas/campaignId'
             campaignStatus:
@@ -1934,6 +2021,8 @@ components:
               $ref: '#/components/schemas/accountId'
             addressId:
               $ref: '#/components/schemas/addressId'
+            physicalAddressId:
+              $ref: '#/components/schemas/physicalAddressId'
             campaignId:
               $ref: '#/components/schemas/campaignId'
             campaignStatus:
@@ -3269,6 +3358,8 @@ components:
         - properties:
             addressId:
               $ref: '#/components/schemas/addressId'
+            physicalAddressId:
+              $ref: '#/components/schemas/physicalAddressId'
             customerProfileId:
               $ref: '#/components/schemas/customerProfileId'
           required:
@@ -3336,6 +3427,7 @@ components:
         data:
           accountId: '123123123'
           addressId: 1234abcd56ef
+          physicalAddressId: 9876fedc54ba
           billingType: STANDARD_SMS
           callToActionSample: Visit our website at www.example.com
           callToActionType:
@@ -3397,6 +3489,7 @@ components:
           legalEntityType: CORPORATION
           organizationName: Bandwidth Inc.
           registrationCountryCodeA3: USA
+          registrationStateCode: NC
           stockMarketSymbol: BAND
           federalTaxId: '123456789'
           dunsNumber: 12-345-6789
@@ -3431,6 +3524,7 @@ components:
         data:
           accountId: '123123123'
           addressId: 1234abcd56ef
+          physicalAddressId: 9876fedc54ba
           billingType: STANDARD_SMS
           callToActionSample: Visit our website at www.example.com
           callToActionType:
@@ -3492,6 +3586,7 @@ components:
           legalEntityType: CORPORATION
           organizationName: Bandwidth Inc.
           registrationCountryCodeA3: USA
+          registrationStateCode: NC
           stockMarketSymbol: BAND
           federalTaxId: '123456789'
           dunsNumber: 12-345-6789
@@ -3572,7 +3667,13 @@ components:
         data:
           - accountId: '123123123'
             addressId: 1234abcd56ef
+            physicalAddressId: 9876fedc54ba
             billingType: STANDARD_SMS
+            brandType: STANDARD
+            legalEntityType: CORPORATION
+            organizationName: Bandwidth Inc.
+            registrationCountryCodeA3: USA
+            federalTaxId: '123456789'
             callToActionSample: Visit our website at www.example.com
             callToActionType:
               - WEB
@@ -3635,6 +3736,7 @@ components:
             version: 0
           - accountId: '123123123'
             addressId: 1234abcd56ef
+            physicalAddressId: 9876fedc54ba
             billingType: STANDARD_SMS
             callToActionSample: Visit our website at www.example.com
             callToActionType:
@@ -3700,6 +3802,7 @@ components:
             legalEntityType: CORPORATION
             organizationName: Bandwidth Inc.
             registrationCountryCodeA3: USA
+            registrationStateCode: NC
             stockMarketSymbol: BAND
             federalTaxId: '123456789'
             dunsNumber: 12-345-6789
@@ -3763,6 +3866,7 @@ components:
         data:
           accountId: '123123123'
           addressId: 1234abcd56ef
+          physicalAddressId: 9876fedc54ba
           billingType: STANDARD_SMS
           callToActionSample: Visit our website at www.example.com
           callToActionType:
@@ -3852,6 +3956,7 @@ components:
           legalEntityType: CORPORATION
           organizationName: Bandwidth Inc.
           registrationCountryCodeA3: USA
+          registrationStateCode: NC
           stockMarketSymbol: BAND
           federalTaxId: '123456789'
           dunsNumber: 12-345-6789
@@ -3877,6 +3982,7 @@ components:
         data:
           - accountId: '123123123'
             addressId: 1234abcd56ef
+            physicalAddressId: 9876fedc54ba
             billingType: STANDARD_SMS
             callToActionSample: Visit our website at www.example.com
             callToActionType:
@@ -3945,6 +4051,7 @@ components:
             legalEntityType: CORPORATION
             organizationName: Bandwidth Inc.
             registrationCountryCodeA3: USA
+            registrationStateCode: NC
             stockMarketSymbol: BAND
             federalTaxId: '123456789'
             dunsNumber: 12-345-6789
@@ -3953,6 +4060,7 @@ components:
             subsidiariesAndLegalAffiliates: Subsidiary 1, Subsidiary 2, Legal Affiliate 1
           - accountId: '123123123'
             addressId: 1234abcd56ef
+            physicalAddressId: 9876fedc54ba
             billingType: STANDARD_SMS
             callToActionSample: Visit our website at www.example.com
             callToActionType:
@@ -4030,6 +4138,7 @@ components:
             legalEntityType: CORPORATION
             organizationName: Bandwidth Inc.
             registrationCountryCodeA3: USA
+            registrationStateCode: NC
             stockMarketSymbol: BAND
             federalTaxId: '123456789'
             dunsNumber: 12-345-6789
@@ -4222,6 +4331,7 @@ components:
         data:
           accountId: '123123123'
           addressId: 1234abcd56ef
+          physicalAddressId: 9876fedc54ba
           billingType: STANDARD_SMS
           callToActionSample: Visit our website at www.example.com
           callToActionType:
@@ -4283,6 +4393,7 @@ components:
           legalEntityType: CORPORATION
           organizationName: Bandwidth Inc.
           registrationCountryCodeA3: USA
+          registrationStateCode: NC
           stockMarketSymbol: BAND
           federalTaxId: '123456789'
           dunsNumber: 12-345-6789

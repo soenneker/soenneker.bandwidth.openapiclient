@@ -58928,6 +58928,959 @@
           }
         ]
       }
+    },
+    "/whatsapp/accounts/{accountId}/whatsapp/phone-numbers": {
+      "get": {
+        "tags": [
+          "WhatsApp Phone Numbers"
+        ],
+        "summary": "List an account's WhatsApp phone numbers",
+        "description": "Get a paginated list of an account's WhatsApp phone numbers. Results are sorted by `approvedDisplayName` in ascending order by default.\n",
+        "operationId": "whatsapp_ListWhatsAppPhoneNumbers",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "Your Bandwidth account ID (also known as the SAN).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Your Bandwidth account ID (also known as the SAN).",
+              "example": "99008877"
+            }
+          },
+          {
+            "description": "Filter and sort the results by `approvedDisplayName` (case insensitive).\nDefaults to sorting by `approvedDisplayName` in ascending order\n(`sort=ASC`).\n",
+            "$ref": "#/components/parameters/approvedDisplayNameQueryParam"
+          },
+          {
+            "description": "Filter the results to this business portfolio.",
+            "$ref": "#/components/parameters/businessPortfolioIdQueryParam"
+          },
+          {
+            "description": "Filter and sort the results by `createdDate`. Defaults to sorting by most\nrecently created first (`sort=DESC`).\n",
+            "$ref": "#/components/parameters/createdDateQueryParam"
+          },
+          {
+            "description": "Filter the results to phone numbers associated with this customer profile ID.\n",
+            "$ref": "#/components/parameters/whatsapp_customerProfileIdQueryParam"
+          },
+          {
+            "description": "Max number of records returned. Defaults to 50; the maximum is 250.",
+            "$ref": "#/components/parameters/whatsapp_limit"
+          },
+          {
+            "description": "Filter and sort the results by `modifiedDate`. Defaults to sorting by most\nrecently modified first (`sort=DESC`).\n",
+            "$ref": "#/components/parameters/modifiedDateQueryParam"
+          },
+          {
+            "description": "Position in the dataset of a particular record to start the response.",
+            "$ref": "#/components/parameters/whatsapp_offset"
+          },
+          {
+            "description": "Filter the results to phone numbers in a specific WhatsApp status.",
+            "$ref": "#/components/parameters/whatsapp_statusQueryParam"
+          },
+          {
+            "description": "Filter the results to phone numbers belonging to this WABA.",
+            "$ref": "#/components/parameters/wabaIdQueryParam"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paginated list of WhatsApp phone numbers, wrapped in the standard response envelope with `links`, `data`, `errors`, and `page` sections.\n",
+            "$ref": "#/components/responses/whatsAppPhoneNumberListResponse"
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/whatsapp_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/whatsapp_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/whatsapp_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found",
+            "$ref": "#/components/responses/whatsapp_notFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/whatsapp_methodNotAllowedError"
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "$ref": "#/components/responses/whatsapp_notAcceptableError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/whatsapp_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/whatsapp_internalServerError"
+          }
+        },
+        "security": [
+          {
+            "whatsapp_OAuth2": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2",
+            "description": "Production"
+          }
+        ]
+      }
+    },
+    "/whatsapp/accounts/{accountId}/whatsapp/phone-numbers/{phoneNumber}": {
+      "get": {
+        "tags": [
+          "WhatsApp Phone Numbers"
+        ],
+        "summary": "Get a WhatsApp phone number",
+        "description": "Get the current representation of a single WhatsApp phone number. Poll this endpoint after registering the phone number, or after a `PATCH` or `DELETE` on it, to observe the resulting status.\n",
+        "operationId": "whatsapp_GetWhatsAppPhoneNumber",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "Your Bandwidth account ID (also known as the SAN).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Your Bandwidth account ID (also known as the SAN).",
+              "example": "99008877"
+            }
+          },
+          {
+            "name": "phoneNumber",
+            "in": "path",
+            "description": "The phone number in E.164 format, including the leading `+`.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "A phone number in E.164 format, including the leading `+`.",
+              "example": "+19191112222"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The current representation of a single WhatsApp phone number, wrapped in the standard response envelope with `links`, `data`, and `errors` sections.\n",
+            "$ref": "#/components/responses/whatsAppPhoneNumberGetResponse"
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/whatsapp_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/whatsapp_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/whatsapp_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found",
+            "$ref": "#/components/responses/whatsapp_notFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/whatsapp_methodNotAllowedError"
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "$ref": "#/components/responses/whatsapp_notAcceptableError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/whatsapp_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/whatsapp_internalServerError"
+          }
+        },
+        "security": [
+          {
+            "whatsapp_OAuth2": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2",
+            "description": "Production"
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "WhatsApp Phone Numbers"
+        ],
+        "summary": "Update a WhatsApp phone number's requested display name",
+        "description": "Request a new WhatsApp display name for a phone number using JSON Patch. Only a `replace` operation on `/requestedDisplayName` is supported.\n\nSetting `requestedDisplayName` submits it to Meta's display name review. `approvedDisplayName` (the name actually in use) does not change until Meta approves the request. The current status of review is stored in `displayNameStatus`.\n\nReturns `409 Conflict` if the phone number's status is `PROCESSING`, `FAILED`, or `DEREGISTERED`, or if a display name change is already pending review.\n",
+        "operationId": "whatsapp_UpdateWhatsAppPhoneNumber",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "Your Bandwidth account ID (also known as the SAN).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Your Bandwidth account ID (also known as the SAN).",
+              "example": "99008877"
+            }
+          },
+          {
+            "name": "phoneNumber",
+            "in": "path",
+            "description": "The phone number in E.164 format, including the leading `+`.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "A phone number in E.164 format, including the leading `+`.",
+              "example": "+19191112222"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/updateWhatsAppPhoneNumberRequest"
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "$ref": "#/components/responses/whatsAppPhoneNumberActionAcceptedResponse"
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/whatsapp_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/whatsapp_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/whatsapp_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found",
+            "$ref": "#/components/responses/whatsapp_notFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/whatsapp_methodNotAllowedError"
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "$ref": "#/components/responses/whatsapp_notAcceptableError"
+          },
+          "409": {
+            "description": "Conflict",
+            "$ref": "#/components/responses/whatsAppDisplayNameConflictError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/whatsapp_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/whatsapp_internalServerError"
+          },
+          "200": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatsAppPhoneNumberActionAcceptedResponse"
+                },
+                "examples": {
+                  "updateOrDeregister": {
+                    "$ref": "#/components/examples/whatsAppPhoneNumberActionAcceptedResponseExample"
+                  }
+                }
+              }
+            },
+            "x-client-success-response-status": "202"
+          }
+        },
+        "security": [
+          {
+            "whatsapp_OAuth2": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2",
+            "description": "Production"
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "WhatsApp Phone Numbers"
+        ],
+        "summary": "Deregister a WhatsApp phone number",
+        "description": "Deregister a phone number from WhatsApp. This does not immediately or fully delete the number; it marks the number as deregistered, and it remains in that state for a 30-day aging period. After that period, Bandwidth deletes the number from the WABA on Meta's side.\n\n**Sending a request to this endpoint will deregister the number across all shared partners and mark it for deletion across all partners.**\n\nReturns `409 Conflict` if the phone number is currently processing or is already deregistered or deleted.\n",
+        "operationId": "whatsapp_DeregisterWhatsAppPhoneNumber",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "Your Bandwidth account ID (also known as the SAN).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Your Bandwidth account ID (also known as the SAN).",
+              "example": "99008877"
+            }
+          },
+          {
+            "name": "phoneNumber",
+            "in": "path",
+            "description": "The phone number in E.164 format, including the leading `+`.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "A phone number in E.164 format, including the leading `+`.",
+              "example": "+19191112222"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "$ref": "#/components/responses/whatsAppPhoneNumberActionAcceptedResponse"
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/whatsapp_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/whatsapp_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/whatsapp_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found",
+            "$ref": "#/components/responses/whatsapp_notFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/whatsapp_methodNotAllowedError"
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "$ref": "#/components/responses/whatsapp_notAcceptableError"
+          },
+          "409": {
+            "description": "Conflict",
+            "$ref": "#/components/responses/whatsAppDeregisterConflictError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/whatsapp_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/whatsapp_internalServerError"
+          },
+          "200": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatsAppPhoneNumberActionAcceptedResponse"
+                },
+                "examples": {
+                  "updateOrDeregister": {
+                    "$ref": "#/components/examples/whatsAppPhoneNumberActionAcceptedResponseExample"
+                  }
+                }
+              }
+            },
+            "x-client-success-response-status": "202"
+          }
+        },
+        "security": [
+          {
+            "whatsapp_OAuth2": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2",
+            "description": "Production"
+          }
+        ]
+      }
+    },
+    "/whatsapp/accounts/{accountId}/whatsapp/phone-numbers/{phoneNumber}/history": {
+      "get": {
+        "tags": [
+          "WhatsApp Phone Numbers"
+        ],
+        "summary": "Get a WhatsApp phone number's history",
+        "description": "Get a paginated list of provisioning milestones and failures for a phone number.\n",
+        "operationId": "whatsapp_ListWhatsAppPhoneNumberHistory",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "Your Bandwidth account ID (also known as the SAN).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Your Bandwidth account ID (also known as the SAN).",
+              "example": "99008877"
+            }
+          },
+          {
+            "name": "phoneNumber",
+            "in": "path",
+            "description": "The phone number in E.164 format, including the leading `+`.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "A phone number in E.164 format, including the leading `+`.",
+              "example": "+19191112222"
+            }
+          },
+          {
+            "description": "Filter and sort the results by `createdDate`. Defaults to sorting by most\nrecently created first (`sort=DESC`).\n",
+            "$ref": "#/components/parameters/createdDateQueryParam"
+          },
+          {
+            "description": "Max number of records returned. Defaults to 50; the maximum is 250.",
+            "$ref": "#/components/parameters/whatsapp_limit"
+          },
+          {
+            "description": "Position in the dataset of a particular record to start the response.",
+            "$ref": "#/components/parameters/whatsapp_offset"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paginated list of history records for a WhatsApp phone number, wrapped in the standard response envelope with `links`, `data`, `errors`, and `page` sections.\n",
+            "$ref": "#/components/responses/whatsAppPhoneNumberHistoryResponse"
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/whatsapp_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/whatsapp_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/whatsapp_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found",
+            "$ref": "#/components/responses/whatsapp_notFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/whatsapp_methodNotAllowedError"
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "$ref": "#/components/responses/whatsapp_notAcceptableError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/whatsapp_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/whatsapp_internalServerError"
+          }
+        },
+        "security": [
+          {
+            "whatsapp_OAuth2": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2",
+            "description": "Production"
+          }
+        ]
+      }
+    },
+    "/whatsapp/accounts/{accountId}/whatsapp/business-portfolios": {
+      "get": {
+        "tags": [
+          "WhatsApp Business Portfolios"
+        ],
+        "summary": "List an account's WhatsApp business portfolios",
+        "description": "Get a paginated list of an account's WhatsApp business portfolios. Results are sorted by `businessPortfolioId` in ascending order by default.\n",
+        "operationId": "whatsapp_ListWhatsAppBusinessPortfolios",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "Your Bandwidth account ID (also known as the SAN).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Your Bandwidth account ID (also known as the SAN).",
+              "example": "99008877"
+            }
+          },
+          {
+            "description": "Filter and sort the results by `createdDate`. Defaults to sorting by most\nrecently created first (`sort=DESC`).\n",
+            "$ref": "#/components/parameters/createdDateQueryParam"
+          },
+          {
+            "description": "Filter the results to phone numbers associated with this customer profile ID.\n",
+            "$ref": "#/components/parameters/whatsapp_customerProfileIdQueryParam"
+          },
+          {
+            "description": "Max number of records returned. Defaults to 50; the maximum is 250.",
+            "$ref": "#/components/parameters/whatsapp_limit"
+          },
+          {
+            "description": "Filter and sort the results by `modifiedDate`. Defaults to sorting by most\nrecently modified first (`sort=DESC`).\n",
+            "$ref": "#/components/parameters/modifiedDateQueryParam"
+          },
+          {
+            "description": "Filter and sort the results by `name` (case insensitive).",
+            "$ref": "#/components/parameters/whatsapp_nameQueryParam"
+          },
+          {
+            "description": "Position in the dataset of a particular record to start the response.",
+            "$ref": "#/components/parameters/whatsapp_offset"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paginated list of WhatsApp business portfolios, wrapped in the standard response envelope with `links`, `data`, `errors`, and `page` sections.\n",
+            "$ref": "#/components/responses/whatsAppBusinessPortfolioListResponse"
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/whatsapp_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/whatsapp_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/whatsapp_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found",
+            "$ref": "#/components/responses/whatsapp_notFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/whatsapp_methodNotAllowedError"
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "$ref": "#/components/responses/whatsapp_notAcceptableError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/whatsapp_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/whatsapp_internalServerError"
+          }
+        },
+        "security": [
+          {
+            "whatsapp_OAuth2": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2",
+            "description": "Production"
+          }
+        ]
+      }
+    },
+    "/whatsapp/accounts/{accountId}/whatsapp/business-portfolios/{businessPortfolioId}": {
+      "get": {
+        "tags": [
+          "WhatsApp Business Portfolios"
+        ],
+        "summary": "Get a WhatsApp business portfolio",
+        "description": "Get the current representation of a single WhatsApp business portfolio.\n",
+        "operationId": "whatsapp_GetWhatsAppBusinessPortfolio",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "Your Bandwidth account ID (also known as the SAN).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Your Bandwidth account ID (also known as the SAN).",
+              "example": "99008877"
+            }
+          },
+          {
+            "name": "businessPortfolioId",
+            "in": "path",
+            "description": "Meta's business portfolio ID.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Meta's business portfolio ID.",
+              "example": "102290000000001"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The current representation of a single WhatsApp business portfolio, wrapped in the standard response envelope with `links`, `data`, and `errors` sections.\n",
+            "$ref": "#/components/responses/whatsAppBusinessPortfolioGetResponse"
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/whatsapp_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/whatsapp_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/whatsapp_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found",
+            "$ref": "#/components/responses/whatsapp_notFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/whatsapp_methodNotAllowedError"
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "$ref": "#/components/responses/whatsapp_notAcceptableError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/whatsapp_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/whatsapp_internalServerError"
+          }
+        },
+        "security": [
+          {
+            "whatsapp_OAuth2": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2",
+            "description": "Production"
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "WhatsApp Business Portfolios"
+        ],
+        "summary": "Associate a customer profile with a business portfolio",
+        "description": "Associate a customer profile with a business portfolio, using JSON Patch. Only a `replace` operation on `/customerProfileId` is supported. The association applies to every phone number under this business portfolio.\n\nReturns `409 Conflict` if the customer profile is already associated with another business portfolio.\n",
+        "operationId": "whatsapp_UpdateWhatsAppBusinessPortfolio",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "Your Bandwidth account ID (also known as the SAN).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Your Bandwidth account ID (also known as the SAN).",
+              "example": "99008877"
+            }
+          },
+          {
+            "name": "businessPortfolioId",
+            "in": "path",
+            "description": "Meta's business portfolio ID.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Meta's business portfolio ID.",
+              "example": "102290000000001"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/updateWhatsAppBusinessPortfolioRequest"
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "$ref": "#/components/responses/whatsAppBusinessPortfolioActionAcceptedResponse"
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/whatsapp_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/whatsapp_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/whatsapp_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found",
+            "$ref": "#/components/responses/whatsapp_notFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/whatsapp_methodNotAllowedError"
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "$ref": "#/components/responses/whatsapp_notAcceptableError"
+          },
+          "409": {
+            "description": "Conflict",
+            "$ref": "#/components/responses/whatsAppBusinessPortfolioConflictError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/whatsapp_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/whatsapp_internalServerError"
+          },
+          "200": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatsAppBusinessPortfolioActionAcceptedResponse"
+                },
+                "examples": {
+                  "updateCustomerProfileId": {
+                    "$ref": "#/components/examples/whatsAppBusinessPortfolioActionAcceptedResponseExample"
+                  }
+                }
+              }
+            },
+            "x-client-success-response-status": "202"
+          }
+        },
+        "security": [
+          {
+            "whatsapp_OAuth2": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2",
+            "description": "Production"
+          }
+        ]
+      }
+    },
+    "/whatsapp/accounts/{accountId}/whatsapp/wabas": {
+      "get": {
+        "tags": [
+          "WhatsApp WABAs"
+        ],
+        "summary": "List an account's WhatsApp WABAs",
+        "description": "Get a paginated list of an account's WhatsApp Business Accounts (WABAs). Results are sorted by `wabaId` in ascending order by default.\n",
+        "operationId": "whatsapp_ListWhatsAppWabas",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "Your Bandwidth account ID (also known as the SAN).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Your Bandwidth account ID (also known as the SAN).",
+              "example": "99008877"
+            }
+          },
+          {
+            "description": "Filter the results to this business portfolio.",
+            "$ref": "#/components/parameters/businessPortfolioIdQueryParam"
+          },
+          {
+            "description": "Filter and sort the results by `createdDate`. Defaults to sorting by most\nrecently created first (`sort=DESC`).\n",
+            "$ref": "#/components/parameters/createdDateQueryParam"
+          },
+          {
+            "description": "Max number of records returned. Defaults to 50; the maximum is 250.",
+            "$ref": "#/components/parameters/whatsapp_limit"
+          },
+          {
+            "description": "Filter and sort the results by `modifiedDate`. Defaults to sorting by most\nrecently modified first (`sort=DESC`).\n",
+            "$ref": "#/components/parameters/modifiedDateQueryParam"
+          },
+          {
+            "description": "Filter and sort the results by `name` (case insensitive).",
+            "$ref": "#/components/parameters/whatsapp_nameQueryParam"
+          },
+          {
+            "description": "Position in the dataset of a particular record to start the response.",
+            "$ref": "#/components/parameters/whatsapp_offset"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A paginated list of WhatsApp WABAs, wrapped in the standard response envelope with `links`, `data`, `errors`, and `page` sections.\n",
+            "$ref": "#/components/responses/whatsAppWabaListResponse"
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/whatsapp_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/whatsapp_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/whatsapp_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found",
+            "$ref": "#/components/responses/whatsapp_notFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/whatsapp_methodNotAllowedError"
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "$ref": "#/components/responses/whatsapp_notAcceptableError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/whatsapp_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/whatsapp_internalServerError"
+          }
+        },
+        "security": [
+          {
+            "whatsapp_OAuth2": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2",
+            "description": "Production"
+          }
+        ]
+      }
+    },
+    "/whatsapp/accounts/{accountId}/whatsapp/wabas/{wabaId}": {
+      "get": {
+        "tags": [
+          "WhatsApp WABAs"
+        ],
+        "summary": "Get a WhatsApp WABA",
+        "description": "Get the current representation of a single WhatsApp Business Account (WABA).\n",
+        "operationId": "whatsapp_GetWhatsAppWaba",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "Your Bandwidth account ID (also known as the SAN).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Your Bandwidth account ID (also known as the SAN).",
+              "example": "99008877"
+            }
+          },
+          {
+            "name": "wabaId",
+            "in": "path",
+            "description": "Meta's WhatsApp Business Account (WABA) ID.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Meta's WhatsApp Business Account (WABA) ID.",
+              "example": "987654321098765"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The current representation of a single WhatsApp WABA, wrapped in the standard response envelope with `links`, `data`, and `errors` sections.\n",
+            "$ref": "#/components/responses/whatsAppWabaGetResponse"
+          },
+          "400": {
+            "description": "Bad Request",
+            "$ref": "#/components/responses/whatsapp_badRequestError"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "$ref": "#/components/responses/whatsapp_unauthorizedError"
+          },
+          "403": {
+            "description": "Forbidden",
+            "$ref": "#/components/responses/whatsapp_forbiddenError"
+          },
+          "404": {
+            "description": "Not Found",
+            "$ref": "#/components/responses/whatsapp_notFoundError"
+          },
+          "405": {
+            "description": "Method Not Allowed",
+            "$ref": "#/components/responses/whatsapp_methodNotAllowedError"
+          },
+          "406": {
+            "description": "Not Acceptable",
+            "$ref": "#/components/responses/whatsapp_notAcceptableError"
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "$ref": "#/components/responses/whatsapp_tooManyRequestsError"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "$ref": "#/components/responses/whatsapp_internalServerError"
+          }
+        },
+        "security": [
+          {
+            "whatsapp_OAuth2": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://api.bandwidth.com/api/v2",
+            "description": "Production"
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -132356,6 +133309,313 @@
           }
         }
       },
+      "PhysicalAddressId": {
+        "title": "Physical Address Id",
+        "maxLength": 36,
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "Address Management Services (AMS) ID of the physical address of the business. Optional.",
+        "example": "4f7b2a1c-6d3e-4b8a-9c15-0e2d7a9b3f64"
+      },
+      "RegistrationStateCode": {
+        "title": "Registration State Code",
+        "enum": [
+          "AL",
+          "AK",
+          "AS",
+          "AZ",
+          "AR",
+          "CA",
+          "CO",
+          "CT",
+          "DE",
+          "DC",
+          "FL",
+          "GA",
+          "GU",
+          "HI",
+          "ID",
+          "IL",
+          "IN",
+          "IA",
+          "KS",
+          "KY",
+          "LA",
+          "ME",
+          "MD",
+          "MA",
+          "MI",
+          "MN",
+          "MS",
+          "MO",
+          "MT",
+          "NE",
+          "NV",
+          "NH",
+          "NJ",
+          "NM",
+          "NY",
+          "NC",
+          "ND",
+          "MP",
+          "OH",
+          "OK",
+          "OR",
+          "PA",
+          "PR",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VT",
+          "VI",
+          "VA",
+          "WA",
+          "WV",
+          "WI",
+          "WY"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "Two-letter US state or territory code where the applying organization is registered. Optional. Only allowed when `registrationCountryCodeA3` is `USA`; if sent without a country, the country defaults to `USA`.",
+        "example": "NC",
+        "x-ms-enum": {
+          "name": "RegistrationStateCode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "AL",
+              "name": "Al"
+            },
+            {
+              "value": "AK",
+              "name": "Ak"
+            },
+            {
+              "value": "AS",
+              "name": "AsValue"
+            },
+            {
+              "value": "AZ",
+              "name": "Az"
+            },
+            {
+              "value": "AR",
+              "name": "Ar"
+            },
+            {
+              "value": "CA",
+              "name": "Ca"
+            },
+            {
+              "value": "CO",
+              "name": "Co"
+            },
+            {
+              "value": "CT",
+              "name": "Ct"
+            },
+            {
+              "value": "DE",
+              "name": "De"
+            },
+            {
+              "value": "DC",
+              "name": "Dc"
+            },
+            {
+              "value": "FL",
+              "name": "Fl"
+            },
+            {
+              "value": "GA",
+              "name": "Ga"
+            },
+            {
+              "value": "GU",
+              "name": "Gu"
+            },
+            {
+              "value": "HI",
+              "name": "Hi"
+            },
+            {
+              "value": "ID",
+              "name": "Id"
+            },
+            {
+              "value": "IL",
+              "name": "Il"
+            },
+            {
+              "value": "IN",
+              "name": "InValue"
+            },
+            {
+              "value": "IA",
+              "name": "Ia"
+            },
+            {
+              "value": "KS",
+              "name": "Ks"
+            },
+            {
+              "value": "KY",
+              "name": "Ky"
+            },
+            {
+              "value": "LA",
+              "name": "La"
+            },
+            {
+              "value": "ME",
+              "name": "Me"
+            },
+            {
+              "value": "MD",
+              "name": "Md"
+            },
+            {
+              "value": "MA",
+              "name": "Ma"
+            },
+            {
+              "value": "MI",
+              "name": "Mi"
+            },
+            {
+              "value": "MN",
+              "name": "Mn"
+            },
+            {
+              "value": "MS",
+              "name": "Ms"
+            },
+            {
+              "value": "MO",
+              "name": "Mo"
+            },
+            {
+              "value": "MT",
+              "name": "Mt"
+            },
+            {
+              "value": "NE",
+              "name": "Ne"
+            },
+            {
+              "value": "NV",
+              "name": "Nv"
+            },
+            {
+              "value": "NH",
+              "name": "Nh"
+            },
+            {
+              "value": "NJ",
+              "name": "Nj"
+            },
+            {
+              "value": "NM",
+              "name": "Nm"
+            },
+            {
+              "value": "NY",
+              "name": "Ny"
+            },
+            {
+              "value": "NC",
+              "name": "Nc"
+            },
+            {
+              "value": "ND",
+              "name": "Nd"
+            },
+            {
+              "value": "MP",
+              "name": "Mp"
+            },
+            {
+              "value": "OH",
+              "name": "Oh"
+            },
+            {
+              "value": "OK",
+              "name": "Ok"
+            },
+            {
+              "value": "OR",
+              "name": "Or"
+            },
+            {
+              "value": "PA",
+              "name": "Pa"
+            },
+            {
+              "value": "PR",
+              "name": "Pr"
+            },
+            {
+              "value": "RI",
+              "name": "Ri"
+            },
+            {
+              "value": "SC",
+              "name": "Sc"
+            },
+            {
+              "value": "SD",
+              "name": "Sd"
+            },
+            {
+              "value": "TN",
+              "name": "Tn"
+            },
+            {
+              "value": "TX",
+              "name": "Tx"
+            },
+            {
+              "value": "UT",
+              "name": "Ut"
+            },
+            {
+              "value": "VT",
+              "name": "Vt"
+            },
+            {
+              "value": "VI",
+              "name": "Vi"
+            },
+            {
+              "value": "VA",
+              "name": "Va"
+            },
+            {
+              "value": "WA",
+              "name": "Wa"
+            },
+            {
+              "value": "WV",
+              "name": "Wv"
+            },
+            {
+              "value": "WI",
+              "name": "Wi"
+            },
+            {
+              "value": "WY",
+              "name": "Wy"
+            }
+          ]
+        }
+      },
       "AdminFeedbackSchema": {
         "type": "object",
         "properties": {
@@ -132481,6 +133741,9 @@
             "type": "string",
             "description": "Address Id",
             "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
+          },
+          "physicalAddressId": {
+            "$ref": "#/components/schemas/PhysicalAddressId"
           },
           "campaignId": {
             "maxLength": 30,
@@ -132782,6 +134045,9 @@
             "type": "string",
             "description": "ISO 3166-1 alpha-3 country code where the applying organization is legally registered.",
             "example": "USA"
+          },
+          "registrationStateCode": {
+            "$ref": "#/components/schemas/RegistrationStateCode"
           },
           "stockMarketSymbol": {
             "$ref": "#/components/schemas/StockMarketSymbol"
@@ -132989,6 +134255,9 @@
             "description": "Address Id",
             "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
           },
+          "physicalAddressId": {
+            "$ref": "#/components/schemas/PhysicalAddressId"
+          },
           "campaignId": {
             "maxLength": 30,
             "type": "string",
@@ -133290,6 +134559,9 @@
             "description": "ISO 3166-1 alpha-3 country code where the applying organization is legally registered.",
             "example": "USA"
           },
+          "registrationStateCode": {
+            "$ref": "#/components/schemas/RegistrationStateCode"
+          },
           "stockMarketSymbol": {
             "$ref": "#/components/schemas/StockMarketSymbol"
           },
@@ -133486,6 +134758,9 @@
             "type": "string",
             "description": "Address Id",
             "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
+          },
+          "physicalAddressId": {
+            "$ref": "#/components/schemas/PhysicalAddressId"
           },
           "countryCodeA3": {
             "title": "Country Code",
@@ -133743,6 +135018,9 @@
             "description": "ISO 3166-1 alpha-3 country code where the applying organization is legally registered.",
             "example": "USA"
           },
+          "registrationStateCode": {
+            "$ref": "#/components/schemas/RegistrationStateCode"
+          },
           "stockMarketSymbol": {
             "$ref": "#/components/schemas/StockMarketSymbol"
           },
@@ -133928,6 +135206,9 @@
             "type": "string",
             "description": "Address Id",
             "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
+          },
+          "physicalAddressId": {
+            "$ref": "#/components/schemas/PhysicalAddressId"
           },
           "campaignId": {
             "maxLength": 30,
@@ -134254,6 +135535,9 @@
             "description": "ISO 3166-1 alpha-3 country code where the applying organization is legally registered.",
             "example": "USA"
           },
+          "registrationStateCode": {
+            "$ref": "#/components/schemas/RegistrationStateCode"
+          },
           "stockMarketSymbol": {
             "$ref": "#/components/schemas/StockMarketSymbol"
           },
@@ -134337,6 +135621,9 @@
             "type": "string",
             "description": "Address Id",
             "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
+          },
+          "physicalAddressId": {
+            "$ref": "#/components/schemas/PhysicalAddressId"
           },
           "campaignId": {
             "maxLength": 30,
@@ -134654,6 +135941,9 @@
             "description": "ISO 3166-1 alpha-3 country code where the applying organization is legally registered.",
             "example": "USA"
           },
+          "registrationStateCode": {
+            "$ref": "#/components/schemas/RegistrationStateCode"
+          },
           "stockMarketSymbol": {
             "$ref": "#/components/schemas/StockMarketSymbol"
           },
@@ -134737,6 +136027,9 @@
             "type": "string",
             "description": "Address Id",
             "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
+          },
+          "physicalAddressId": {
+            "$ref": "#/components/schemas/PhysicalAddressId"
           },
           "campaignId": {
             "maxLength": 30,
@@ -135050,6 +136343,9 @@
             "type": "string",
             "description": "ISO 3166-1 alpha-3 country code where the applying organization is legally registered.",
             "example": "USA"
+          },
+          "registrationStateCode": {
+            "$ref": "#/components/schemas/RegistrationStateCode"
           },
           "stockMarketSymbol": {
             "$ref": "#/components/schemas/StockMarketSymbol"
@@ -136289,6 +137585,9 @@
             "description": "Address Id",
             "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
           },
+          "physicalAddressId": {
+            "$ref": "#/components/schemas/PhysicalAddressId"
+          },
           "customerProfileId": {
             "maxLength": 36,
             "type": "string",
@@ -136535,6 +137834,9 @@
             "type": "string",
             "description": "ISO 3166-1 alpha-3 country code where the applying organization is legally registered.",
             "example": "USA"
+          },
+          "registrationStateCode": {
+            "$ref": "#/components/schemas/RegistrationStateCode"
           },
           "stockMarketSymbol": {
             "$ref": "#/components/schemas/StockMarketSymbol"
@@ -154462,6 +155764,1024 @@
           "attestationIndicator": "A",
           "originatingId": "abc123"
         }
+      },
+      "WhatsAppStatus": {
+        "enum": [
+          "PROCESSING",
+          "REGISTERED",
+          "FAILED",
+          "DEREGISTERED"
+        ],
+        "type": "string",
+        "description": "The current lifecycle status of a phone number's WhatsApp registration.",
+        "x-ms-enum": {
+          "name": "WhatsAppStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "PROCESSING",
+              "name": "Processing"
+            },
+            {
+              "value": "REGISTERED",
+              "name": "Registered"
+            },
+            {
+              "value": "FAILED",
+              "name": "Failed"
+            },
+            {
+              "value": "DEREGISTERED",
+              "name": "Deregistered"
+            }
+          ]
+        }
+      },
+      "whatsapp_SortDirection": {
+        "enum": [
+          "ASC",
+          "DESC"
+        ],
+        "type": "string",
+        "description": "Sort direction. The default varies by field: name-like fields default to\nascending (A-Z); date fields default to descending (most recent first).\n",
+        "x-ms-enum": {
+          "name": "SortDirection",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ASC",
+              "name": "Asc"
+            },
+            {
+              "value": "DESC",
+              "name": "Desc"
+            }
+          ]
+        }
+      },
+      "WhatsAppDisplayNameStatus": {
+        "enum": [
+          "APPROVED",
+          "AVAILABLE_WITHOUT_REVIEW",
+          "DECLINED",
+          "EXPIRED",
+          "PENDING_REVIEW"
+        ],
+        "type": "string",
+        "description": "The current Meta review status of a phone number's WhatsApp display name.",
+        "x-ms-enum": {
+          "name": "WhatsAppDisplayNameStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "APPROVED",
+              "name": "Approved"
+            },
+            {
+              "value": "AVAILABLE_WITHOUT_REVIEW",
+              "name": "AvailableWithoutReview"
+            },
+            {
+              "value": "DECLINED",
+              "name": "Declined"
+            },
+            {
+              "value": "EXPIRED",
+              "name": "Expired"
+            },
+            {
+              "value": "PENDING_REVIEW",
+              "name": "PendingReview"
+            }
+          ]
+        }
+      },
+      "whatsapp_Link": {
+        "title": "Link",
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "description": "The URI of the related resource."
+          },
+          "rel": {
+            "type": "string",
+            "description": "The relationship between this link and the current resource (for example, `SELF`)."
+          },
+          "method": {
+            "type": "string",
+            "description": "The HTTP method that can be used with this link."
+          }
+        },
+        "description": "A hypermedia link to a related resource, including the HTTP method that can be used and the relationship to the current resource.\n"
+      },
+      "WhatsAppPage": {
+        "title": "WhatsApp Page",
+        "type": "object",
+        "properties": {
+          "pageNumber": {
+            "type": "integer",
+            "description": "The current page number (0-based)."
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "The number of records returned in this page."
+          },
+          "totalElements": {
+            "type": "integer",
+            "description": "The total number of records available."
+          },
+          "totalPages": {
+            "type": "integer",
+            "description": "The total number of pages available."
+          }
+        },
+        "description": "Pagination information for responses that return multiple records."
+      },
+      "WhatsAppErrorsResponse": {
+        "title": "WhatsApp Errors Response",
+        "required": [
+          "links",
+          "errors"
+        ],
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/whatsapp_Link"
+            }
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppApiError"
+            }
+          }
+        },
+        "description": "Error response envelope returned by WhatsApp endpoints."
+      },
+      "WhatsAppApiError": {
+        "title": "WhatsApp API Error",
+        "required": [
+          "type",
+          "description"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "A short, human-readable classification of the error derived from the HTTP status name (for example, `bad request`, `not found`).\n"
+          },
+          "description": {
+            "type": "string",
+            "description": "A human-readable explanation of what went wrong and, where possible, how to fix it."
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "A WhatsApp API specific error code."
+          },
+          "source": {
+            "$ref": "#/components/schemas/WhatsAppApiErrorSourceProperty"
+          }
+        },
+        "description": "A single error entry for WhatsApp endpoint error responses."
+      },
+      "JsonPatchOp": {
+        "enum": [
+          "replace"
+        ],
+        "type": "string",
+        "description": "The JSON Patch operation to perform.",
+        "x-ms-enum": {
+          "name": "JsonPatchOp",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "replace",
+              "name": "Replace"
+            }
+          ]
+        }
+      },
+      "WhatsAppPhoneNumberPatchPath": {
+        "enum": [
+          "/requestedDisplayName"
+        ],
+        "type": "string",
+        "description": "The JSON Pointer path of the field to modify.",
+        "x-ms-enum": {
+          "name": "WhatsAppPhoneNumberPatchPath",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "/requestedDisplayName",
+              "name": "RequestedDisplayName"
+            }
+          ]
+        }
+      },
+      "WhatsAppBusinessPortfolioPatchPath": {
+        "enum": [
+          "/customerProfileId"
+        ],
+        "type": "string",
+        "description": "The JSON Pointer path of the field to modify.",
+        "x-ms-enum": {
+          "name": "WhatsAppBusinessPortfolioPatchPath",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "/customerProfileId",
+              "name": "CustomerProfileId"
+            }
+          ]
+        }
+      },
+      "WhatsAppPhoneNumberActionAcceptedResponse": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/whatsapp_Link"
+            }
+          },
+          "data": {
+            "$ref": "#/components/schemas/WhatsAppPhoneNumberActionAcceptedResponseData"
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppApiError"
+            }
+          }
+        }
+      },
+      "WhatsAppBusinessPortfolioActionAcceptedResponse": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/whatsapp_Link"
+            }
+          },
+          "data": {
+            "$ref": "#/components/schemas/WhatsAppBusinessPortfolioActionAcceptedResponseData"
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppApiError"
+            }
+          }
+        }
+      },
+      "WhatsAppPhoneNumberDetails": {
+        "required": [
+          "phoneNumber",
+          "phoneNumberId",
+          "wabaId",
+          "businessPortfolioId",
+          "displayNameStatus",
+          "status",
+          "createdDate",
+          "modifiedDate"
+        ],
+        "type": "object",
+        "properties": {
+          "phoneNumber": {
+            "type": "string",
+            "description": "A phone number in E.164 format, including the leading `+`.",
+            "example": "+19191112222"
+          },
+          "phoneNumberId": {
+            "type": "string",
+            "description": "Meta's WhatsApp phone number ID.",
+            "example": "123456789012345"
+          },
+          "wabaId": {
+            "type": "string",
+            "description": "Meta's WhatsApp Business Account (WABA) ID.",
+            "example": "987654321098765"
+          },
+          "wabaName": {
+            "type": "string",
+            "description": "The name of the WhatsApp Business Account (WABA) identified by `wabaId`.",
+            "example": "Acme Rockets"
+          },
+          "businessPortfolioId": {
+            "type": "string",
+            "description": "Meta's business portfolio ID.",
+            "example": "102290000000001"
+          },
+          "businessPortfolioName": {
+            "type": "string",
+            "description": "The name of the business portfolio identified by `businessPortfolioId`.",
+            "example": "Acme Corp"
+          },
+          "customerProfileId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "A customer profile ID.",
+            "example": "8a1b2c3d-4e5f-6789-abcd-ef0123456789"
+          },
+          "requestedDisplayName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The most recently requested WhatsApp display name for a phone number. May\ndiffer from `approvedDisplayName` while the request is under Meta review.\n",
+            "example": "Acme Support"
+          },
+          "approvedDisplayName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The WhatsApp display name currently approved and in use for a phone number.\n",
+            "example": "Acme Support"
+          },
+          "displayNameStatus": {
+            "$ref": "#/components/schemas/WhatsAppDisplayNameStatus"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WhatsAppStatus"
+          },
+          "createdDate": {
+            "type": "string",
+            "description": "When this resource was created.",
+            "format": "date-time",
+            "example": "2026-07-01T12:00:00Z"
+          },
+          "modifiedDate": {
+            "type": "string",
+            "description": "When this resource was last modified.",
+            "format": "date-time",
+            "example": "2026-07-01T12:05:00Z"
+          }
+        },
+        "description": "A WhatsApp phone number."
+      },
+      "WhatsAppPhoneNumberListResponse": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/whatsapp_Link"
+            }
+          },
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppPhoneNumberDetails"
+            }
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppApiError"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/WhatsAppPage"
+          }
+        },
+        "description": "Response payload for listing WhatsApp phone numbers. Contains hypermedia links, a list of phone number objects, an errors array, and pagination information.\n"
+      },
+      "WhatsAppPhoneNumberSingleResponse": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/whatsapp_Link"
+            }
+          },
+          "data": {
+            "$ref": "#/components/schemas/WhatsAppPhoneNumberSingleResponseData"
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppApiError"
+            }
+          }
+        }
+      },
+      "WhatsAppPhoneNumberHistoryEntry": {
+        "required": [
+          "createdDate",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "createdDate": {
+            "type": "string",
+            "description": "When this resource was created.",
+            "format": "date-time",
+            "example": "2026-07-01T12:00:00Z"
+          },
+          "userName": {
+            "type": "string",
+            "description": "The user who caused this history event, or `WEBHOOK` for updates received from Meta. Omitted for entries generated by Bandwidth's systems."
+          },
+          "message": {
+            "type": "string",
+            "description": "A human-readable description of the milestone or failure."
+          }
+        }
+      },
+      "WhatsAppPhoneNumberHistoryResponse": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/whatsapp_Link"
+            }
+          },
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppPhoneNumberHistoryEntry"
+            }
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppApiError"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/WhatsAppPage"
+          }
+        }
+      },
+      "WhatsAppBusinessPortfolio": {
+        "required": [
+          "businessPortfolioId",
+          "name",
+          "createdDate",
+          "modifiedDate"
+        ],
+        "type": "object",
+        "properties": {
+          "businessPortfolioId": {
+            "type": "string",
+            "description": "Meta's business portfolio ID.",
+            "example": "102290000000001"
+          },
+          "name": {
+            "type": "string",
+            "description": "The business portfolio's display name as registered with Meta."
+          },
+          "customerProfileId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "A customer profile ID.",
+            "example": "8a1b2c3d-4e5f-6789-abcd-ef0123456789"
+          },
+          "createdDate": {
+            "type": "string",
+            "description": "When this resource was created.",
+            "format": "date-time",
+            "example": "2026-07-01T12:00:00Z"
+          },
+          "modifiedDate": {
+            "type": "string",
+            "description": "When this resource was last modified.",
+            "format": "date-time",
+            "example": "2026-07-01T12:05:00Z"
+          }
+        },
+        "description": "A WhatsApp business portfolio.\n"
+      },
+      "WhatsAppBusinessPortfolioListResponse": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/whatsapp_Link"
+            }
+          },
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppBusinessPortfolio"
+            }
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppApiError"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/WhatsAppPage"
+          }
+        }
+      },
+      "WhatsAppBusinessPortfolioSingleResponse": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/whatsapp_Link"
+            }
+          },
+          "data": {
+            "$ref": "#/components/schemas/WhatsAppBusinessPortfolioSingleResponseData"
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppApiError"
+            }
+          }
+        }
+      },
+      "WhatsAppWaba": {
+        "required": [
+          "wabaId",
+          "businessPortfolioId",
+          "name",
+          "createdDate",
+          "modifiedDate"
+        ],
+        "type": "object",
+        "properties": {
+          "wabaId": {
+            "type": "string",
+            "description": "Meta's WhatsApp Business Account (WABA) ID.",
+            "example": "987654321098765"
+          },
+          "businessPortfolioId": {
+            "type": "string",
+            "description": "Meta's business portfolio ID.",
+            "example": "102290000000001"
+          },
+          "businessPortfolioName": {
+            "type": "string",
+            "description": "The name of the business portfolio identified by `businessPortfolioId`.",
+            "example": "Acme Corp"
+          },
+          "name": {
+            "type": "string",
+            "description": "The WABA's display name as registered with Meta."
+          },
+          "createdDate": {
+            "type": "string",
+            "description": "When this resource was created.",
+            "format": "date-time",
+            "example": "2026-07-01T12:00:00Z"
+          },
+          "modifiedDate": {
+            "type": "string",
+            "description": "When this resource was last modified.",
+            "format": "date-time",
+            "example": "2026-07-01T12:05:00Z"
+          }
+        },
+        "description": "A WhatsApp Business Account (WABA)."
+      },
+      "WhatsAppWabaListResponse": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/whatsapp_Link"
+            }
+          },
+          "data": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppWaba"
+            }
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppApiError"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/WhatsAppPage"
+          }
+        }
+      },
+      "WhatsAppWabaSingleResponse": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/whatsapp_Link"
+            }
+          },
+          "data": {
+            "$ref": "#/components/schemas/WhatsAppWabaSingleResponseData"
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppApiError"
+            }
+          }
+        }
+      },
+      "WhatsAppPhoneNumberPatchItem": {
+        "required": [
+          "op",
+          "path",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "op": {
+            "$ref": "#/components/schemas/JsonPatchOp"
+          },
+          "path": {
+            "$ref": "#/components/schemas/WhatsAppPhoneNumberPatchPath"
+          },
+          "value": {
+            "type": "string",
+            "description": "The new requested display name."
+          }
+        }
+      },
+      "WhatsAppBusinessPortfolioPatchItem": {
+        "required": [
+          "op",
+          "path",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "op": {
+            "$ref": "#/components/schemas/JsonPatchOp"
+          },
+          "path": {
+            "$ref": "#/components/schemas/WhatsAppBusinessPortfolioPatchPath"
+          },
+          "value": {
+            "type": "string",
+            "description": "The customer profile ID to associate."
+          }
+        }
+      },
+      "WhatsAppPhoneNumberSingleResponseData": {
+        "required": [
+          "phoneNumber",
+          "phoneNumberId",
+          "wabaId",
+          "businessPortfolioId",
+          "displayNameStatus",
+          "status",
+          "createdDate",
+          "modifiedDate"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "phoneNumber": {
+            "type": "string",
+            "description": "A phone number in E.164 format, including the leading `+`.",
+            "example": "+19191112222"
+          },
+          "phoneNumberId": {
+            "type": "string",
+            "description": "Meta's WhatsApp phone number ID.",
+            "example": "123456789012345"
+          },
+          "wabaId": {
+            "type": "string",
+            "description": "Meta's WhatsApp Business Account (WABA) ID.",
+            "example": "987654321098765"
+          },
+          "wabaName": {
+            "type": "string",
+            "description": "The name of the WhatsApp Business Account (WABA) identified by `wabaId`.",
+            "example": "Acme Rockets"
+          },
+          "businessPortfolioId": {
+            "type": "string",
+            "description": "Meta's business portfolio ID.",
+            "example": "102290000000001"
+          },
+          "businessPortfolioName": {
+            "type": "string",
+            "description": "The name of the business portfolio identified by `businessPortfolioId`.",
+            "example": "Acme Corp"
+          },
+          "customerProfileId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "A customer profile ID.",
+            "example": "8a1b2c3d-4e5f-6789-abcd-ef0123456789"
+          },
+          "requestedDisplayName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The most recently requested WhatsApp display name for a phone number. May\ndiffer from `approvedDisplayName` while the request is under Meta review.\n",
+            "example": "Acme Support"
+          },
+          "approvedDisplayName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The WhatsApp display name currently approved and in use for a phone number.\n",
+            "example": "Acme Support"
+          },
+          "displayNameStatus": {
+            "$ref": "#/components/schemas/WhatsAppDisplayNameStatus"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WhatsAppStatus"
+          },
+          "createdDate": {
+            "type": "string",
+            "description": "When this resource was created.",
+            "format": "date-time",
+            "example": "2026-07-01T12:00:00Z"
+          },
+          "modifiedDate": {
+            "type": "string",
+            "description": "When this resource was last modified.",
+            "format": "date-time",
+            "example": "2026-07-01T12:05:00Z"
+          }
+        },
+        "description": "A WhatsApp phone number.",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/WhatsAppPhoneNumberDetails"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "WhatsAppBusinessPortfolioSingleResponseData": {
+        "required": [
+          "businessPortfolioId",
+          "name",
+          "createdDate",
+          "modifiedDate"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "businessPortfolioId": {
+            "type": "string",
+            "description": "Meta's business portfolio ID.",
+            "example": "102290000000001"
+          },
+          "name": {
+            "type": "string",
+            "description": "The business portfolio's display name as registered with Meta."
+          },
+          "customerProfileId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "A customer profile ID.",
+            "example": "8a1b2c3d-4e5f-6789-abcd-ef0123456789"
+          },
+          "createdDate": {
+            "type": "string",
+            "description": "When this resource was created.",
+            "format": "date-time",
+            "example": "2026-07-01T12:00:00Z"
+          },
+          "modifiedDate": {
+            "type": "string",
+            "description": "When this resource was last modified.",
+            "format": "date-time",
+            "example": "2026-07-01T12:05:00Z"
+          }
+        },
+        "description": "A WhatsApp business portfolio.\n",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/WhatsAppBusinessPortfolio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "WhatsAppWabaSingleResponseData": {
+        "required": [
+          "wabaId",
+          "businessPortfolioId",
+          "name",
+          "createdDate",
+          "modifiedDate"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "wabaId": {
+            "type": "string",
+            "description": "Meta's WhatsApp Business Account (WABA) ID.",
+            "example": "987654321098765"
+          },
+          "businessPortfolioId": {
+            "type": "string",
+            "description": "Meta's business portfolio ID.",
+            "example": "102290000000001"
+          },
+          "businessPortfolioName": {
+            "type": "string",
+            "description": "The name of the business portfolio identified by `businessPortfolioId`.",
+            "example": "Acme Corp"
+          },
+          "name": {
+            "type": "string",
+            "description": "The WABA's display name as registered with Meta."
+          },
+          "createdDate": {
+            "type": "string",
+            "description": "When this resource was created.",
+            "format": "date-time",
+            "example": "2026-07-01T12:00:00Z"
+          },
+          "modifiedDate": {
+            "type": "string",
+            "description": "When this resource was last modified.",
+            "format": "date-time",
+            "example": "2026-07-01T12:05:00Z"
+          }
+        },
+        "description": "A WhatsApp Business Account (WABA).",
+        "x-client-original-nullable-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/WhatsAppWaba"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "WhatsAppPhoneNumberActionAcceptedResponseData": {
+        "required": [
+          "phoneNumber"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "phoneNumber": {
+            "type": "string",
+            "description": "A phone number in E.164 format, including the leading `+`.",
+            "example": "+19191112222"
+          }
+        }
+      },
+      "WhatsAppBusinessPortfolioActionAcceptedResponseData": {
+        "required": [
+          "businessPortfolioId"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "businessPortfolioId": {
+            "type": "string",
+            "description": "Meta's business portfolio ID.",
+            "example": "102290000000001"
+          }
+        }
+      },
+      "UpdateWhatsAppPhoneNumberRequestRequestJsonPatchJson": {
+        "maxItems": 1,
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/WhatsAppPhoneNumberPatchItem"
+        },
+        "description": "A JSON Patch document requesting a new WhatsApp display name for a phone number. Only a single `replace` operation on `/requestedDisplayName` is supported.\n"
+      },
+      "UpdateWhatsAppBusinessPortfolioRequestRequestJsonPatchJson": {
+        "maxItems": 1,
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/WhatsAppBusinessPortfolioPatchItem"
+        },
+        "description": "A JSON Patch document associating a customer profile with a business portfolio. Only a single `replace` operation on `/customerProfileId` is supported.\n"
+      },
+      "WhatsAppApiErrorSourceProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "An optional single-entry map indicating where in the request the error originated. Omitted when the error is not tied to a specific request location. The key is one of:\n- `POINTER` - a JSON Pointer (RFC 6901) to the field in the request body that caused the error.\n- `PARAMETER` - the name of a query parameter that caused the error.\n- `PATH` - the name of a path variable that caused the error.\n- `FIELD` - the name of a request body field or subfield that caused the error (for nested, non-unique fields, in `field.subfield` form).\n- `HEADER` - the name of a request header that caused the error.\n- `REFERENCE` - a resource ID or path to the resource that caused the error.\n"
       }
     },
     "responses": {
@@ -173744,6 +176064,332 @@
             }
           }
         }
+      },
+      "whatsAppPhoneNumberActionAcceptedResponse": {
+        "description": "Accepted",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppPhoneNumberActionAcceptedResponse"
+            },
+            "examples": {
+              "updateOrDeregister": {
+                "$ref": "#/components/examples/whatsAppPhoneNumberActionAcceptedResponseExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsAppBusinessPortfolioActionAcceptedResponse": {
+        "description": "Accepted",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppBusinessPortfolioActionAcceptedResponse"
+            },
+            "examples": {
+              "updateCustomerProfileId": {
+                "$ref": "#/components/examples/whatsAppBusinessPortfolioActionAcceptedResponseExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsAppPhoneNumberListResponse": {
+        "description": "A paginated list of WhatsApp phone numbers, wrapped in the standard response envelope with `links`, `data`, `errors`, and `page` sections.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppPhoneNumberListResponse"
+            },
+            "examples": {
+              "listPhoneNumbers": {
+                "$ref": "#/components/examples/listWhatsAppPhoneNumbersExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsAppPhoneNumberGetResponse": {
+        "description": "The current representation of a single WhatsApp phone number, wrapped in the standard response envelope with `links`, `data`, and `errors` sections.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppPhoneNumberSingleResponse"
+            },
+            "examples": {
+              "getPhoneNumber": {
+                "$ref": "#/components/examples/getWhatsAppPhoneNumberExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsAppPhoneNumberHistoryResponse": {
+        "description": "A paginated list of history records for a WhatsApp phone number, wrapped in the standard response envelope with `links`, `data`, `errors`, and `page` sections.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppPhoneNumberHistoryResponse"
+            },
+            "examples": {
+              "history": {
+                "$ref": "#/components/examples/whatsAppPhoneNumberHistoryExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsAppBusinessPortfolioListResponse": {
+        "description": "A paginated list of WhatsApp business portfolios, wrapped in the standard response envelope with `links`, `data`, `errors`, and `page` sections.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppBusinessPortfolioListResponse"
+            },
+            "examples": {
+              "listBusinessPortfolios": {
+                "$ref": "#/components/examples/listWhatsAppBusinessPortfoliosExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsAppBusinessPortfolioGetResponse": {
+        "description": "The current representation of a single WhatsApp business portfolio, wrapped in the standard response envelope with `links`, `data`, and `errors` sections.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppBusinessPortfolioSingleResponse"
+            },
+            "examples": {
+              "getBusinessPortfolio": {
+                "$ref": "#/components/examples/getWhatsAppBusinessPortfolioExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsAppWabaListResponse": {
+        "description": "A paginated list of WhatsApp WABAs, wrapped in the standard response envelope with `links`, `data`, `errors`, and `page` sections.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppWabaListResponse"
+            },
+            "examples": {
+              "listWabas": {
+                "$ref": "#/components/examples/listWhatsAppWabasExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsAppWabaGetResponse": {
+        "description": "The current representation of a single WhatsApp WABA, wrapped in the standard response envelope with `links`, `data`, and `errors` sections.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppWabaSingleResponse"
+            },
+            "examples": {
+              "getWaba": {
+                "$ref": "#/components/examples/getWhatsAppWabaExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsapp_badRequestError": {
+        "description": "Bad Request",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppErrorsResponse"
+            },
+            "examples": {
+              "badRequest": {
+                "$ref": "#/components/examples/whatsapp_badRequestErrorExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsapp_unauthorizedError": {
+        "description": "Unauthorized",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppErrorsResponse"
+            },
+            "examples": {
+              "unauthorized": {
+                "$ref": "#/components/examples/whatsapp_unauthorizedErrorExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsapp_forbiddenError": {
+        "description": "Forbidden",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppErrorsResponse"
+            },
+            "examples": {
+              "forbidden": {
+                "$ref": "#/components/examples/whatsapp_forbiddenErrorExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsapp_notFoundError": {
+        "description": "Not Found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppErrorsResponse"
+            },
+            "examples": {
+              "notFound": {
+                "$ref": "#/components/examples/whatsapp_notFoundErrorExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsapp_methodNotAllowedError": {
+        "description": "Method Not Allowed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppErrorsResponse"
+            },
+            "examples": {
+              "methodNotAllowed": {
+                "$ref": "#/components/examples/whatsapp_methodNotAllowedErrorExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsapp_notAcceptableError": {
+        "description": "Not Acceptable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppErrorsResponse"
+            },
+            "examples": {
+              "notAcceptable": {
+                "$ref": "#/components/examples/whatsapp_notAcceptableErrorExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsAppDisplayNameConflictError": {
+        "description": "Conflict",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppErrorsResponse"
+            },
+            "examples": {
+              "blockedStatus": {
+                "$ref": "#/components/examples/whatsapp_conflictErrorExample"
+              },
+              "displayNamePendingReview": {
+                "$ref": "#/components/examples/displayNamePendingReviewConflictExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsAppDeregisterConflictError": {
+        "description": "Conflict",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppErrorsResponse"
+            },
+            "examples": {
+              "processing": {
+                "$ref": "#/components/examples/deregisterProcessingConflictExample"
+              },
+              "alreadyDeregistered": {
+                "$ref": "#/components/examples/deregisterAlreadyDeregisteredConflictExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsAppBusinessPortfolioConflictError": {
+        "description": "Conflict",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppErrorsResponse"
+            },
+            "examples": {
+              "customerProfileAlreadyAssociated": {
+                "$ref": "#/components/examples/businessPortfolioCustomerProfileConflictExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsapp_tooManyRequestsError": {
+        "description": "Too Many Requests",
+        "headers": {
+          "X-Rate-Limit-Limit": {
+            "description": "The rate limit ceiling.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          "X-Rate-Limit-Remaining": {
+            "description": "The number of requests left for this time window.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          "X-Rate-Limit-Retry-After-Seconds": {
+            "description": "The number of seconds to wait before retrying.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppErrorsResponse"
+            },
+            "examples": {
+              "tooManyRequests": {
+                "$ref": "#/components/examples/whatsapp_tooManyRequestsErrorExample"
+              }
+            }
+          }
+        }
+      },
+      "whatsapp_internalServerError": {
+        "description": "Internal Server Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WhatsAppErrorsResponse"
+            },
+            "examples": {
+              "internalServerError": {
+                "$ref": "#/components/examples/whatsapp_internalServerErrorExample"
+              }
+            }
+          }
+        }
       }
     },
     "parameters": {
@@ -181224,6 +183870,285 @@
           "type": "string"
         },
         "example": "hangup"
+      },
+      "whatsapp_accountIdPathParam": {
+        "name": "accountId",
+        "in": "path",
+        "description": "Your Bandwidth account ID (also known as the SAN).",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "description": "Your Bandwidth account ID (also known as the SAN).",
+          "example": "99008877"
+        }
+      },
+      "whatsapp_phoneNumberPathParam": {
+        "name": "phoneNumber",
+        "in": "path",
+        "description": "The phone number in E.164 format, including the leading `+`.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "description": "A phone number in E.164 format, including the leading `+`.",
+          "example": "+19191112222"
+        }
+      },
+      "businessPortfolioIdPathParam": {
+        "name": "businessPortfolioId",
+        "in": "path",
+        "description": "Meta's business portfolio ID.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "description": "Meta's business portfolio ID.",
+          "example": "102290000000001"
+        }
+      },
+      "wabaIdPathParam": {
+        "name": "wabaId",
+        "in": "path",
+        "description": "Meta's WhatsApp Business Account (WABA) ID.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "description": "Meta's WhatsApp Business Account (WABA) ID.",
+          "example": "987654321098765"
+        }
+      },
+      "approvedDisplayNameQueryParam": {
+        "name": "approvedDisplayName",
+        "in": "query",
+        "description": "Filter and sort the results by `approvedDisplayName` (case insensitive).\nDefaults to sorting by `approvedDisplayName` in ascending order\n(`sort=ASC`).\n",
+        "style": "deepObject",
+        "explode": true,
+        "schema": {
+          "examples": [
+            {
+              "contains": "Support"
+            }
+          ],
+          "title": "Approved Display Name Query Parameter",
+          "properties": {
+            "eq": {
+              "type": "string"
+            },
+            "contains": {
+              "type": "string"
+            },
+            "sort": {
+              "$ref": "#/components/schemas/whatsapp_SortDirection"
+            }
+          },
+          "description": "Schema for string query parameter equals, contains, and sort"
+        }
+      },
+      "whatsapp_statusQueryParam": {
+        "name": "status",
+        "in": "query",
+        "description": "Filter the results to phone numbers in a specific WhatsApp status.",
+        "style": "deepObject",
+        "explode": true,
+        "schema": {
+          "examples": [
+            {
+              "eq": "REGISTERED"
+            }
+          ],
+          "title": "Status Query Parameter",
+          "properties": {
+            "eq": {
+              "$ref": "#/components/schemas/WhatsAppStatus"
+            }
+          },
+          "description": "Schema for string query parameter equals"
+        }
+      },
+      "wabaIdQueryParam": {
+        "name": "wabaId",
+        "in": "query",
+        "description": "Filter the results to phone numbers belonging to this WABA.",
+        "style": "deepObject",
+        "explode": true,
+        "schema": {
+          "examples": [
+            {
+              "eq": "987654321098765"
+            }
+          ],
+          "title": "WABA ID Query Parameter",
+          "properties": {
+            "eq": {
+              "type": "string"
+            },
+            "contains": {
+              "type": "string"
+            }
+          },
+          "description": "Schema for string query parameter equals and contains"
+        }
+      },
+      "businessPortfolioIdQueryParam": {
+        "name": "businessPortfolioId",
+        "in": "query",
+        "description": "Filter the results to this business portfolio.",
+        "style": "deepObject",
+        "explode": true,
+        "schema": {
+          "examples": [
+            {
+              "eq": "102290000000001"
+            }
+          ],
+          "title": "Business Portfolio ID Query Parameter",
+          "properties": {
+            "eq": {
+              "type": "string"
+            },
+            "contains": {
+              "type": "string"
+            }
+          },
+          "description": "Schema for string query parameter equals and contains"
+        }
+      },
+      "whatsapp_customerProfileIdQueryParam": {
+        "name": "customerProfileId",
+        "in": "query",
+        "description": "Filter the results to phone numbers associated with this customer profile ID.\n",
+        "style": "deepObject",
+        "explode": true,
+        "schema": {
+          "examples": [
+            {
+              "contains": "8a1b2c3d-4e5f-6789-abcd-ef0123456789"
+            }
+          ],
+          "title": "Customer Profile ID Query Parameter",
+          "properties": {
+            "eq": {
+              "type": "string"
+            },
+            "contains": {
+              "type": "string"
+            }
+          },
+          "description": "Schema for string query parameter equals and contains"
+        }
+      },
+      "whatsapp_nameQueryParam": {
+        "name": "name",
+        "in": "query",
+        "description": "Filter and sort the results by `name` (case insensitive).",
+        "style": "deepObject",
+        "explode": true,
+        "schema": {
+          "examples": [
+            {
+              "contains": "Acme"
+            }
+          ],
+          "title": "Name Query Parameter",
+          "properties": {
+            "eq": {
+              "type": "string"
+            },
+            "contains": {
+              "type": "string"
+            },
+            "sort": {
+              "$ref": "#/components/schemas/whatsapp_SortDirection"
+            }
+          },
+          "description": "Schema for string query parameter equals, contains, and sort"
+        }
+      },
+      "createdDateQueryParam": {
+        "name": "createdDate",
+        "in": "query",
+        "description": "Filter and sort the results by `createdDate`. Defaults to sorting by most\nrecently created first (`sort=DESC`).\n",
+        "style": "deepObject",
+        "explode": true,
+        "schema": {
+          "examples": [
+            {
+              "gte": "2026-01-01T00:00:00Z"
+            }
+          ],
+          "title": "Created Date Query Parameter",
+          "properties": {
+            "eq": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "gte": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "lte": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "sort": {
+              "$ref": "#/components/schemas/whatsapp_SortDirection"
+            }
+          },
+          "description": "Schema for date-time query parameter equals, gte, lte, and sort"
+        }
+      },
+      "modifiedDateQueryParam": {
+        "name": "modifiedDate",
+        "in": "query",
+        "description": "Filter and sort the results by `modifiedDate`. Defaults to sorting by most\nrecently modified first (`sort=DESC`).\n",
+        "style": "deepObject",
+        "explode": true,
+        "schema": {
+          "examples": [
+            {
+              "sort": "DESC"
+            }
+          ],
+          "title": "Modified Date Query Parameter",
+          "properties": {
+            "eq": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "gte": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "lte": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "sort": {
+              "$ref": "#/components/schemas/whatsapp_SortDirection"
+            }
+          },
+          "description": "Schema for date-time query parameter equals, gte, lte, and sort"
+        }
+      },
+      "whatsapp_limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "Max number of records returned. Defaults to 50; the maximum is 250.",
+        "schema": {
+          "maximum": 250,
+          "minimum": 0,
+          "type": "integer",
+          "default": 50,
+          "example": 25
+        }
+      },
+      "whatsapp_offset": {
+        "name": "offset",
+        "in": "query",
+        "description": "Position in the dataset of a particular record to start the response.",
+        "schema": {
+          "minimum": 0,
+          "type": "integer",
+          "example": 0
+        }
       }
     },
     "examples": {
@@ -194370,6 +197295,7 @@
           "data": {
             "accountId": "123123123",
             "addressId": "1234abcd56ef",
+            "physicalAddressId": "9876fedc54ba",
             "billingType": "STANDARD_SMS",
             "callToActionSample": "Visit our website at www.example.com",
             "callToActionType": [
@@ -194427,6 +197353,7 @@
             "legalEntityType": "CORPORATION",
             "organizationName": "Bandwidth Inc.",
             "registrationCountryCodeA3": "USA",
+            "registrationStateCode": "NC",
             "stockMarketSymbol": "BAND",
             "federalTaxId": "123456789",
             "dunsNumber": "12-345-6789",
@@ -194479,6 +197406,7 @@
           "data": {
             "accountId": "123123123",
             "addressId": "1234abcd56ef",
+            "physicalAddressId": "9876fedc54ba",
             "billingType": "STANDARD_SMS",
             "callToActionSample": "Visit our website at www.example.com",
             "callToActionType": [
@@ -194536,6 +197464,7 @@
             "legalEntityType": "CORPORATION",
             "organizationName": "Bandwidth Inc.",
             "registrationCountryCodeA3": "USA",
+            "registrationStateCode": "NC",
             "stockMarketSymbol": "BAND",
             "federalTaxId": "123456789",
             "dunsNumber": "12-345-6789",
@@ -194659,7 +197588,13 @@
             {
               "accountId": "123123123",
               "addressId": "1234abcd56ef",
+              "physicalAddressId": "9876fedc54ba",
               "billingType": "STANDARD_SMS",
+              "brandType": "STANDARD",
+              "legalEntityType": "CORPORATION",
+              "organizationName": "Bandwidth Inc.",
+              "registrationCountryCodeA3": "USA",
+              "federalTaxId": "123456789",
               "callToActionSample": "Visit our website at www.example.com",
               "callToActionType": [
                 "WEB",
@@ -194718,6 +197653,7 @@
             {
               "accountId": "123123123",
               "addressId": "1234abcd56ef",
+              "physicalAddressId": "9876fedc54ba",
               "billingType": "STANDARD_SMS",
               "callToActionSample": "Visit our website at www.example.com",
               "callToActionType": [
@@ -194777,6 +197713,7 @@
               "legalEntityType": "CORPORATION",
               "organizationName": "Bandwidth Inc.",
               "registrationCountryCodeA3": "USA",
+              "registrationStateCode": "NC",
               "stockMarketSymbol": "BAND",
               "federalTaxId": "123456789",
               "dunsNumber": "12-345-6789",
@@ -194877,6 +197814,7 @@
           "data": {
             "accountId": "123123123",
             "addressId": "1234abcd56ef",
+            "physicalAddressId": "9876fedc54ba",
             "billingType": "STANDARD_SMS",
             "callToActionSample": "Visit our website at www.example.com",
             "callToActionType": [
@@ -194977,6 +197915,7 @@
             "legalEntityType": "CORPORATION",
             "organizationName": "Bandwidth Inc.",
             "registrationCountryCodeA3": "USA",
+            "registrationStateCode": "NC",
             "stockMarketSymbol": "BAND",
             "federalTaxId": "123456789",
             "dunsNumber": "12-345-6789",
@@ -195015,6 +197954,7 @@
             {
               "accountId": "123123123",
               "addressId": "1234abcd56ef",
+              "physicalAddressId": "9876fedc54ba",
               "billingType": "STANDARD_SMS",
               "callToActionSample": "Visit our website at www.example.com",
               "callToActionType": [
@@ -195080,6 +198020,7 @@
               "legalEntityType": "CORPORATION",
               "organizationName": "Bandwidth Inc.",
               "registrationCountryCodeA3": "USA",
+              "registrationStateCode": "NC",
               "stockMarketSymbol": "BAND",
               "federalTaxId": "123456789",
               "dunsNumber": "12-345-6789",
@@ -195090,6 +198031,7 @@
             {
               "accountId": "123123123",
               "addressId": "1234abcd56ef",
+              "physicalAddressId": "9876fedc54ba",
               "billingType": "STANDARD_SMS",
               "callToActionSample": "Visit our website at www.example.com",
               "callToActionType": [
@@ -195168,6 +198110,7 @@
               "legalEntityType": "CORPORATION",
               "organizationName": "Bandwidth Inc.",
               "registrationCountryCodeA3": "USA",
+              "registrationStateCode": "NC",
               "stockMarketSymbol": "BAND",
               "federalTaxId": "123456789",
               "dunsNumber": "12-345-6789",
@@ -195454,6 +198397,7 @@
           "data": {
             "accountId": "123123123",
             "addressId": "1234abcd56ef",
+            "physicalAddressId": "9876fedc54ba",
             "billingType": "STANDARD_SMS",
             "callToActionSample": "Visit our website at www.example.com",
             "callToActionType": [
@@ -195511,6 +198455,7 @@
             "legalEntityType": "CORPORATION",
             "organizationName": "Bandwidth Inc.",
             "registrationCountryCodeA3": "USA",
+            "registrationStateCode": "NC",
             "stockMarketSymbol": "BAND",
             "federalTaxId": "123456789",
             "dunsNumber": "12-345-6789",
@@ -199883,6 +202828,455 @@
           "type": "validation",
           "description": "Invalid answerUrl: only http and https are allowed."
         }
+      },
+      "updateWhatsAppPhoneNumberRequestExample": {
+        "summary": "Request a new display name for a phone number",
+        "value": [
+          {
+            "op": "replace",
+            "path": "/requestedDisplayName",
+            "value": "Acme Check-in"
+          }
+        ]
+      },
+      "updateWhatsAppBusinessPortfolioRequestExample": {
+        "summary": "Associate a customer profile with a business portfolio",
+        "value": [
+          {
+            "op": "replace",
+            "path": "/customerProfileId",
+            "value": "8a1b2c3d-4e5f-6789-abcd-ef0123456789"
+          }
+        ]
+      },
+      "whatsAppPhoneNumberActionAcceptedResponseExample": {
+        "summary": "Update or deregister accepted",
+        "value": {
+          "data": {
+            "phoneNumber": "+19191112222"
+          },
+          "links": [
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/phone-numbers/+19191112222",
+              "rel": "SELF",
+              "method": "GET"
+            }
+          ],
+          "errors": [ ]
+        }
+      },
+      "whatsAppBusinessPortfolioActionAcceptedResponseExample": {
+        "summary": "Customer profile association accepted",
+        "value": {
+          "data": {
+            "businessPortfolioId": "102290000000001"
+          },
+          "links": [
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/business-portfolios/102290000000001",
+              "rel": "SELF",
+              "method": "GET"
+            }
+          ],
+          "errors": [ ]
+        }
+      },
+      "listWhatsAppPhoneNumbersExample": {
+        "summary": "List of an account's WhatsApp phone numbers",
+        "value": {
+          "data": [
+            {
+              "phoneNumber": "+19191112222",
+              "phoneNumberId": "123456789012345",
+              "wabaId": "987654321098765",
+              "wabaName": "Acme Rockets",
+              "businessPortfolioId": "102290000000001",
+              "businessPortfolioName": "Acme Corp",
+              "customerProfileId": "8a1b2c3d-4e5f-6789-abcd-ef0123456789",
+              "requestedDisplayName": "Acme Support",
+              "approvedDisplayName": "Acme Support",
+              "displayNameStatus": "APPROVED",
+              "status": "REGISTERED",
+              "createdDate": "2026-07-01T12:00:00Z",
+              "modifiedDate": "2026-07-01T12:05:00Z"
+            }
+          ],
+          "links": [
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/phone-numbers?limit=25",
+              "rel": "SELF",
+              "method": "GET"
+            },
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/phone-numbers?limit=25",
+              "rel": "FIRST",
+              "method": "GET"
+            },
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/phone-numbers?limit=25",
+              "rel": "LAST",
+              "method": "GET"
+            }
+          ],
+          "errors": [ ],
+          "page": {
+            "pageNumber": 0,
+            "pageSize": 25,
+            "totalElements": 1,
+            "totalPages": 1
+          }
+        }
+      },
+      "getWhatsAppPhoneNumberExample": {
+        "summary": "A single WhatsApp phone number",
+        "value": {
+          "data": {
+            "phoneNumber": "+19191112222",
+            "phoneNumberId": "123456789012345",
+            "wabaId": "987654321098765",
+            "wabaName": "Acme Rockets",
+            "businessPortfolioId": "102290000000001",
+            "businessPortfolioName": "Acme Corp",
+            "customerProfileId": "8a1b2c3d-4e5f-6789-abcd-ef0123456789",
+            "requestedDisplayName": "Acme Support",
+            "approvedDisplayName": "Acme Support",
+            "displayNameStatus": "APPROVED",
+            "status": "REGISTERED",
+            "createdDate": "2026-07-01T12:00:00Z",
+            "modifiedDate": "2026-07-01T12:05:00Z"
+          },
+          "links": [
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/phone-numbers/+19191112222",
+              "rel": "SELF",
+              "method": "GET"
+            }
+          ],
+          "errors": [ ]
+        }
+      },
+      "whatsAppPhoneNumberHistoryExample": {
+        "summary": "Phone number provisioning history",
+        "value": {
+          "data": [
+            {
+              "createdDate": "2026-07-02T09:31:00Z",
+              "userName": "WEBHOOK",
+              "message": "Display name \"Acme Support\" was approved by Meta, the phone number will be re-registered so the name takes effect"
+            },
+            {
+              "createdDate": "2026-07-01T14:20:00Z",
+              "userName": "jdoe",
+              "message": "Display name change to \"Acme Support\" was requested and submitted to Meta for review"
+            },
+            {
+              "createdDate": "2026-07-01T12:05:00Z",
+              "userName": "jdoe",
+              "message": "Phone number registered successfully"
+            }
+          ],
+          "links": [
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/phone-numbers/+19191112222/history?limit=25",
+              "rel": "SELF",
+              "method": "GET"
+            },
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/phone-numbers/+19191112222/history?limit=25",
+              "rel": "FIRST",
+              "method": "GET"
+            },
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/phone-numbers/+19191112222/history?limit=25",
+              "rel": "LAST",
+              "method": "GET"
+            }
+          ],
+          "errors": [ ],
+          "page": {
+            "pageNumber": 0,
+            "pageSize": 25,
+            "totalElements": 3,
+            "totalPages": 1
+          }
+        }
+      },
+      "listWhatsAppBusinessPortfoliosExample": {
+        "summary": "List of an account's business portfolios",
+        "value": {
+          "data": [
+            {
+              "businessPortfolioId": "102290000000001",
+              "name": "Acme Corp",
+              "customerProfileId": "8a1b2c3d-4e5f-6789-abcd-ef0123456789",
+              "createdDate": "2026-07-01T12:00:00Z",
+              "modifiedDate": "2026-07-01T12:00:00Z"
+            }
+          ],
+          "links": [
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/business-portfolios?limit=25",
+              "rel": "SELF",
+              "method": "GET"
+            },
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/business-portfolios?limit=25",
+              "rel": "FIRST",
+              "method": "GET"
+            },
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/business-portfolios?limit=25",
+              "rel": "LAST",
+              "method": "GET"
+            }
+          ],
+          "errors": [ ],
+          "page": {
+            "pageNumber": 0,
+            "pageSize": 25,
+            "totalElements": 1,
+            "totalPages": 1
+          }
+        }
+      },
+      "getWhatsAppBusinessPortfolioExample": {
+        "summary": "A single business portfolio",
+        "value": {
+          "data": {
+            "businessPortfolioId": "102290000000001",
+            "name": "Acme Corp",
+            "customerProfileId": "8a1b2c3d-4e5f-6789-abcd-ef0123456789",
+            "createdDate": "2026-07-01T12:00:00Z",
+            "modifiedDate": "2026-07-01T12:00:00Z"
+          },
+          "links": [
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/business-portfolios/102290000000001",
+              "rel": "SELF",
+              "method": "GET"
+            }
+          ],
+          "errors": [ ]
+        }
+      },
+      "listWhatsAppWabasExample": {
+        "summary": "List of an account's WABAs",
+        "value": {
+          "data": [
+            {
+              "wabaId": "987654321098765",
+              "businessPortfolioId": "102290000000001",
+              "businessPortfolioName": "Acme Corp",
+              "name": "Acme Rockets",
+              "createdDate": "2026-07-01T12:00:00Z",
+              "modifiedDate": "2026-07-01T12:00:00Z"
+            }
+          ],
+          "links": [
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/wabas?limit=25",
+              "rel": "SELF",
+              "method": "GET"
+            },
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/wabas?limit=25",
+              "rel": "FIRST",
+              "method": "GET"
+            },
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/wabas?limit=25",
+              "rel": "LAST",
+              "method": "GET"
+            }
+          ],
+          "errors": [ ],
+          "page": {
+            "pageNumber": 0,
+            "pageSize": 25,
+            "totalElements": 1,
+            "totalPages": 1
+          }
+        }
+      },
+      "getWhatsAppWabaExample": {
+        "summary": "A single WABA",
+        "value": {
+          "data": {
+            "wabaId": "987654321098765",
+            "businessPortfolioId": "102290000000001",
+            "businessPortfolioName": "Acme Corp",
+            "name": "Acme Rockets",
+            "createdDate": "2026-07-01T12:00:00Z",
+            "modifiedDate": "2026-07-01T12:00:00Z"
+          },
+          "links": [
+            {
+              "href": "/api/v2/accounts/99008877/whatsapp/wabas/987654321098765",
+              "rel": "SELF",
+              "method": "GET"
+            }
+          ],
+          "errors": [ ]
+        }
+      },
+      "whatsapp_badRequestErrorExample": {
+        "summary": "Bad request",
+        "value": {
+          "errors": [
+            {
+              "type": "bad request",
+              "description": "is an invalid type or format: 'not-a-valid-value'",
+              "source": {
+                "POINTER": "/requestedDisplayName"
+              }
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "whatsapp_unauthorizedErrorExample": {
+        "summary": "Unauthorized",
+        "value": {
+          "errors": [
+            {
+              "type": "unauthorized",
+              "description": "client is providing incorrect or invalid credentials"
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "whatsapp_forbiddenErrorExample": {
+        "summary": "Forbidden",
+        "value": {
+          "errors": [
+            {
+              "type": "forbidden",
+              "description": "client does not have access rights to the content"
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "whatsapp_notFoundErrorExample": {
+        "summary": "Not found",
+        "value": {
+          "errors": [
+            {
+              "type": "not found",
+              "description": "Phone number +19191112222 not found"
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "whatsapp_methodNotAllowedErrorExample": {
+        "summary": "Method not allowed",
+        "value": {
+          "errors": [
+            {
+              "type": "method not allowed",
+              "description": "Request method 'PUT' is not supported"
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "whatsapp_notAcceptableErrorExample": {
+        "summary": "Not acceptable",
+        "value": {
+          "errors": [
+            {
+              "type": "not acceptable",
+              "description": "only application/json responses are supported"
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "whatsapp_conflictErrorExample": {
+        "summary": "Conflict",
+        "value": {
+          "errors": [
+            {
+              "type": "conflict",
+              "description": "Phone number is in PROCESSING state and its display name cannot be updated."
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "displayNamePendingReviewConflictExample": {
+        "summary": "Display name change already pending review",
+        "value": {
+          "errors": [
+            {
+              "type": "conflict",
+              "description": "A display name change is already pending review."
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "deregisterProcessingConflictExample": {
+        "summary": "Currently processing",
+        "value": {
+          "errors": [
+            {
+              "type": "conflict",
+              "description": "Phone number is currently being processed."
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "deregisterAlreadyDeregisteredConflictExample": {
+        "summary": "Already deregistered",
+        "value": {
+          "errors": [
+            {
+              "type": "conflict",
+              "description": "Phone number is already deregistered."
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "businessPortfolioCustomerProfileConflictExample": {
+        "summary": "Customer profile already associated",
+        "value": {
+          "errors": [
+            {
+              "type": "conflict",
+              "description": "Customer profile is already associated with another business portfolio."
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "whatsapp_tooManyRequestsErrorExample": {
+        "summary": "Too many requests",
+        "value": {
+          "errors": [
+            {
+              "type": "too many requests",
+              "description": "Rate limit exceeded. Retry after the time indicated in the X-Rate-Limit-Retry-After-Seconds header."
+            }
+          ],
+          "links": [ ]
+        }
+      },
+      "whatsapp_internalServerErrorExample": {
+        "summary": "Internal server error",
+        "value": {
+          "errors": [
+            {
+              "type": "internal server error",
+              "description": "the server has encountered an internal error"
+            }
+          ],
+          "links": [ ]
+        }
       }
     },
     "requestBodies": {
@@ -203903,6 +207297,36 @@
           }
         },
         "required": true
+      },
+      "updateWhatsAppPhoneNumberRequest": {
+        "content": {
+          "application/json-patch+json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateWhatsAppPhoneNumberRequestRequestJsonPatchJson"
+            },
+            "examples": {
+              "updateDisplayName": {
+                "$ref": "#/components/examples/updateWhatsAppPhoneNumberRequestExample"
+              }
+            }
+          }
+        },
+        "required": true
+      },
+      "updateWhatsAppBusinessPortfolioRequest": {
+        "content": {
+          "application/json-patch+json": {
+            "schema": {
+              "$ref": "#/components/schemas/UpdateWhatsAppBusinessPortfolioRequestRequestJsonPatchJson"
+            },
+            "examples": {
+              "updateCustomerProfileId": {
+                "$ref": "#/components/examples/updateWhatsAppBusinessPortfolioRequestExample"
+              }
+            }
+          }
+        },
+        "required": true
       }
     },
     "securitySchemes": {
@@ -204345,6 +207769,16 @@
         "flows": {
           "clientCredentials": {
             "tokenUrl": "https://api.bandwidth.com/api/v1/oauth2/token",
+            "scopes": { }
+          }
+        }
+      },
+      "whatsapp_OAuth2": {
+        "type": "oauth2",
+        "description": "OAuth 2.0 client credentials flow for Bandwidth APIs.\n\nTo use it, obtain an access token from the token URL using `grant_type=client_credentials` and include it as a Bearer token in the `Authorization` header.\n\nExample:\n\n`Authorization: Bearer <ACCESS_TOKEN>`",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://api.bandwidth.com/oauth2/token",
             "scopes": { }
           }
         }
@@ -205102,6 +208536,18 @@
     },
     {
       "name": "Transcriptions"
+    },
+    {
+      "name": "WhatsApp Phone Numbers",
+      "description": "APIs to manage an account's WhatsApp phone numbers.\n"
+    },
+    {
+      "name": "WhatsApp Business Portfolios",
+      "description": "APIs to view and manage an account's WhatsApp business portfolios.\n"
+    },
+    {
+      "name": "WhatsApp WABAs",
+      "description": "APIs to view an account's WhatsApp Business Accounts (WABAs).\n"
     }
   ],
   "x-merged-document-metadata": [
@@ -215918,6 +219364,9 @@
                 "description": "ISO 3166-1 alpha-3 country code where the applying organization is legally registered.",
                 "example": "USA"
               },
+              "registrationStateCode": {
+                "$ref": "#/components/schemas/RegistrationStateCode"
+              },
               "stockMarketSymbol": {
                 "$ref": "#/components/schemas/StockMarketSymbol"
               },
@@ -216495,6 +219944,9 @@
                 "description": "Address Id",
                 "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
               },
+              "physicalAddressId": {
+                "$ref": "#/components/schemas/PhysicalAddressId"
+              },
               "campaignId": {
                 "maxLength": 30,
                 "type": "string",
@@ -216583,6 +220035,9 @@
                 "description": "Address Id",
                 "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
               },
+              "physicalAddressId": {
+                "$ref": "#/components/schemas/PhysicalAddressId"
+              },
               "campaignId": {
                 "maxLength": 30,
                 "type": "string",
@@ -216658,6 +220113,9 @@
                 "description": "Address Id",
                 "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
               },
+              "physicalAddressId": {
+                "$ref": "#/components/schemas/PhysicalAddressId"
+              },
               "countryCodeA3": {
                 "title": "Country Code",
                 "type": "string",
@@ -216703,6 +220161,9 @@
                 "type": "string",
                 "description": "Address Id",
                 "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
+              },
+              "physicalAddressId": {
+                "$ref": "#/components/schemas/PhysicalAddressId"
               },
               "campaignId": {
                 "maxLength": 30,
@@ -216818,6 +220279,9 @@
                 "description": "Address Id",
                 "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
               },
+              "physicalAddressId": {
+                "$ref": "#/components/schemas/PhysicalAddressId"
+              },
               "campaignId": {
                 "maxLength": 30,
                 "type": "string",
@@ -216923,6 +220387,9 @@
                 "description": "Address Id",
                 "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
               },
+              "physicalAddressId": {
+                "$ref": "#/components/schemas/PhysicalAddressId"
+              },
               "campaignId": {
                 "maxLength": 30,
                 "type": "string",
@@ -217008,6 +220475,9 @@
                 "type": "string",
                 "description": "Address Id",
                 "example": "daa9dd0f-de97-4103-8530-b31bf4be8fc0"
+              },
+              "physicalAddressId": {
+                "$ref": "#/components/schemas/PhysicalAddressId"
               },
               "customerProfileId": {
                 "maxLength": 36,
@@ -221788,6 +225258,104 @@
               "x-custom-header": "customer-value",
               "x-session-id": "sess-12345"
             }
+          }
+        }
+      }
+    },
+    {
+      "prefix": "whatsapp",
+      "metadata": {
+        "x-client-unused-schemas": {
+          "AccountId": {
+            "type": "string",
+            "description": "Your Bandwidth account ID (also known as the SAN).",
+            "example": "99008877"
+          },
+          "CustomerProfileId": {
+            "type": "string",
+            "description": "A customer profile ID.",
+            "example": "8a1b2c3d-4e5f-6789-abcd-ef0123456789"
+          },
+          "CreatedDate": {
+            "type": "string",
+            "description": "When this resource was created.",
+            "format": "date-time",
+            "example": "2026-07-01T12:00:00Z"
+          },
+          "ModifiedDate": {
+            "type": "string",
+            "description": "When this resource was last modified.",
+            "format": "date-time",
+            "example": "2026-07-01T12:05:00Z"
+          },
+          "WhatsAppPhoneNumberId": {
+            "type": "string",
+            "description": "Meta's WhatsApp phone number ID.",
+            "example": "123456789012345"
+          },
+          "WhatsAppBusinessPortfolioId": {
+            "type": "string",
+            "description": "Meta's business portfolio ID.",
+            "example": "102290000000001"
+          },
+          "WabaName": {
+            "type": "string",
+            "description": "The name of the WhatsApp Business Account (WABA) identified by `wabaId`.",
+            "example": "Acme Rockets"
+          },
+          "BusinessPortfolioName": {
+            "type": "string",
+            "description": "The name of the business portfolio identified by `businessPortfolioId`.",
+            "example": "Acme Corp"
+          },
+          "WhatsAppWabaId": {
+            "type": "string",
+            "description": "Meta's WhatsApp Business Account (WABA) ID.",
+            "example": "987654321098765"
+          },
+          "WhatsAppPhoneNumber": {
+            "type": "string",
+            "description": "A phone number in E.164 format, including the leading `+`.",
+            "example": "+19191112222"
+          },
+          "RequestedDisplayName": {
+            "type": "string",
+            "description": "The most recently requested WhatsApp display name for a phone number. May\ndiffer from `approvedDisplayName` while the request is under Meta review.\n",
+            "example": "Acme Support"
+          },
+          "ApprovedDisplayName": {
+            "type": "string",
+            "description": "The WhatsApp display name currently approved and in use for a phone number.\n",
+            "example": "Acme Support"
+          },
+          "WhatsAppPhoneNumberPatch": {
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppPhoneNumberPatchItem"
+            },
+            "description": "A JSON Patch document requesting a new WhatsApp display name for a phone number. Only a single `replace` operation on `/requestedDisplayName` is supported.\n"
+          },
+          "WhatsAppBusinessPortfolioPatch": {
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WhatsAppBusinessPortfolioPatchItem"
+            },
+            "description": "A JSON Patch document associating a customer profile with a business portfolio. Only a single `replace` operation on `/customerProfileId` is supported.\n"
+          },
+          "WhatsAppApiErrorSource": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "An optional single-entry map indicating where in the request the error originated. Omitted when the error is not tied to a specific request location. The key is one of:\n- `POINTER` - a JSON Pointer (RFC 6901) to the field in the request body that caused the error.\n- `PARAMETER` - the name of a query parameter that caused the error.\n- `PATH` - the name of a path variable that caused the error.\n- `FIELD` - the name of a request body field or subfield that caused the error (for nested, non-unique fields, in `field.subfield` form).\n- `HEADER` - the name of a request header that caused the error.\n- `REFERENCE` - a resource ID or path to the resource that caused the error.\n"
+          },
+          "ExamplePayload": {
+            "type": "object",
+            "description": "Placeholder schema for path example refs"
           }
         }
       }
