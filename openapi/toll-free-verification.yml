@@ -3775,7 +3775,7 @@ components:
       type: string
       description: Example of message content.
       minLength: 0
-      maxLength: 500
+      maxLength: 1000
       nullable: false
       example: Production message content
     webhookSubscriptionsListBody:

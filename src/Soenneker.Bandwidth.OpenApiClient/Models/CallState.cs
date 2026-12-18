@@ -45,6 +45,8 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             else if (parseNode.GetChildNode("lastUpdate") is { } nullNodeLastUpdate && nullNodeLastUpdate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastUpdate = null;
             if (parseNode.GetChildNode("parentCallId") is null) { _explicitNullValueParentCallId = default!; _explicitNullProperties?.Remove("parentCallId"); }
             else if (parseNode.GetChildNode("parentCallId") is { } nullNodeParentCallId && nullNodeParentCallId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ParentCallId = null;
+            if (parseNode.GetChildNode("requestedAttestationLevel") is null) { _explicitNullValueRequestedAttestationLevel = default!; _explicitNullProperties?.Remove("requestedAttestationLevel"); }
+            else if (parseNode.GetChildNode("requestedAttestationLevel") is { } nullNodeRequestedAttestationLevel && nullNodeRequestedAttestationLevel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequestedAttestationLevel = null;
             if (parseNode.GetChildNode("startTime") is null) { _explicitNullValueStartTime = default!; _explicitNullProperties?.Remove("startTime"); }
             else if (parseNode.GetChildNode("startTime") is { } nullNodeStartTime && nullNodeStartTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartTime = null;
             if (parseNode.GetChildNode("state") is null) { _explicitNullValueState = default!; _explicitNullProperties?.Remove("state"); }
@@ -139,7 +141,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         public string From { get => _explicitNullValueFrom; set { _explicitNullValueFrom = value; AdditionalData?.Remove("from"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("from"); else _explicitNullProperties?.Remove("from"); } }
         private string _explicitNullValueFrom = default!;
 #endif
-        /// <summary>The value of the `Identity` header from the inbound inviterequest. Only present for inbound calls and if the account is configuredto forward this header.</summary>
+        /// <summary>The `Identity` header value associated with the call.For inbound calls, this is the value of the `Identity` header from the inbound inviterequest, present only if the account is configured to forward this header.For outbound calls, this is the `identity` value provided in the Create Call request or the[`&lt;Transfer&gt;`](/docs/voice/bxml/transfer) verb that created this call, if any.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Identity { get => _explicitNullValueIdentity; set { _explicitNullValueIdentity = value; AdditionalData?.Remove("identity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("identity"); else _explicitNullProperties?.Remove("identity"); } }
@@ -162,6 +164,9 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         public string ParentCallId { get => _explicitNullValueParentCallId; set { _explicitNullValueParentCallId = value; AdditionalData?.Remove("parentCallId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parentCallId"); else _explicitNullProperties?.Remove("parentCallId"); } }
         private string _explicitNullValueParentCallId = default!;
 #endif
+        /// <summary>The STIR/SHAKEN attestation level Bandwidth signs the call with: `A` (full), `B` (partial), or `C` (gateway).</summary>
+        public global::Soenneker.Bandwidth.OpenApiClient.Models.CallStateRequestedAttestationLevel? RequestedAttestationLevel { get => _explicitNullValueRequestedAttestationLevel; set { _explicitNullValueRequestedAttestationLevel = value; AdditionalData?.Remove("requestedAttestationLevel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requestedAttestationLevel"); else _explicitNullProperties?.Remove("requestedAttestationLevel"); } }
+        private global::Soenneker.Bandwidth.OpenApiClient.Models.CallStateRequestedAttestationLevel? _explicitNullValueRequestedAttestationLevel = default!;
         /// <summary>The time the call was initiated, in ISO 8601 format. `null` if the call is still in your queue.</summary>
         public DateTimeOffset? StartTime { get => _explicitNullValueStartTime; set { _explicitNullValueStartTime = value; AdditionalData?.Remove("startTime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("startTime"); else _explicitNullProperties?.Remove("startTime"); } }
         private DateTimeOffset? _explicitNullValueStartTime = default!;
@@ -218,7 +223,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(18)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "accountId", n => { AccountId = n.GetStringValue(); } },
                 { "answerTime", n => { AnswerTime = n.GetDateTimeOffsetValue(); } },
@@ -234,6 +239,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
                 { "identity", n => { Identity = n.GetStringValue(); } },
                 { "lastUpdate", n => { LastUpdate = n.GetDateTimeOffsetValue(); } },
                 { "parentCallId", n => { ParentCallId = n.GetStringValue(); } },
+                { "requestedAttestationLevel", n => { var parsed = n.GetEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.CallStateRequestedAttestationLevel>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRequestedAttestationLevel = default; _explicitNullProperties?.Remove("requestedAttestationLevel"); AdditionalData["requestedAttestationLevel"] = unknown; } else { RequestedAttestationLevel = parsed; AdditionalData.Remove("requestedAttestationLevel"); } } },
                 { "startTime", n => { StartTime = n.GetDateTimeOffsetValue(); } },
                 { "state", n => { State = n.GetStringValue(); } },
                 { "stirShaken", n => { StirShaken = n.GetObjectValue<global::Soenneker.Bandwidth.OpenApiClient.Models.CallStateStirShaken>(global::Soenneker.Bandwidth.OpenApiClient.Models.CallStateStirShaken.CreateFromDiscriminatorValue); } },
@@ -261,6 +267,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
             writer.WriteStringValue("identity", Identity);
             writer.WriteDateTimeOffsetValue("lastUpdate", LastUpdate);
             writer.WriteStringValue("parentCallId", ParentCallId);
+            writer.WriteEnumValue<global::Soenneker.Bandwidth.OpenApiClient.Models.CallStateRequestedAttestationLevel>("requestedAttestationLevel", RequestedAttestationLevel);
             writer.WriteDateTimeOffsetValue("startTime", StartTime);
             writer.WriteStringValue("state", State);
             writer.WriteObjectValue<global::Soenneker.Bandwidth.OpenApiClient.Models.CallStateStirShaken>("stirShaken", StirShaken);

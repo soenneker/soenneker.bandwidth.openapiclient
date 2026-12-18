@@ -143844,7 +143844,7 @@
             "example": "Text summarizing the use case for the toll-free number"
           },
           "productionMessageContent": {
-            "maxLength": 500,
+            "maxLength": 1000,
             "minLength": 0,
             "type": "string",
             "description": "Example of message content.",
@@ -143950,7 +143950,7 @@
             "example": "Text summarizing the use case for the toll-free number"
           },
           "productionMessageContent": {
-            "maxLength": 500,
+            "maxLength": 1000,
             "minLength": 0,
             "type": "string",
             "description": "Example of message content.",
@@ -144705,7 +144705,7 @@
             "example": "Text summarizing the use case for the toll-free number"
           },
           "productionMessageContent": {
-            "maxLength": 500,
+            "maxLength": 1000,
             "minLength": 0,
             "type": "string",
             "description": "Example of message content.",
@@ -154688,12 +154688,15 @@
           "stirShaken": {
             "$ref": "#/components/schemas/CallStateStirShakenProperty"
           },
+          "requestedAttestationLevel": {
+            "$ref": "#/components/schemas/CallStateRequestedAttestationLevel"
+          },
           "identity": {
             "type": [
               "null",
               "string"
             ],
-            "description": "The value of the `Identity` header from the inbound invite\nrequest. Only present for inbound calls and if the account is configured\nto forward this header.",
+            "description": "The `Identity` header value associated with the call.\nFor inbound calls, this is the value of the `Identity` header from the inbound invite\nrequest, present only if the account is configured to forward this header.\nFor outbound calls, this is the `identity` value provided in the Create Call request or the\n[`<Transfer>`](/docs/voice/bxml/transfer) verb that created this call, if any.",
             "example": "eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9idy1zaGFrZW4tY2VydC1wdWIuczMuYW1hem9uYXdzLmNvbS9iYW5kd2lkdGgtc2hha2VuLWNlcnRfMjAyMzA3MTYucGVtIn0.eyJhdHRlc3QiOiJBIiwiZGVzdCI6eyJ0biI6WyIxOTg0MjgyMDI4MCJdfSwiaWF0IjoxNjU2NTM0MzM2LCJvcmlnIjp7InRuIjoiMTkxOTQ0NDI2ODMifSwib3JpZ2lkIjoiNDk0NTlhOGEtNDJmNi0zNTFjLTkzNjEtYWRmNTdhOWUwOGNhIn0.56un9sRw_uH-sbJvnUsqdevlVxbOVjn8MVlGTlBMicjaZuRRwxfiNp-C9zYCMKTTCbc-QdYPN05F61XNVN4D3w;info=<https://bw-shaken-cert-pub.s3.amazonaws.com/bandwidth-shaken-cert_20230716.pem>;alg=ES256;ppt=shaken"
           },
           "enqueuedTime": {
@@ -155685,6 +155688,19 @@
         "example": "B"
       },
       "CreateCallResponseRequestedAttestationLevel": {
+        "enum": [
+          "A",
+          "B",
+          "C"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The STIR/SHAKEN attestation level Bandwidth signs the call with: `A` (full), `B` (partial), or `C` (gateway).",
+        "example": "B"
+      },
+      "CallStateRequestedAttestationLevel": {
         "enum": [
           "A",
           "B",
@@ -221824,7 +221840,7 @@
             "example": "Text summarizing the use case for the toll-free number"
           },
           "ProductionMessageContent": {
-            "maxLength": 500,
+            "maxLength": 1000,
             "minLength": 0,
             "type": "string",
             "description": "Example of message content.",
