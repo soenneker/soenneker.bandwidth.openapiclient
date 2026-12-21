@@ -146077,9 +146077,11 @@
       "TfvCallbackStatusEnum": {
         "enum": [
           "VERIFIED",
-          "UNVERIFIED"
+          "UNVERIFIED",
+          "BW_VETTING_SUCCESS"
         ],
         "type": "string",
+        "description": "The status reported by the webhook.\n\n\u0060BW_VETTING_SUCCESS\u0060 means the verification submission has passed Bandwidth\u0027s vetting. **This value will be sent starting February 2, 2027.**",
         "x-ms-enum": {
           "name": "TfvCallbackStatusEnum",
           "modelAsString": false,
@@ -146091,6 +146093,10 @@
             {
               "value": "UNVERIFIED",
               "name": "Unverified"
+            },
+            {
+              "value": "BW_VETTING_SUCCESS",
+              "name": "BwVettingSuccess"
             }
           ]
         },
@@ -146104,7 +146110,7 @@
         "description": "Reason code for denial.",
         "example": 1101
       },
-      "DecisionSource": {
+      "DecisionSourceEnum": {
         "enum": [
           "BANDWIDTH",
           "PARTNER"
@@ -146115,7 +146121,7 @@
         ],
         "description": "Who made the verification decision for the toll-free number.\n\n- \u0060BANDWIDTH\u0060: Bandwidth made the decision.\n- \u0060PARTNER\u0060: Bandwidth\u0027s third-party verification partner made the decision.\n\nThis field is \u0060null\u0060 or omitted if no decision has been made.\n\n**This field will be present starting February 2, 2027.**",
         "x-ms-enum": {
-          "name": "DecisionSource",
+          "name": "DecisionSourceEnum",
           "modelAsString": false,
           "values": [
             {
@@ -146130,7 +146136,7 @@
         },
         "example": "BANDWIDTH"
       },
-      "VerificationStatus": {
+      "VerificationStatusEnum": {
         "enum": [
           "VERIFIED",
           "UNVERIFIED"
@@ -146139,9 +146145,9 @@
           "null",
           "string"
         ],
-        "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see \u0060submissionStatus\u0060).\n\n- \u0060VERIFIED\u0060: The toll-free number is verified. A number becomes \u0060VERIFIED\u0060 when Bandwidth\u0027s third-party verification partner approves a submission.\n- \u0060UNVERIFIED\u0060: The toll-free number is not verified. A number becomes \u0060UNVERIFIED\u0060 when the partner rejects a submission that does not qualify for resubmission (\u0060resubmitAllowed\u0060 is \u0060false\u0060), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (\u0060blocked\u0060 is \u0060true\u0060).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 and \u0060submissionStatus\u0060 \u0060PENDING\u0060. A verified number whose new submission was rejected has \u0060VERIFIED\u0060 and \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review, or while the submission still qualifies for resubmission.\n\nThe existing \u0060status\u0060 field is unchanged and is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+        "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see \u0060submissionStatus\u0060).\n\n- \u0060VERIFIED\u0060: The toll-free number is verified. A number becomes \u0060VERIFIED\u0060 when Bandwidth\u0027s third-party verification partner approves a submission.\n- \u0060UNVERIFIED\u0060: The toll-free number is not verified. A number becomes \u0060UNVERIFIED\u0060 when the partner rejects a submission that does not qualify for resubmission (\u0060resubmitAllowed\u0060 is \u0060false\u0060), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (\u0060blocked\u0060 is \u0060true\u0060).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 and \u0060submissionStatus\u0060 \u0060PENDING\u0060. A verified number whose new submission was rejected has \u0060VERIFIED\u0060 and \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review, or while the submission still qualifies for resubmission.\n\nThe existing \u0060status\u0060 field is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
         "x-ms-enum": {
-          "name": "VerificationStatus",
+          "name": "VerificationStatusEnum",
           "modelAsString": false,
           "values": [
             {
@@ -146156,7 +146162,7 @@
         },
         "example": "VERIFIED"
       },
-      "SubmissionStatus": {
+      "SubmissionStatusEnum": {
         "enum": [
           "PENDING",
           "APPROVED",
@@ -146167,9 +146173,9 @@
           "null",
           "string"
         ],
-        "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see \u0060verificationStatus\u0060).\n\n- \u0060PENDING\u0060: The submission is pending a decision.\n- \u0060BW_VETTING_SUCCESS\u0060: The submission has passed Bandwidth\u0027s vetting.\n- \u0060APPROVED\u0060: The submission was approved.\n- \u0060REJECTED\u0060: The submission was rejected.\n\nA pending submission does not change \u0060verificationStatus\u0060, and a rejected one does not always change it. A verified number can have \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 with \u0060submissionStatus\u0060 \u0060PENDING\u0060, or with \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review or while the submission still qualifies for resubmission. See \u0060verificationStatus\u0060.\n\nThe existing \u0060status\u0060 field is unchanged and is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+        "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see \u0060verificationStatus\u0060).\n\n- \u0060PENDING\u0060: The submission is pending a decision.\n- \u0060BW_VETTING_SUCCESS\u0060: The submission has passed Bandwidth\u0027s vetting.\n- \u0060APPROVED\u0060: The submission was approved.\n- \u0060REJECTED\u0060: The submission was rejected.\n\nA pending submission does not change \u0060verificationStatus\u0060, and a rejected one does not always change it. A verified number can have \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 with \u0060submissionStatus\u0060 \u0060PENDING\u0060, or with \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review or while the submission still qualifies for resubmission. See \u0060verificationStatus\u0060.\n\nThe existing \u0060status\u0060 field is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
         "x-ms-enum": {
-          "name": "SubmissionStatus",
+          "name": "SubmissionStatusEnum",
           "modelAsString": false,
           "values": [
             {
@@ -146778,15 +146784,15 @@
           },
           "decisionSource": {
             "description": "Who made the verification decision for the toll-free number.\n\n- \u0060BANDWIDTH\u0060: Bandwidth made the decision.\n- \u0060PARTNER\u0060: Bandwidth\u0027s third-party verification partner made the decision.\n\nThis field is \u0060null\u0060 or omitted if no decision has been made.\n\n**This field will be present starting February 2, 2027.**",
-            "$ref": "#/components/schemas/DecisionSource"
+            "$ref": "#/components/schemas/DecisionSourceEnum"
           },
           "verificationStatus": {
-            "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see \u0060submissionStatus\u0060).\n\n- \u0060VERIFIED\u0060: The toll-free number is verified. A number becomes \u0060VERIFIED\u0060 when Bandwidth\u0027s third-party verification partner approves a submission.\n- \u0060UNVERIFIED\u0060: The toll-free number is not verified. A number becomes \u0060UNVERIFIED\u0060 when the partner rejects a submission that does not qualify for resubmission (\u0060resubmitAllowed\u0060 is \u0060false\u0060), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (\u0060blocked\u0060 is \u0060true\u0060).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 and \u0060submissionStatus\u0060 \u0060PENDING\u0060. A verified number whose new submission was rejected has \u0060VERIFIED\u0060 and \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review, or while the submission still qualifies for resubmission.\n\nThe existing \u0060status\u0060 field is unchanged and is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
-            "$ref": "#/components/schemas/VerificationStatus"
+            "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see \u0060submissionStatus\u0060).\n\n- \u0060VERIFIED\u0060: The toll-free number is verified. A number becomes \u0060VERIFIED\u0060 when Bandwidth\u0027s third-party verification partner approves a submission.\n- \u0060UNVERIFIED\u0060: The toll-free number is not verified. A number becomes \u0060UNVERIFIED\u0060 when the partner rejects a submission that does not qualify for resubmission (\u0060resubmitAllowed\u0060 is \u0060false\u0060), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (\u0060blocked\u0060 is \u0060true\u0060).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 and \u0060submissionStatus\u0060 \u0060PENDING\u0060. A verified number whose new submission was rejected has \u0060VERIFIED\u0060 and \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review, or while the submission still qualifies for resubmission.\n\nThe existing \u0060status\u0060 field is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+            "$ref": "#/components/schemas/VerificationStatusEnum"
           },
           "submissionStatus": {
-            "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see \u0060verificationStatus\u0060).\n\n- \u0060PENDING\u0060: The submission is pending a decision.\n- \u0060BW_VETTING_SUCCESS\u0060: The submission has passed Bandwidth\u0027s vetting.\n- \u0060APPROVED\u0060: The submission was approved.\n- \u0060REJECTED\u0060: The submission was rejected.\n\nA pending submission does not change \u0060verificationStatus\u0060, and a rejected one does not always change it. A verified number can have \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 with \u0060submissionStatus\u0060 \u0060PENDING\u0060, or with \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review or while the submission still qualifies for resubmission. See \u0060verificationStatus\u0060.\n\nThe existing \u0060status\u0060 field is unchanged and is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
-            "$ref": "#/components/schemas/SubmissionStatus"
+            "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see \u0060verificationStatus\u0060).\n\n- \u0060PENDING\u0060: The submission is pending a decision.\n- \u0060BW_VETTING_SUCCESS\u0060: The submission has passed Bandwidth\u0027s vetting.\n- \u0060APPROVED\u0060: The submission was approved.\n- \u0060REJECTED\u0060: The submission was rejected.\n\nA pending submission does not change \u0060verificationStatus\u0060, and a rejected one does not always change it. A verified number can have \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 with \u0060submissionStatus\u0060 \u0060PENDING\u0060, or with \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review or while the submission still qualifies for resubmission. See \u0060verificationStatus\u0060.\n\nThe existing \u0060status\u0060 field is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+            "$ref": "#/components/schemas/SubmissionStatusEnum"
           },
           "blocked": {
             "type": "boolean",
@@ -146817,19 +146823,20 @@
             "example": "\u002B18005555555"
           },
           "status": {
+            "description": "The status reported by the webhook.\n\n\u0060BW_VETTING_SUCCESS\u0060 means the verification submission has passed Bandwidth\u0027s vetting. **This value will be sent starting February 2, 2027.**",
             "$ref": "#/components/schemas/TfvCallbackStatusEnum"
           },
           "decisionSource": {
             "description": "Who made the verification decision for the toll-free number.\n\n- \u0060BANDWIDTH\u0060: Bandwidth made the decision.\n- \u0060PARTNER\u0060: Bandwidth\u0027s third-party verification partner made the decision.\n\nThis field is \u0060null\u0060 or omitted if no decision has been made.\n\n**This field will be present starting February 2, 2027.**",
-            "$ref": "#/components/schemas/DecisionSource"
+            "$ref": "#/components/schemas/DecisionSourceEnum"
           },
           "verificationStatus": {
-            "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see \u0060submissionStatus\u0060).\n\n- \u0060VERIFIED\u0060: The toll-free number is verified. A number becomes \u0060VERIFIED\u0060 when Bandwidth\u0027s third-party verification partner approves a submission.\n- \u0060UNVERIFIED\u0060: The toll-free number is not verified. A number becomes \u0060UNVERIFIED\u0060 when the partner rejects a submission that does not qualify for resubmission (\u0060resubmitAllowed\u0060 is \u0060false\u0060), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (\u0060blocked\u0060 is \u0060true\u0060).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 and \u0060submissionStatus\u0060 \u0060PENDING\u0060. A verified number whose new submission was rejected has \u0060VERIFIED\u0060 and \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review, or while the submission still qualifies for resubmission.\n\nThe existing \u0060status\u0060 field is unchanged and is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
-            "$ref": "#/components/schemas/VerificationStatus"
+            "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see \u0060submissionStatus\u0060).\n\n- \u0060VERIFIED\u0060: The toll-free number is verified. A number becomes \u0060VERIFIED\u0060 when Bandwidth\u0027s third-party verification partner approves a submission.\n- \u0060UNVERIFIED\u0060: The toll-free number is not verified. A number becomes \u0060UNVERIFIED\u0060 when the partner rejects a submission that does not qualify for resubmission (\u0060resubmitAllowed\u0060 is \u0060false\u0060), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (\u0060blocked\u0060 is \u0060true\u0060).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 and \u0060submissionStatus\u0060 \u0060PENDING\u0060. A verified number whose new submission was rejected has \u0060VERIFIED\u0060 and \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review, or while the submission still qualifies for resubmission.\n\nThe existing \u0060status\u0060 field is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+            "$ref": "#/components/schemas/VerificationStatusEnum"
           },
           "submissionStatus": {
-            "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see \u0060verificationStatus\u0060).\n\n- \u0060PENDING\u0060: The submission is pending a decision.\n- \u0060BW_VETTING_SUCCESS\u0060: The submission has passed Bandwidth\u0027s vetting.\n- \u0060APPROVED\u0060: The submission was approved.\n- \u0060REJECTED\u0060: The submission was rejected.\n\nA pending submission does not change \u0060verificationStatus\u0060, and a rejected one does not always change it. A verified number can have \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 with \u0060submissionStatus\u0060 \u0060PENDING\u0060, or with \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review or while the submission still qualifies for resubmission. See \u0060verificationStatus\u0060.\n\nThe existing \u0060status\u0060 field is unchanged and is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
-            "$ref": "#/components/schemas/SubmissionStatus"
+            "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see \u0060verificationStatus\u0060).\n\n- \u0060PENDING\u0060: The submission is pending a decision.\n- \u0060BW_VETTING_SUCCESS\u0060: The submission has passed Bandwidth\u0027s vetting.\n- \u0060APPROVED\u0060: The submission was approved.\n- \u0060REJECTED\u0060: The submission was rejected.\n\nA pending submission does not change \u0060verificationStatus\u0060, and a rejected one does not always change it. A verified number can have \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 with \u0060submissionStatus\u0060 \u0060PENDING\u0060, or with \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review or while the submission still qualifies for resubmission. See \u0060verificationStatus\u0060.\n\nThe existing \u0060status\u0060 field is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+            "$ref": "#/components/schemas/SubmissionStatusEnum"
           },
           "internalTicketNumber": {
             "type": "string",
@@ -146855,19 +146862,20 @@
             "example": "\u002B18005555555"
           },
           "status": {
+            "description": "The status reported by the webhook.\n\n\u0060BW_VETTING_SUCCESS\u0060 means the verification submission has passed Bandwidth\u0027s vetting. **This value will be sent starting February 2, 2027.**",
             "$ref": "#/components/schemas/TfvCallbackStatusEnum"
           },
           "decisionSource": {
             "description": "Who made the verification decision for the toll-free number.\n\n- \u0060BANDWIDTH\u0060: Bandwidth made the decision.\n- \u0060PARTNER\u0060: Bandwidth\u0027s third-party verification partner made the decision.\n\nThis field is \u0060null\u0060 or omitted if no decision has been made.\n\n**This field will be present starting February 2, 2027.**",
-            "$ref": "#/components/schemas/DecisionSource"
+            "$ref": "#/components/schemas/DecisionSourceEnum"
           },
           "verificationStatus": {
-            "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see \u0060submissionStatus\u0060).\n\n- \u0060VERIFIED\u0060: The toll-free number is verified. A number becomes \u0060VERIFIED\u0060 when Bandwidth\u0027s third-party verification partner approves a submission.\n- \u0060UNVERIFIED\u0060: The toll-free number is not verified. A number becomes \u0060UNVERIFIED\u0060 when the partner rejects a submission that does not qualify for resubmission (\u0060resubmitAllowed\u0060 is \u0060false\u0060), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (\u0060blocked\u0060 is \u0060true\u0060).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 and \u0060submissionStatus\u0060 \u0060PENDING\u0060. A verified number whose new submission was rejected has \u0060VERIFIED\u0060 and \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review, or while the submission still qualifies for resubmission.\n\nThe existing \u0060status\u0060 field is unchanged and is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
-            "$ref": "#/components/schemas/VerificationStatus"
+            "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see \u0060submissionStatus\u0060).\n\n- \u0060VERIFIED\u0060: The toll-free number is verified. A number becomes \u0060VERIFIED\u0060 when Bandwidth\u0027s third-party verification partner approves a submission.\n- \u0060UNVERIFIED\u0060: The toll-free number is not verified. A number becomes \u0060UNVERIFIED\u0060 when the partner rejects a submission that does not qualify for resubmission (\u0060resubmitAllowed\u0060 is \u0060false\u0060), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (\u0060blocked\u0060 is \u0060true\u0060).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 and \u0060submissionStatus\u0060 \u0060PENDING\u0060. A verified number whose new submission was rejected has \u0060VERIFIED\u0060 and \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review, or while the submission still qualifies for resubmission.\n\nThe existing \u0060status\u0060 field is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+            "$ref": "#/components/schemas/VerificationStatusEnum"
           },
           "submissionStatus": {
-            "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see \u0060verificationStatus\u0060).\n\n- \u0060PENDING\u0060: The submission is pending a decision.\n- \u0060BW_VETTING_SUCCESS\u0060: The submission has passed Bandwidth\u0027s vetting.\n- \u0060APPROVED\u0060: The submission was approved.\n- \u0060REJECTED\u0060: The submission was rejected.\n\nA pending submission does not change \u0060verificationStatus\u0060, and a rejected one does not always change it. A verified number can have \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 with \u0060submissionStatus\u0060 \u0060PENDING\u0060, or with \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review or while the submission still qualifies for resubmission. See \u0060verificationStatus\u0060.\n\nThe existing \u0060status\u0060 field is unchanged and is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
-            "$ref": "#/components/schemas/SubmissionStatus"
+            "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see \u0060verificationStatus\u0060).\n\n- \u0060PENDING\u0060: The submission is pending a decision.\n- \u0060BW_VETTING_SUCCESS\u0060: The submission has passed Bandwidth\u0027s vetting.\n- \u0060APPROVED\u0060: The submission was approved.\n- \u0060REJECTED\u0060: The submission was rejected.\n\nA pending submission does not change \u0060verificationStatus\u0060, and a rejected one does not always change it. A verified number can have \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 with \u0060submissionStatus\u0060 \u0060PENDING\u0060, or with \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review or while the submission still qualifies for resubmission. See \u0060verificationStatus\u0060.\n\nThe existing \u0060status\u0060 field is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+            "$ref": "#/components/schemas/SubmissionStatusEnum"
           },
           "internalTicketNumber": {
             "type": "string",
@@ -147224,6 +147232,7 @@
             "example": "\u002B18005555555"
           },
           "status": {
+            "description": "The status of the toll-free verification.\n\n\u0060BW_VETTING_SUCCESS\u0060 means the verification submission has passed Bandwidth\u0027s vetting. **This value will be returned starting February 2, 2027.**",
             "$ref": "#/components/schemas/TfvStatusEnum"
           },
           "internalTicketNumber": {
@@ -147275,15 +147284,15 @@
           },
           "decisionSource": {
             "description": "Who made the verification decision for the toll-free number.\n\n- \u0060BANDWIDTH\u0060: Bandwidth made the decision.\n- \u0060PARTNER\u0060: Bandwidth\u0027s third-party verification partner made the decision.\n\nThis field is \u0060null\u0060 or omitted if no decision has been made.\n\n**This field will be present starting February 2, 2027.**",
-            "$ref": "#/components/schemas/DecisionSource"
+            "$ref": "#/components/schemas/DecisionSourceEnum"
           },
           "verificationStatus": {
-            "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see \u0060submissionStatus\u0060).\n\n- \u0060VERIFIED\u0060: The toll-free number is verified. A number becomes \u0060VERIFIED\u0060 when Bandwidth\u0027s third-party verification partner approves a submission.\n- \u0060UNVERIFIED\u0060: The toll-free number is not verified. A number becomes \u0060UNVERIFIED\u0060 when the partner rejects a submission that does not qualify for resubmission (\u0060resubmitAllowed\u0060 is \u0060false\u0060), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (\u0060blocked\u0060 is \u0060true\u0060).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 and \u0060submissionStatus\u0060 \u0060PENDING\u0060. A verified number whose new submission was rejected has \u0060VERIFIED\u0060 and \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review, or while the submission still qualifies for resubmission.\n\nThe existing \u0060status\u0060 field is unchanged and is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
-            "$ref": "#/components/schemas/VerificationStatus"
+            "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see \u0060submissionStatus\u0060).\n\n- \u0060VERIFIED\u0060: The toll-free number is verified. A number becomes \u0060VERIFIED\u0060 when Bandwidth\u0027s third-party verification partner approves a submission.\n- \u0060UNVERIFIED\u0060: The toll-free number is not verified. A number becomes \u0060UNVERIFIED\u0060 when the partner rejects a submission that does not qualify for resubmission (\u0060resubmitAllowed\u0060 is \u0060false\u0060), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (\u0060blocked\u0060 is \u0060true\u0060).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 and \u0060submissionStatus\u0060 \u0060PENDING\u0060. A verified number whose new submission was rejected has \u0060VERIFIED\u0060 and \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review, or while the submission still qualifies for resubmission.\n\nThe existing \u0060status\u0060 field is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+            "$ref": "#/components/schemas/VerificationStatusEnum"
           },
           "submissionStatus": {
-            "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see \u0060verificationStatus\u0060).\n\n- \u0060PENDING\u0060: The submission is pending a decision.\n- \u0060BW_VETTING_SUCCESS\u0060: The submission has passed Bandwidth\u0027s vetting.\n- \u0060APPROVED\u0060: The submission was approved.\n- \u0060REJECTED\u0060: The submission was rejected.\n\nA pending submission does not change \u0060verificationStatus\u0060, and a rejected one does not always change it. A verified number can have \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 with \u0060submissionStatus\u0060 \u0060PENDING\u0060, or with \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review or while the submission still qualifies for resubmission. See \u0060verificationStatus\u0060.\n\nThe existing \u0060status\u0060 field is unchanged and is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
-            "$ref": "#/components/schemas/SubmissionStatus"
+            "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see \u0060verificationStatus\u0060).\n\n- \u0060PENDING\u0060: The submission is pending a decision.\n- \u0060BW_VETTING_SUCCESS\u0060: The submission has passed Bandwidth\u0027s vetting.\n- \u0060APPROVED\u0060: The submission was approved.\n- \u0060REJECTED\u0060: The submission was rejected.\n\nA pending submission does not change \u0060verificationStatus\u0060, and a rejected one does not always change it. A verified number can have \u0060verificationStatus\u0060 \u0060VERIFIED\u0060 with \u0060submissionStatus\u0060 \u0060PENDING\u0060, or with \u0060REJECTED\u0060 if the rejection came from Bandwidth\u0027s review or while the submission still qualifies for resubmission. See \u0060verificationStatus\u0060.\n\nThe existing \u0060status\u0060 field is still returned.\n\nThis field is \u0060null\u0060 or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+            "$ref": "#/components/schemas/SubmissionStatusEnum"
           },
           "createdDateTime": {
             "type": "string",
@@ -147404,9 +147413,11 @@
         "enum": [
           "VERIFIED",
           "UNVERIFIED",
-          "PENDING"
+          "PENDING",
+          "BW_VETTING_SUCCESS"
         ],
         "type": "string",
+        "description": "The status of the toll-free verification.\n\n\u0060BW_VETTING_SUCCESS\u0060 means the verification submission has passed Bandwidth\u0027s vetting. **This value will be returned starting February 2, 2027.**",
         "x-ms-enum": {
           "name": "TfvStatusEnum",
           "modelAsString": false,
@@ -147422,6 +147433,10 @@
             {
               "value": "PENDING",
               "name": "Pending"
+            },
+            {
+              "value": "BW_VETTING_SUCCESS",
+              "name": "BwVettingSuccess"
             }
           ]
         },

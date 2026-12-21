@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Bandwidth.OpenApiClient.Models
 {
+    /// <summary>The status of the toll-free verification.`BW_VETTING_SUCCESS` means the verification submission has passed Bandwidth&apos;s vetting. **This value will be returned starting February 2, 2027.**</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum TfvStatusEnum
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "VERIFIED")]
         #pragma warning disable CS1591
@@ -19,6 +18,10 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         [EnumMember(Value = "PENDING")]
         #pragma warning disable CS1591
         Pending,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "BW_VETTING_SUCCESS")]
+        #pragma warning disable CS1591
+        BwVettingSuccess,
         #pragma warning restore CS1591
     }
 }

@@ -72,8 +72,23 @@ info:
     - **`submissionStatus`**: The status of the most recent verification
     submission for the toll-free number: `PENDING`, `BW_VETTING_SUCCESS`,
     `APPROVED`, or `REJECTED`. Returned in the status response and in `VERIFIED`
-    and `UNVERIFIED` webhooks. The existing `status` field is unchanged and is
-    still returned.
+    and `UNVERIFIED` webhooks. The existing `status` field is still returned.
+
+
+    Also starting February 2, 2027, the existing `status` field will have a new
+    value, `BW_VETTING_SUCCESS`, which means the verification submission has
+    passed Bandwidth's vetting:
+
+
+    - The verification status response can return `BW_VETTING_SUCCESS` in
+    `status`, in addition to `VERIFIED`, `UNVERIFIED`, and `PENDING`.
+
+    - Bandwidth sends a verification webhook with `status` `BW_VETTING_SUCCESS`
+    when a submission passes Bandwidth's vetting. This webhook also includes
+    `decisionSource`, `verificationStatus`, and `submissionStatus`.
+
+
+    Update your integration to handle this value.
 security:
   - OAuth2: []
 servers:
@@ -3000,9 +3015,17 @@ components:
         example: 'optInWorkflowImageURLs: Entries must be a valid array of objects.'
     tfvCallbackStatusEnum:
       type: string
+      description: >-
+        The status reported by the webhook.
+
+
+        `BW_VETTING_SUCCESS` means the verification submission has passed
+        Bandwidth's vetting. **This value will be sent starting February 2,
+        2027.**
       enum:
         - VERIFIED
         - UNVERIFIED
+        - BW_VETTING_SUCCESS
       example: VERIFIED
     tfvUnverifiedStatus:
       type: string
@@ -3024,7 +3047,7 @@ components:
       nullable: true
       type: integer
       example: 1101
-    decisionSource:
+    decisionSourceEnum:
       type: string
       nullable: true
       description: >-
@@ -3045,7 +3068,7 @@ components:
         - BANDWIDTH
         - PARTNER
       example: BANDWIDTH
-    verificationStatus:
+    verificationStatusEnum:
       type: string
       nullable: true
       description: >-
@@ -3072,7 +3095,7 @@ components:
         resubmission.
 
 
-        The existing `status` field is unchanged and is still returned.
+        The existing `status` field is still returned.
 
 
         This field is `null` or omitted if it has no value.
@@ -3083,7 +3106,7 @@ components:
         - VERIFIED
         - UNVERIFIED
       example: VERIFIED
-    submissionStatus:
+    submissionStatusEnum:
       type: string
       nullable: true
       description: >-
@@ -3109,7 +3132,7 @@ components:
         `verificationStatus`.
 
 
-        The existing `status` field is unchanged and is still returned.
+        The existing `status` field is still returned.
 
 
         This field is `null` or omitted if it has no value.
@@ -3548,11 +3571,11 @@ components:
         status:
           $ref: '#/components/schemas/tfvUnverifiedStatus'
         decisionSource:
-          $ref: '#/components/schemas/decisionSource'
+          $ref: '#/components/schemas/decisionSourceEnum'
         verificationStatus:
-          $ref: '#/components/schemas/verificationStatus'
+          $ref: '#/components/schemas/verificationStatusEnum'
         submissionStatus:
-          $ref: '#/components/schemas/submissionStatus'
+          $ref: '#/components/schemas/submissionStatusEnum'
         blocked:
           $ref: '#/components/schemas/blocked'
         blockedReason:
@@ -3567,11 +3590,11 @@ components:
         status:
           $ref: '#/components/schemas/tfvCallbackStatusEnum'
         decisionSource:
-          $ref: '#/components/schemas/decisionSource'
+          $ref: '#/components/schemas/decisionSourceEnum'
         verificationStatus:
-          $ref: '#/components/schemas/verificationStatus'
+          $ref: '#/components/schemas/verificationStatusEnum'
         submissionStatus:
-          $ref: '#/components/schemas/submissionStatus'
+          $ref: '#/components/schemas/submissionStatusEnum'
         internalTicketNumber:
           $ref: '#/components/schemas/internalTicketNumberForWebhook'
     blockedWebhook:
@@ -3584,11 +3607,11 @@ components:
         status:
           $ref: '#/components/schemas/tfvCallbackStatusEnum'
         decisionSource:
-          $ref: '#/components/schemas/decisionSource'
+          $ref: '#/components/schemas/decisionSourceEnum'
         verificationStatus:
-          $ref: '#/components/schemas/verificationStatus'
+          $ref: '#/components/schemas/verificationStatusEnum'
         submissionStatus:
-          $ref: '#/components/schemas/submissionStatus'
+          $ref: '#/components/schemas/submissionStatusEnum'
         internalTicketNumber:
           $ref: '#/components/schemas/internalTicketNumberForWebhook'
         blocked:
@@ -3948,11 +3971,11 @@ components:
         resubmitAllowed:
           $ref: '#/components/schemas/resubmitAllowed'
         decisionSource:
-          $ref: '#/components/schemas/decisionSource'
+          $ref: '#/components/schemas/decisionSourceEnum'
         verificationStatus:
-          $ref: '#/components/schemas/verificationStatus'
+          $ref: '#/components/schemas/verificationStatusEnum'
         submissionStatus:
-          $ref: '#/components/schemas/submissionStatus'
+          $ref: '#/components/schemas/submissionStatusEnum'
         createdDateTime:
           type: string
           description: Date and time the verification request was created.
@@ -4018,10 +4041,18 @@ components:
           description: The type of registered business.
     tfvStatusEnum:
       type: string
+      description: >-
+        The status of the toll-free verification.
+
+
+        `BW_VETTING_SUCCESS` means the verification submission has passed
+        Bandwidth's vetting. **This value will be returned starting February 2,
+        2027.**
       enum:
         - VERIFIED
         - UNVERIFIED
         - PENDING
+        - BW_VETTING_SUCCESS
       example: VERIFIED
     sharedSecretKey:
       description: >-

@@ -5,7 +5,7 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
 {
     /// <summary>Who made the verification decision for the toll-free number.- `BANDWIDTH`: Bandwidth made the decision.- `PARTNER`: Bandwidth&apos;s third-party verification partner made the decision.This field is `null` or omitted if no decision has been made.**This field will be present starting February 2, 2027.**</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public enum DecisionSource
+    public enum DecisionSourceEnum
     {
         [EnumMember(Value = "BANDWIDTH")]
         #pragma warning disable CS1591

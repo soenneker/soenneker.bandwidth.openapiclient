@@ -143468,9 +143468,11 @@
       "TfvCallbackStatusEnum": {
         "enum": [
           "VERIFIED",
-          "UNVERIFIED"
+          "UNVERIFIED",
+          "BW_VETTING_SUCCESS"
         ],
         "type": "string",
+        "description": "The status reported by the webhook.\n\n`BW_VETTING_SUCCESS` means the verification submission has passed Bandwidth's vetting. **This value will be sent starting February 2, 2027.**",
         "example": "VERIFIED",
         "x-ms-enum": {
           "name": "TfvCallbackStatusEnum",
@@ -143483,6 +143485,10 @@
             {
               "value": "UNVERIFIED",
               "name": "Unverified"
+            },
+            {
+              "value": "BW_VETTING_SUCCESS",
+              "name": "BwVettingSuccess"
             }
           ]
         }
@@ -143495,7 +143501,7 @@
         "description": "Reason code for denial.",
         "example": 1101
       },
-      "DecisionSource": {
+      "DecisionSourceEnum": {
         "enum": [
           "BANDWIDTH",
           "PARTNER"
@@ -143507,7 +143513,7 @@
         "description": "Who made the verification decision for the toll-free number.\n\n- `BANDWIDTH`: Bandwidth made the decision.\n- `PARTNER`: Bandwidth's third-party verification partner made the decision.\n\nThis field is `null` or omitted if no decision has been made.\n\n**This field will be present starting February 2, 2027.**",
         "example": "BANDWIDTH",
         "x-ms-enum": {
-          "name": "DecisionSource",
+          "name": "DecisionSourceEnum",
           "modelAsString": false,
           "values": [
             {
@@ -143521,7 +143527,7 @@
           ]
         }
       },
-      "VerificationStatus": {
+      "VerificationStatusEnum": {
         "enum": [
           "VERIFIED",
           "UNVERIFIED"
@@ -143530,10 +143536,10 @@
           "null",
           "string"
         ],
-        "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see `submissionStatus`).\n\n- `VERIFIED`: The toll-free number is verified. A number becomes `VERIFIED` when Bandwidth's third-party verification partner approves a submission.\n- `UNVERIFIED`: The toll-free number is not verified. A number becomes `UNVERIFIED` when the partner rejects a submission that does not qualify for resubmission (`resubmitAllowed` is `false`), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (`blocked` is `true`).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has `verificationStatus` `VERIFIED` and `submissionStatus` `PENDING`. A verified number whose new submission was rejected has `VERIFIED` and `REJECTED` if the rejection came from Bandwidth's review, or while the submission still qualifies for resubmission.\n\nThe existing `status` field is unchanged and is still returned.\n\nThis field is `null` or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+        "description": "The verification status of the toll-free number itself, separate from the status of its most recent submission (see `submissionStatus`).\n\n- `VERIFIED`: The toll-free number is verified. A number becomes `VERIFIED` when Bandwidth's third-party verification partner approves a submission.\n- `UNVERIFIED`: The toll-free number is not verified. A number becomes `UNVERIFIED` when the partner rejects a submission that does not qualify for resubmission (`resubmitAllowed` is `false`), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (`blocked` is `true`).\n\nNothing else changes this field. For example, a verified number with a new submission in progress has `verificationStatus` `VERIFIED` and `submissionStatus` `PENDING`. A verified number whose new submission was rejected has `VERIFIED` and `REJECTED` if the rejection came from Bandwidth's review, or while the submission still qualifies for resubmission.\n\nThe existing `status` field is still returned.\n\nThis field is `null` or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
         "example": "VERIFIED",
         "x-ms-enum": {
-          "name": "VerificationStatus",
+          "name": "VerificationStatusEnum",
           "modelAsString": false,
           "values": [
             {
@@ -143547,7 +143553,7 @@
           ]
         }
       },
-      "SubmissionStatus": {
+      "SubmissionStatusEnum": {
         "enum": [
           "PENDING",
           "APPROVED",
@@ -143558,10 +143564,10 @@
           "null",
           "string"
         ],
-        "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see `verificationStatus`).\n\n- `PENDING`: The submission is pending a decision.\n- `BW_VETTING_SUCCESS`: The submission has passed Bandwidth's vetting.\n- `APPROVED`: The submission was approved.\n- `REJECTED`: The submission was rejected.\n\nA pending submission does not change `verificationStatus`, and a rejected one does not always change it. A verified number can have `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING`, or with `REJECTED` if the rejection came from Bandwidth's review or while the submission still qualifies for resubmission. See `verificationStatus`.\n\nThe existing `status` field is unchanged and is still returned.\n\nThis field is `null` or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+        "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see `verificationStatus`).\n\n- `PENDING`: The submission is pending a decision.\n- `BW_VETTING_SUCCESS`: The submission has passed Bandwidth's vetting.\n- `APPROVED`: The submission was approved.\n- `REJECTED`: The submission was rejected.\n\nA pending submission does not change `verificationStatus`, and a rejected one does not always change it. A verified number can have `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING`, or with `REJECTED` if the rejection came from Bandwidth's review or while the submission still qualifies for resubmission. See `verificationStatus`.\n\nThe existing `status` field is still returned.\n\nThis field is `null` or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
         "example": "APPROVED",
         "x-ms-enum": {
-          "name": "SubmissionStatus",
+          "name": "SubmissionStatusEnum",
           "modelAsString": false,
           "values": [
             {
@@ -144151,13 +144157,13 @@
             "example": "UNVERIFIED"
           },
           "decisionSource": {
-            "$ref": "#/components/schemas/DecisionSource"
+            "$ref": "#/components/schemas/DecisionSourceEnum"
           },
           "verificationStatus": {
-            "$ref": "#/components/schemas/VerificationStatus"
+            "$ref": "#/components/schemas/VerificationStatusEnum"
           },
           "submissionStatus": {
-            "$ref": "#/components/schemas/SubmissionStatus"
+            "$ref": "#/components/schemas/SubmissionStatusEnum"
           },
           "blocked": {
             "type": "boolean",
@@ -144191,13 +144197,13 @@
             "$ref": "#/components/schemas/TfvCallbackStatusEnum"
           },
           "decisionSource": {
-            "$ref": "#/components/schemas/DecisionSource"
+            "$ref": "#/components/schemas/DecisionSourceEnum"
           },
           "verificationStatus": {
-            "$ref": "#/components/schemas/VerificationStatus"
+            "$ref": "#/components/schemas/VerificationStatusEnum"
           },
           "submissionStatus": {
-            "$ref": "#/components/schemas/SubmissionStatus"
+            "$ref": "#/components/schemas/SubmissionStatusEnum"
           },
           "internalTicketNumber": {
             "type": "string",
@@ -144226,13 +144232,13 @@
             "$ref": "#/components/schemas/TfvCallbackStatusEnum"
           },
           "decisionSource": {
-            "$ref": "#/components/schemas/DecisionSource"
+            "$ref": "#/components/schemas/DecisionSourceEnum"
           },
           "verificationStatus": {
-            "$ref": "#/components/schemas/VerificationStatus"
+            "$ref": "#/components/schemas/VerificationStatusEnum"
           },
           "submissionStatus": {
-            "$ref": "#/components/schemas/SubmissionStatus"
+            "$ref": "#/components/schemas/SubmissionStatusEnum"
           },
           "internalTicketNumber": {
             "type": "string",
@@ -144636,13 +144642,13 @@
             "example": true
           },
           "decisionSource": {
-            "$ref": "#/components/schemas/DecisionSource"
+            "$ref": "#/components/schemas/DecisionSourceEnum"
           },
           "verificationStatus": {
-            "$ref": "#/components/schemas/VerificationStatus"
+            "$ref": "#/components/schemas/VerificationStatusEnum"
           },
           "submissionStatus": {
-            "$ref": "#/components/schemas/SubmissionStatus"
+            "$ref": "#/components/schemas/SubmissionStatusEnum"
           },
           "createdDateTime": {
             "type": "string",
@@ -144756,9 +144762,11 @@
         "enum": [
           "VERIFIED",
           "UNVERIFIED",
-          "PENDING"
+          "PENDING",
+          "BW_VETTING_SUCCESS"
         ],
         "type": "string",
+        "description": "The status of the toll-free verification.\n\n`BW_VETTING_SUCCESS` means the verification submission has passed Bandwidth's vetting. **This value will be returned starting February 2, 2027.**",
         "example": "VERIFIED",
         "x-ms-enum": {
           "name": "TfvStatusEnum",
@@ -144775,6 +144783,10 @@
             {
               "value": "PENDING",
               "name": "Pending"
+            },
+            {
+              "value": "BW_VETTING_SUCCESS",
+              "name": "BwVettingSuccess"
             }
           ]
         }
