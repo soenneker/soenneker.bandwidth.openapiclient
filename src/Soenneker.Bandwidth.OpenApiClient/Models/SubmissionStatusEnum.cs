@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Bandwidth.OpenApiClient.Models
 {
-    /// <summary>The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see `verificationStatus`).- `PENDING`: The submission is pending a decision.- `BW_VETTING_SUCCESS`: The submission has passed Bandwidth&apos;s vetting.- `APPROVED`: The submission was approved.- `REJECTED`: The submission was rejected.A pending submission does not change `verificationStatus`, and a rejected one does not always change it. A verified number can have `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING`, or with `REJECTED` if the rejection came from Bandwidth&apos;s review or while the submission still qualifies for resubmission. See `verificationStatus`.The existing `status` field is still returned.This field is `null` or omitted if it has no value.**This field will be present starting February 2, 2027.**</summary>
+    /// <summary>The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see `verificationStatus`).- `PENDING`: The submission is pending a decision.- `BW_VETTING_SUCCESS`: The submission has passed Bandwidth&apos;s vetting.- `PARTNER_REVIEW`: The submission has been handed to Bandwidth&apos;s third-party verification partner, which has not made its decision yet. It stays in this status until the partner decides, and then becomes `APPROVED` or `REJECTED`.- `APPROVED`: The submission was approved.- `REJECTED`: The submission was rejected.A pending submission or a submission in partner review does not change `verificationStatus`, and a rejected one does not always change it. A verified number can have `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING` or `PARTNER_REVIEW`, or with `REJECTED` if the rejection came from Bandwidth&apos;s review or while the submission still qualifies for resubmission. See `verificationStatus`.The existing `status` field is still returned.This field is `null` or omitted if it has no value.**This field will be present starting February 2, 2027.**</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SubmissionStatusEnum
     {
@@ -22,6 +22,10 @@ namespace Soenneker.Bandwidth.OpenApiClient.Models
         [EnumMember(Value = "BW_VETTING_SUCCESS")]
         #pragma warning disable CS1591
         BwVettingSuccess,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "PARTNER_REVIEW")]
+        #pragma warning disable CS1591
+        PartnerReview,
         #pragma warning restore CS1591
     }
 }

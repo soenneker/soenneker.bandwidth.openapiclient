@@ -143558,13 +143558,14 @@
           "PENDING",
           "APPROVED",
           "REJECTED",
-          "BW_VETTING_SUCCESS"
+          "BW_VETTING_SUCCESS",
+          "PARTNER_REVIEW"
         ],
         "type": [
           "null",
           "string"
         ],
-        "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see `verificationStatus`).\n\n- `PENDING`: The submission is pending a decision.\n- `BW_VETTING_SUCCESS`: The submission has passed Bandwidth's vetting.\n- `APPROVED`: The submission was approved.\n- `REJECTED`: The submission was rejected.\n\nA pending submission does not change `verificationStatus`, and a rejected one does not always change it. A verified number can have `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING`, or with `REJECTED` if the rejection came from Bandwidth's review or while the submission still qualifies for resubmission. See `verificationStatus`.\n\nThe existing `status` field is still returned.\n\nThis field is `null` or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
+        "description": "The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see `verificationStatus`).\n\n- `PENDING`: The submission is pending a decision.\n- `BW_VETTING_SUCCESS`: The submission has passed Bandwidth's vetting.\n- `PARTNER_REVIEW`: The submission has been handed to Bandwidth's third-party verification partner, which has not made its decision yet. It stays in this status until the partner decides, and then becomes `APPROVED` or `REJECTED`.\n- `APPROVED`: The submission was approved.\n- `REJECTED`: The submission was rejected.\n\nA pending submission or a submission in partner review does not change `verificationStatus`, and a rejected one does not always change it. A verified number can have `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING` or `PARTNER_REVIEW`, or with `REJECTED` if the rejection came from Bandwidth's review or while the submission still qualifies for resubmission. See `verificationStatus`.\n\nThe existing `status` field is still returned.\n\nThis field is `null` or omitted if it has no value.\n\n**This field will be present starting February 2, 2027.**",
         "example": "APPROVED",
         "x-ms-enum": {
           "name": "SubmissionStatusEnum",
@@ -143585,6 +143586,10 @@
             {
               "value": "BW_VETTING_SUCCESS",
               "name": "BwVettingSuccess"
+            },
+            {
+              "value": "PARTNER_REVIEW",
+              "name": "PartnerReview"
             }
           ]
         }
